@@ -27,3 +27,4 @@ hero-lime.jpg（かぼす）・cancer-gift-logo.png（Cancer Gift のロゴ）�
 - appearance-skin.jpg（lavender.jpg）・appearance-makeup.jpg（mimosa.jpg）… 持ち主からもらった画像の複製です。
 - utowa-counseling.jpg … 持ち主からもらった cancergift.co の記事の画面から切り抜いた写真です。
 - loop-stretch.jpg・loop-circle.jpg・loop-italy.jpg・loop-shoulder.jpg … 持ち主からもらった cancergift.co の記事の画面から切り抜いた写真です。
+- award-ws-room.jpg・award-ws-bath.jpg・award-ws-meal.jpg … 持ち主からもらったアワードのページ（Google サイト）に載っていた写真です。
