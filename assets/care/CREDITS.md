@@ -14,3 +14,6 @@
 
 ## 回復・休養サポートのタイル
 lavender.jpg・mimosa.jpg は、持ち主からもらった参考資料の画像です。
+
+## TOP 画面の写真
+hero-lime.jpg（かぼす）・cancer-gift-logo.png（Cancer Gift のロゴ）・gift-mimosa.jpg（ミモザ）・gift-bag.jpg（ギフトの袋）は、持ち主からもらった画像です。ロゴは白い背景を透明にして使っています。

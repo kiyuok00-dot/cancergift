@@ -14,8 +14,7 @@ if (!/<html[^>]*lang="ja"/.test(html)) errors.push('<html lang="ja"> があり�
 
 // ファイルごとの「消えてはいけない要素」
 const REQUIRED = {
-  "index.html": ["page-top", "page-gift", "page-chat", "page-hr", "faqSearchInput", "faqResults", "faqCrisisBox", "faqAdminPanel", "page-admin", "giftEditorPanel", "giftModal", "codeEntryPanel", "hrSiteLink", "adminSiteLink"],
-  "hr/index.html": ["authView", "appView", "hrIssuePanel", "issueBtn", "hrCodeTableBody", "logoutBtn"],
+  "index.html": ["page-top", "page-gift", "page-chat", "faqSearchInput", "faqResults", "faqCrisisBox", "faqAdminPanel", "page-admin", "codeEntryPanel", "orderFormPanel", "adminSiteLink"],
   "admin/index.html": ["authView", "appView", "companyPanel", "hrAccountPanel", "adminIssuePanel", "adminCodeTableBody", "logoutBtn"],
 };
 const key = file.replace(/\\/g, "/").replace(/^\.\//, "");

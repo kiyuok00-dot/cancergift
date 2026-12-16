@@ -51,7 +51,7 @@
     authView().innerHTML = `
       <div class="panel-box narrow">
         <h3>ログイン</h3>
-        <p class="panel-note">MAAIQ からお送りした招待メールで設定したメールアドレスとパスワードを入れてください。</p>
+        <p class="panel-note">Cancer Gift からお送りした招待メールで設定したメールアドレスとパスワードを入れてください。</p>
         <form id="loginForm">
           <div class="form-group"><label for="loginEmail">メールアドレス</label>
             <input type="email" id="loginEmail" autocomplete="username" required /></div>
@@ -135,7 +135,7 @@
       return;
     }
     const whoEl = document.getElementById('whoName');
-    if (whoEl) whoEl.textContent = options.role === 'hr' ? `${me.company_name || ''} 人事ご担当者さま` : 'MAAIQ 運営';
+    if (whoEl) whoEl.textContent = options.role === 'hr' ? `${me.company_name || ''} 人事ご担当者さま` : 'Cancer Gift 運営';
     document.getElementById('whoBox').hidden = false;
     authView().hidden = true;
     appView().hidden = false;
@@ -155,7 +155,7 @@
     if (!configured) {
       renderNotice(`
         <h3>準備中です</h3>
-        <p class="panel-note">まだデータベースとつながっていません。MAAIQ 運営が設定を終えると使えるようになります。</p>`);
+        <p class="panel-note">まだデータベースとつながっていません。Cancer Gift 運営が設定を終えると使えるようになります。</p>`);
       return;
     }
     if (linkError) {
