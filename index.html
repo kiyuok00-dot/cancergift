@@ -1447,6 +1447,46 @@
       color: var(--danger);
     }
 
+    /* 日常・家事の補助：会員キーの入力 */
+    .member-gate {
+      border: 1px solid var(--sky-border);
+      padding: 20px 18px;
+      text-align: center;
+      line-height: 1.9;
+    }
+
+    .member-gate p {
+      font-size: 13px;
+      color: var(--text-sub);
+      text-align: left;
+    }
+
+    .member-gate p.member-gate-title {
+      text-align: center;
+    }
+
+    .member-gate .member-gate-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+
+    .member-gate .member-remember {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-top: 10px;
+    }
+
+    .member-gate .member-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
     .code-ok {
       font-size: 14px;
       line-height: 1.9;
@@ -2664,7 +2704,7 @@
         <!-- 日常・家事の補助：割引サービスの掲載 -->
         <div class="panel-box" id="houseworkAdminPanel">
           <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--accent-dark);">日常・家事の補助：割引サービスの掲載</h3>
-          <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">トップページの「日常・家事の補助」に出るサービスです。上から6つがカードに並び、残りは「ほかのサービスも見る」から見られます。提携が決まっていないものは「サンプル」にチェックを入れたままにしてください（利用者には「準備中」と表示され、リンクも出ません）。リンクには https:// から始まるURLを入れてください。</p>
+          <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">トップページの「日常・家事の補助」に出るサービスです。上から6つがカードに並び、残りは「ほかのサービスも見る」から見られます。提携が決まっていないものは「サンプル」にチェックを入れたままにしてください（利用者には「準備中」と表示され、リンクも出ません）。リンクには https:// から始まるURLを入れてください。「割引の内容」「使い方」「リンク」は、会員キー（運営サイトで会社ごとに確認できます）を入れた人にだけ表示されます。</p>
           <div id="houseworkAdminList"></div>
           <button class="btn-pill" onclick="addHousework()">＋ サービスを追加</button>
           <button class="btn-pill primary" onclick="saveHousework()">掲載内容を保存する</button>
@@ -2785,6 +2825,7 @@
             const hwRow = settingRes.data.find(r => r.key === 'housework_services');
             if (hwRow) housework = parseHousework(hwRow.value) || housework;
           }
+          await loadHouseworkDetailsForAdmin();
         } catch (e) {
           console.warn('Supabase fallback:', e);
         }
@@ -2803,6 +2844,22 @@
       }
 
       renderAll();
+    }
+
+    // 運営としてログインしているときだけ、割引の内容を読める（利用者は読めずにエラーになるので何もしない）
+    async function loadHouseworkDetailsForAdmin() {
+      try {
+        const { data: sess } = await supabaseClient.auth.getSession();
+        if (!sess || !sess.session) return;
+        const admin = await supabaseClient.rpc('maaiq_is_admin');
+        if (admin.error || admin.data !== true) return;
+        const { data, error } = await supabaseClient.from('cg_private_settings').select('value').eq('key', 'housework_details');
+        if (error || !Array.isArray(data)) return;
+        houseworkDetails = data.length ? (JSON.parse(data[0].value) || {}) : {};
+        houseworkDetailsLoaded = true;
+        memberUnlocked = true;
+        housework = housework.map(h => Object.assign({}, h, houseworkDetails[h.id] || {}));
+      } catch (e) { /* 読めなければ、利用者と同じ表示のまま */ }
     }
 
     // ブラウザ内の保存（Supabase 未設定時）。写真も入るので容量の大きい IndexedDB を使う
@@ -3248,6 +3305,15 @@
       { id: 'hw-6', category: '洗濯', title: '衣類のクリーニング宅配', description: '集荷から仕上げ・お届けまで、家にいながら頼めるクリーニングです。', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: true },
       { id: 'hw-7', category: 'ヨガ・スポーツ', title: 'ヨガ・スポーツ', description: 'オンラインや近くの教室で、自分のペースで体を動かせるサービスです。始める前に、主治医や病院の医療者に相談しておくと安心です。', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: true }
     ];
+
+    // 割引の内容・使い方・リンクは、会員キーを確かめたあとにだけ受け取る（サービスの id → 中身）
+    // Supabase 未設定のお試しでは、上の housework の中にそのまま入っている
+    let houseworkDetails = {};
+    let houseworkDetailsLoaded = false; // 運営としてログイン中に、編集用に読めたかどうか
+    let memberUnlocked = false;
+    const MEMBER_KEY_STORE = 'cg_member_key_v1';
+    const DEMO_MEMBER_KEY = 'CG-TEST-2345';
+    const HOUSEWORK_PRIVATE_FIELDS = ['discount', 'how_to', 'link_url'];
 
     function parseHousework(value) {
       try {
@@ -3752,7 +3818,8 @@
     }
 
     // ---- ② 日常・家事の補助（利用者の表示） ----
-    function houseworkDetail(h) {
+    function houseworkDetail(item) {
+      const h = Object.assign({}, item, houseworkDetails[item.id] || {});
       const link = safeUrl(h.link_url);
       return `<div style="border: 1px solid var(--sky-border); padding: 16px; margin-bottom: 14px;">
           <span class="card-tag">${escapeHtml(h.category || '家事サポート')}</span>${h.is_sample ? '<span class="care-badge">準備中のサンプル</span>' : ''}
@@ -3775,13 +3842,102 @@
     function openHousework(id) {
       const h = housework.find(x => x.id === id);
       if (!h) return;
+      if (!memberUnlocked) { openMemberGate(() => openHousework(id), h); return; }
       const i = Math.max(0, visibleHousework().indexOf(h));
       openCareModal('日常・家事の補助', h.title, houseworkLead(), houseworkDetail(h) +
         (visibleHousework().length > 1 ? '<button class="care-mini-btn" onclick="openHouseworkAll()">ほかのサービスも見る</button>' : ''), houseworkTile(h, i));
     }
 
     function openHouseworkAll() {
+      if (!memberUnlocked) { openMemberGate(openHouseworkAll); return; }
       openCareModal('日常・家事の補助', '家事を助けるサービス', houseworkLead(), visibleHousework().map(houseworkDetail).join(''));
+    }
+
+    // ---- 会員キー：割引サービスは、Cancer Gift に入会している会社の社員の方だけ ----
+    function storedMemberKey() {
+      try { return localStorage.getItem(MEMBER_KEY_STORE) || ''; } catch (e) { return ''; }
+    }
+
+    function normalizeMemberKey(input) {
+      const raw = String(input || '').normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^CG/, '');
+      if (raw.length !== 8) return '';
+      return `CG-${raw.slice(0, 4)}-${raw.slice(4)}`;
+    }
+
+    // 返すもの：'ok' / 'not_found' / 'locked' / 'error'
+    async function verifyMemberKey(key) {
+      if (isSupabaseConnected && supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient.rpc('cg_member_housework', { p_key: key });
+          if (error || !data) return 'error';
+          if (data.status === 'ok') houseworkDetails = data.details || {};
+          return data.status;
+        } catch (e) {
+          return 'error';
+        }
+      }
+      return key === DEMO_MEMBER_KEY ? 'ok' : 'not_found';
+    }
+
+    let memberGateNext = null;
+
+    async function openMemberGate(next, h) {
+      memberGateNext = next;
+      // この端末で覚えているキーがあれば、入力なしで確かめる
+      const saved = storedMemberKey();
+      if (saved) {
+        const status = await verifyMemberKey(saved);
+        if (status === 'ok') { memberUnlocked = true; next(); return; }
+        if (status === 'not_found') { try { localStorage.removeItem(MEMBER_KEY_STORE); } catch (e) { /* 消せなくても続ける */ } }
+      }
+      const tool = h ? houseworkTile(h, Math.max(0, visibleHousework().indexOf(h))) : null;
+      const body = `<div class="member-gate">
+          <p class="member-gate-title">会員の会社の方専用のサービスです</p>
+          <p>「日常・家事の補助」の割引サービスは、福利厚生として Cancer Gift に入会している会社の社員の方が、ご利用いただけます。</p>
+          <p>お勤め先の人事の方からお知らせしている「会員キー」を入れると、割引の内容やご利用の方法が見られます。</p>
+          <div class="code-form">
+            <input type="text" id="memberKeyInput" placeholder="CG-XXXX-XXXX" autocomplete="off" aria-label="会員キー" onkeydown="if(event.key==='Enter') submitMemberKey()" />
+            <button class="btn-pill primary" onclick="submitMemberKey()">確かめる</button>
+          </div>
+          <label class="member-remember"><input type="checkbox" id="memberRemember" checked> この端末で覚えておく</label>
+          <div class="code-msg" id="memberKeyMessage" role="status"></div>
+          <p class="member-note">会員キーがわからないときは、お勤め先の人事の方にたずねてみてください。キーは、会員の会社かどうかを確かめるためだけに使い、どなたが見たかは記録しません。家族と共用の端末では「覚えておく」のチェックを外してください。</p>
+          ${isSupabaseConnected ? '' : `<p class="member-note">お試し中です：${escapeHtml(DEMO_MEMBER_KEY)} を入れると、開いたあとの画面を確認できます。</p>`}
+        </div>`;
+      openCareModal('日常・家事の補助', h ? h.title : '家事を助けるサービス', '会員キーを入れてください', body, tool);
+      setTimeout(() => { const el = document.getElementById('memberKeyInput'); if (el) el.focus(); }, 50);
+    }
+
+    function showMemberMessage(text) {
+      const el = document.getElementById('memberKeyMessage');
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'code-msg error';
+    }
+
+    async function submitMemberKey() {
+      const key = normalizeMemberKey(document.getElementById('memberKeyInput').value);
+      if (!key) {
+        showMemberMessage('会員キーは「CG-」のあとに英数字8文字です。もう一度ご確認ください。');
+        return;
+      }
+      const status = await verifyMemberKey(key);
+      if (status === 'ok') {
+        memberUnlocked = true;
+        const remember = document.getElementById('memberRemember');
+        try {
+          if (remember && remember.checked) localStorage.setItem(MEMBER_KEY_STORE, key);
+          else localStorage.removeItem(MEMBER_KEY_STORE);
+        } catch (e) { /* 覚えられなくても、いまは見られる */ }
+        if (memberGateNext) memberGateNext();
+        showToast('会員キーを確かめました。ゆっくりご覧ください。');
+      } else if (status === 'locked') {
+        showMemberMessage('入力が続いたため、しばらく受け付けを止めています。15分ほどたってから、もう一度お試しください。');
+      } else if (status === 'not_found') {
+        showMemberMessage('この会員キーは見つかりませんでした。入力まちがいがないか、もう一度ご確認ください。');
+      } else {
+        showMemberMessage('いま確かめられませんでした。少し時間をおいてお試しください。');
+      }
     }
 
     // ---- ③ 相談窓口 ----
@@ -3873,8 +4029,20 @@
       if (bad) { showToast(`「${bad.title}」のリンクは https:// から始まるURLにしてください。`); return; }
       if (housework.some(h => !h.title)) { showToast('サービス名が空のものがあります。'); return; }
       if (isSupabaseConnected && supabaseClient) {
-        const { error } = await supabaseClient.from('cg_settings').upsert({ key: 'housework_services', value: JSON.stringify(housework) });
+        if (!houseworkDetailsLoaded) { showToast('運営のアカウントでログインしてから保存してください（割引の内容を読み込めていません）。'); return; }
+        // 割引の内容・使い方・リンクは会員だけが見られる場所に、それ以外は誰でも読める場所に分けて保存する
+        const details = {};
+        const publicList = housework.map(h => {
+          details[h.id] = { discount: h.discount || '', how_to: h.how_to || '', link_url: h.link_url || '' };
+          const p = Object.assign({}, h);
+          HOUSEWORK_PRIVATE_FIELDS.forEach(f => delete p[f]);
+          return p;
+        });
+        const priv = await supabaseClient.from('cg_private_settings').upsert({ key: 'housework_details', value: JSON.stringify(details) });
+        if (priv.error) { showToast('保存できませんでした。時間をおいてもう一度お試しください。'); return; }
+        const { error } = await supabaseClient.from('cg_settings').upsert({ key: 'housework_services', value: JSON.stringify(publicList) });
         if (error) { showToast('保存できませんでした。時間をおいてもう一度お試しください。'); return; }
+        houseworkDetails = details;
       }
       saveLocalFallback();
       renderAll();
