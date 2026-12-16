@@ -11,6 +11,7 @@
 | hw-grocery.jpg | [Apples and bananas in brown cardboard box](https://unsplash.com/photos/8RaUEd8zD-U) | Maria Lin Kim |
 | hw-baby.jpg | [Baby clothes hanging on a rack](https://unsplash.com/photos/5juo633uIEc) | jackson kondili |
 | hw-laundry.jpg | [Stack of clean white towels on a surface](https://unsplash.com/photos/qPNgpYUCW0c) | Mads Leif Hansen |
+| hw-hats.jpg | [Gray baseball cap on white surface](https://unsplash.com/photos/2loKxdi6Hmo) | Yang Deng |
 
 ## 回復・休養サポートのタイル
 lavender.jpg・mimosa.jpg は、持ち主からもらった参考資料の画像です。
