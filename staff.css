@@ -1,14 +1,14 @@
 /* 人事サイト・運営サイト共通の見た目（利用者サイトと同じ配色・フォント） */
 :root {
-  --sky: #7FB5E6;
-  --sky-light: #A3CBEF;
-  --sky-pale: #F2F8FE;
-  --sky-border: #D4E6F7;
+  --sky: #84BB3F;
+  --sky-light: #B7D886;
+  --sky-pale: #F5FAEC;
+  --sky-border: #DCEBC3;
   --white: #FFFFFF;
-  --text-main: #3C4A57;
-  --text-sub: #6B7C8D;
-  --text-muted: #8FA0B0;
-  --accent-dark: #4B85BA;
+  --text-main: #3E4A3C;
+  --text-sub: #687563;
+  --text-muted: #8E9888;
+  --accent-dark: #557F28;
   --danger: #D96B6B;
   --font-en: 'Cormorant Garamond', serif;
   --font-sans: 'Noto Sans JP', sans-serif;
@@ -27,7 +27,7 @@ body {
   margin: 0 auto;
   background: var(--white);
   min-height: 100vh;
-  box-shadow: 0 0 40px rgba(75, 133, 186, 0.12);
+  box-shadow: 0 0 40px rgba(85, 127, 40, 0.12);
   display: flex;
   flex-direction: column;
 }
@@ -114,7 +114,7 @@ footer { border-top: 1px solid var(--sky-border); padding: 24px 36px; text-align
   position: fixed; bottom: 24px; right: 24px;
   background: var(--accent-dark); color: var(--white);
   padding: 12px 22px; border-radius: 999px; font-size: 13px;
-  box-shadow: 0 6px 20px rgba(75, 133, 186, 0.25);
+  box-shadow: 0 6px 20px rgba(85, 127, 40, 0.25);
   opacity: 0; pointer-events: none; transition: opacity 0.3s ease; z-index: 999;
 }
 .toast.show { opacity: 1; }
