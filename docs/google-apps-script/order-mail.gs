@@ -1,19 +1,19 @@
 /**
- * Cancer Gift 応援ギフトの申込を受け取り、運営にメールで知らせるスクリプト
+ * Cancer Gift 応援ギフトのお届け先を受け取り、運営にメールで知らせるスクリプト
  *
- * 利用者サイトの「応援ギフト」ページから、申込番号・お名前・ふりがな・郵便番号・ご住所・
+ * 利用者サイトの「応援ギフト」ページから、受付番号・お名前・ふりがな・郵便番号・ご住所・
  * 電話番号・メールアドレス・配達のご希望が届きます（病名や診断書などは届きません）。
  *
- * 1. 運営（NOTIFY_TO）に申込メールを送る
- * 2. このスプレッドシートの「申込」シートに1行ずつ残す（発送の管理用）
- * 3. 申し込んだ方に、受付の控えメールを送る
+ * 1. 運営（NOTIFY_TO）にお届け先のメールを送る
+ * 2. このスプレッドシートの「お届け先」シートに1行ずつ残す（発送の管理用）
+ * 3. 入力した方に、受付の控えメールを送る
  *
  * 受け取るメールアドレスはこのファイルに書かず、
  * Apps Script の「プロジェクトの設定 → スクリプト プロパティ」に NOTIFY_TO として保存してください。
  */
 
-const SHEET_NAME = '申込';
-const HEADER = ['受付日時', '申込番号', 'お名前', 'ふりがな', '郵便番号', 'ご住所', '電話番号', 'メールアドレス', '配達のご希望', '引き換えコード', '同じ方の申込（確認用）', '発送状況'];
+const SHEET_NAME = 'お届け先';
+const HEADER = ['受付日時', '受付番号', 'お名前', 'ふりがな', '郵便番号', 'ご住所', '電話番号', 'メールアドレス', '配達のご希望', '引き換えコード', '同じ方の受付（確認用）', '発送状況'];
 const LIMITS = { name: 60, kana: 60, postal: 8, address: 200, phone: 20, email: 120, note: 300, order_no: 20, code: 20 };
 
 function doPost(e) {
@@ -39,9 +39,9 @@ function doPost(e) {
   try {
     const sheet = getSheet_();
     const rows = sheet.getLastRow() > 1 ? sheet.getRange(2, 1, sheet.getLastRow() - 1, HEADER.length).getValues() : [];
-    // 同じ申込番号は二重に記録しない（「もう一度送る」を押したときなど）
+    // 同じ受付番号は二重に記録しない（「もう一度送る」を押したときなど）
     if (rows.some(r => r[1] === v.order_no)) return reply_({ ok: true });
-    // おひとりさま1回のための確認：電話番号・メールアドレス・住所が同じ申込があれば知らせる
+    // 1名につき1回のための確認：電話番号・メールアドレス・住所が同じ受付があれば知らせる
     const digits = s => String(s).replace(/[^0-9]/g, '');
     const same = rows.filter(r => digits(r[6]) === digits(v.phone) || String(r[7]).toLowerCase() === v.email.toLowerCase() || String(r[5]) === v.address);
     duplicate = same.length ? `あり（${same.map(r => r[1]).join('、')}）` : '';
@@ -54,9 +54,9 @@ function doPost(e) {
   }
 
   const body = [
-    '応援ギフトのお申し込みがありました。',
+    '応援ギフトのお届け先が届きました。',
     '',
-    `申込番号：${v.order_no}`,
+    `受付番号：${v.order_no}`,
     `お名前：${v.name}${v.kana ? `（${v.kana}）` : ''}`,
     `郵便番号：${v.postal}`,
     `ご住所：${v.address}`,
@@ -64,22 +64,22 @@ function doPost(e) {
     `メールアドレス：${v.email}`,
     `配達のご希望：${v.note || 'なし'}`,
     v.code ? `引き換えコード：${v.code}` : '',
-    duplicate ? `\n※ 同じ電話番号・メールアドレス・住所の申込がすでにあります：${duplicate}` : '',
+    duplicate ? `\n※ 同じ電話番号・メールアドレス・住所の受付がすでにあります：${duplicate}` : '',
     '',
-    '一覧はスプレッドシートの「申込」シートで確認できます。'
+    '一覧はスプレッドシートの「お届け先」シートで確認できます。'
   ].filter(line => line !== '').join('\n');
-  MailApp.sendEmail({ to: to, subject: `【Cancer Gift】応援ギフトのお申し込み ${v.order_no}`, body: body });
+  MailApp.sendEmail({ to: to, subject: `【Cancer Gift】応援ギフトのお届け先 ${v.order_no}`, body: body });
 
   MailApp.sendEmail({
     to: v.email,
-    subject: '【Cancer Gift】応援ギフトのお申し込みを受け付けました',
+    subject: '【Cancer Gift】応援ギフトのお届け先を受け付けました',
     body: [
       `${v.name} さま`,
       '',
-      'Cancer Gift の応援ギフトにお申し込みいただき、ありがとうございます。',
-      '次の内容で受け付けました。発送の準備ができましたら、あらためてご案内いたします。',
+      'Cancer Gift です。お届け先を教えていただき、ありがとうございます。',
+      '次の内容で受け付けました。応援メッセージとともにギフトをお届けします。発送の準備ができましたら、あらためてご案内いたします。',
       '',
-      `申込番号：${v.order_no}`,
+      `受付番号：${v.order_no}`,
       `お届け先：〒${v.postal} ${v.address}`,
       '',
       '応援ギフトの中身は、その時々に選んだ品物をお届けします。',
