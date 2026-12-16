@@ -2687,7 +2687,6 @@
           <div class="faq-cats" id="faqCategoryChips"></div>
           <p class="faq-result-note">入力した言葉は保存されず、会社や人事に送られることもありません。</p>
           <div id="faqResults"></div>
-          <div class="faq-contact" id="faqContactBox"></div>
           <div class="faq-crisis" id="faqCrisisBox"><strong>つらい気持ちが強いときは</strong>ひとりで抱えなくて大丈夫です。今すぐ話を聞いてもらえる窓口があります。
 ・よりそいホットライン 0120-279-338（24時間・無料）
 ・#いのちSOS 0120-061-338（24時間・無料）
@@ -3139,7 +3138,7 @@
       }
 
       if (list.length === 0) {
-        resultsEl.innerHTML = `<div class="faq-empty">「${escapeHtml(query)}」に合う質問は見つかりませんでした。別の言葉でさがすか、下の人事の問い合わせ先へお気軽にご相談ください。</div>`;
+        resultsEl.innerHTML = `<div class="faq-empty">「${escapeHtml(query)}」に合う質問は見つかりませんでした。別の言葉でさがしてみてください。</div>`;
       } else {
         resultsEl.innerHTML = list.map((f, i) => `
           <details class="faq-item" ${query && i === 0 ? 'open' : ''}>
@@ -3148,8 +3147,6 @@
           </details>`).join('');
       }
 
-      document.getElementById('faqContactBox').innerHTML =
-        `<strong>解決しないときは、こちらにお問い合わせください</strong>${escapeHtml(hrContact)}`;
     }
 
     // ---- 運営向け：質問の登録・編集・削除 ----
