@@ -1014,6 +1014,7 @@
     .tile-hwp-grocery { background-image: url('assets/care/hw-grocery.jpg'); background-color: #B59A76; }
     .tile-hwp-baby { background-image: url('assets/care/hw-baby.jpg'); background-color: #E8D6CF; }
     .tile-hwp-laundry { background-image: url('assets/care/hw-laundry.jpg'); background-color: #E9E6E1; }
+    .tile-hwp-hats { background-image: url('assets/care/hw-hats.jpg'); background-color: #8E7A6B; }
 
     /* 専門窓口・相談支援（落ち着いた色） */
     /* 相談窓口はベージュ系でまとめ、明るさと帯の有無で見分ける */
@@ -3230,6 +3231,7 @@
       if (h.category === '食事') return /宅配|お弁当/.test(t) ? 'delivery' : 'mealprep';
       if (h.category === '買い物') return 'grocery';
       if (h.category === '洗濯') return 'laundry';
+      if (h.category === '外見のケア') return 'hats';
       return '';
     }
 

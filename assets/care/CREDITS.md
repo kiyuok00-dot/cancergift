@@ -17,3 +17,6 @@ lavender.jpg・mimosa.jpg は、持ち主からもらった参考資料の画像
 
 ## TOP 画面の写真
 hero-lime.jpg（かぼす）・cancer-gift-logo.png（Cancer Gift のロゴ）・gift-mimosa.jpg（ミモザ）・gift-bag.jpg（ギフトの袋）は、持ち主からもらった画像です。ロゴは白い背景を透明にして使っています。
+
+## 日常・家事の補助（外見のケア）
+hw-hats.jpg（木の床に置いた2つのキャップ）は、持ち主の参考イメージをもとに、このリポジトリ用に新しく描いたイラストです（参考にした写真そのものは使っていません）。
