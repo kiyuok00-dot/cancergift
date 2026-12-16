@@ -4275,10 +4275,13 @@
     }
 
     // 起動処理
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
       const hash = window.location.hash.replace('#', '');
-      if (hash) navigateTo(hash);
-      initData();
+      // 品物の特設ページ（#item-〜）は、品物の一覧を読み込んでから開く
+      const isItem = /^item-/.test(hash);
+      if (hash && !isItem) navigateTo(hash);
+      await initData();
+      if (isItem) navigateTo(hash);
     });
   </script>
 </body>
