@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 検索エンジンに知らせるページの一覧。サイトの住所を変えるときは https://cancergift.co/ を置きかえる（docs/SEO.md） -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://cancergift.co/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+</urlset>
