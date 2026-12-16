@@ -16,4 +16,4 @@
 lavender.jpg・mimosa.jpg は、持ち主からもらった参考資料の画像です。
 
 ## TOP 画面の写真
-hero-mimosa.jpg は、持ち主からもらった参考資料の画像（ミモザ）です。
+hero-lime.jpg（かぼす）と cancer-gift-logo.png（Cancer Gift のロゴ）は、持ち主からもらった画像です。ロゴは白い背景を透明にして使っています。

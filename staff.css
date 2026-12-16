@@ -41,6 +41,7 @@ header {
   flex-wrap: wrap;
 }
 .brand-logo { display: flex; flex-direction: column; }
+.brand-logo-img { display: block; width: 140px; height: auto; margin-bottom: 4px; }
 .brand-logo-en {
   font-family: var(--font-en);
   font-size: 26px;
