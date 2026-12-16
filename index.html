@@ -2148,6 +2148,33 @@
         padding: 10px 18px;
       }
     }
+    /* PC のトップページだけ、文字を大きく・濃くして読みやすくする（携帯・ほかのページはそのまま） */
+    @media (min-width: 721px) {
+      #page-top .hero-box { padding: 56px 32px; }
+      #page-top .hero-subtitle { font-size: 17px; color: var(--text-main); letter-spacing: 0.1em; }
+      #page-top .hero-lead { max-width: 820px; font-size: 18.5px; line-height: 2; color: var(--text-main); }
+      #page-top .hero-actions .btn-pill { padding: 15px 40px; font-size: 16px; }
+      #page-top .intro-movie-note { font-size: 14px; color: var(--text-sub); }
+
+      #page-top .section-en { font-size: 34px; }
+      #page-top .section-jp { font-size: 17px; color: var(--text-main); }
+      #page-top .section-subhead-jp { font-size: 24px; }
+      #page-top .section-subhead-lead { font-size: 16.5px; color: var(--text-main); }
+
+      #page-top .card-tag { font-size: 13px; }
+      #page-top .card h3 { font-size: 19px; }
+      #page-top .card p { font-size: 16px; color: var(--text-main); }
+      #page-top .card p.care-blobs-note { font-size: 13.5px; color: var(--text-sub); }
+
+
+      #page-top .article-intro { font-size: 16px; color: var(--text-main); }
+      #page-top .article-card summary h3 { font-size: 18px; }
+      #page-top .article-card summary p { font-size: 15px; color: var(--text-main); }
+      #page-top .article-more { font-size: 14px; }
+      #page-top .article-body { font-size: 16px; }
+      #page-top .article-source { font-size: 13.5px; }
+      #page-top .article-note { font-size: 14.5px; color: var(--text-main); }
+    }
   </style>
 </head>
 <body>
