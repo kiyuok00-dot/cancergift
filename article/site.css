@@ -269,7 +269,7 @@
     .gift-mimosa {
       height: 240px;
       margin-bottom: 28px;
-      background: #E9EFC8 url('../assets/gift-mimosa.jpg') center 40% / cover no-repeat;
+      background: #DCD6EC url('../assets/gift-lavender-field.jpg') center 60% / cover no-repeat;
     }
     .support-gift-intro { display: flex; gap: 28px; align-items: center; }
     .support-gift-intro .gift-bag { flex: 0 0 200px; width: 200px; height: auto; display: block; }
