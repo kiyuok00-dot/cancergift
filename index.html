@@ -3895,16 +3895,15 @@
       }
       const tool = h ? houseworkTile(h, Math.max(0, visibleHousework().indexOf(h))) : null;
       const body = `<div class="member-gate">
-          <p class="member-gate-title">会員の会社の方専用のサービスです</p>
-          <p>「日常・家事の補助」の割引サービスは、福利厚生として Cancer Gift に入会している会社の社員の方が、ご利用いただけます。</p>
-          <p>お勤め先の人事の方からお知らせしている「会員キー」を入れると、割引の内容やご利用の方法が見られます。</p>
+          <p class="member-gate-title">会員の方専用のサービスです</p>
+                    <p>所属先からお知らせしている「会員キー」を入れると、割引の内容やご利用の方法が見られます。</p>
           <div class="code-form">
             <input type="text" id="memberKeyInput" placeholder="CG-XXXX-XXXX" autocomplete="off" aria-label="会員キー" onkeydown="if(event.key==='Enter') submitMemberKey()" />
             <button class="btn-pill primary" onclick="submitMemberKey()">確かめる</button>
           </div>
           <label class="member-remember"><input type="checkbox" id="memberRemember" checked> この端末で覚えておく</label>
           <div class="code-msg" id="memberKeyMessage" role="status"></div>
-          <p class="member-note">会員キーがわからないときは、お勤め先の人事の方にたずねてみてください。キーは、会員の会社かどうかを確かめるためだけに使い、どなたが見たかは記録しません。家族と共用の端末では「覚えておく」のチェックを外してください。</p>
+          <p class="member-note">会員キーがわからないときは、所属先にたずねてみてください。キーは、会員かどうかを確かめるためだけに使い、どなたが見たかは記録しません。家族と共用の端末では「覚えておく」のチェックを外してください。</p>
           ${isSupabaseConnected ? '' : `<p class="member-note">お試し中です：${escapeHtml(DEMO_MEMBER_KEY)} を入れると、開いたあとの画面を確認できます。</p>`}
         </div>`;
       openCareModal('日常・家事の補助', h ? h.title : '家事を助けるサービス', '会員キーを入れてください', body, tool);
