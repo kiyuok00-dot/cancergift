@@ -801,7 +801,7 @@
       right: 22%;
       border-top: 1px solid rgba(90, 70, 70, 0.18);
     }
-    .tile-breath { background-image: url('../assets/care/breathe-lavender-pale.jpg'); background-color: #7B5BA6; }
+    .tile-breath { background-image: url('../assets/care/breathe-lavender-soft.jpg'); background-color: #7B5BA6; }
     .tile-good { background-image: url('../assets/care/littlewins-mimosa-pale.jpg'); background-color: #C9C94A; background-position: center; }
 
     /* 回復・休養サポート：6つのツールを「やわらかい縦長の丸」で2つずつ、少しずらして並べる */
