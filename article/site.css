@@ -1847,7 +1847,6 @@
     }
 
     .faq-empty,
-    .faq-contact,
     .faq-crisis {
       border: 1px solid var(--sky-border);
       background: var(--sky-pale);
@@ -1858,13 +1857,7 @@
       white-space: pre-wrap;
     }
 
-    .faq-crisis {
-      background: #FFF8F2;
-      border-color: #F2D4BC;
-    }
-
-    .faq-crisis strong,
-    .faq-contact strong {
+    .faq-crisis strong {
       display: block;
       margin-bottom: 4px;
       color: var(--accent-dark);
