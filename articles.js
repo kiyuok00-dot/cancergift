@@ -19,10 +19,23 @@
 // ここに書いた文字は、サイトでは文字としてそのまま表示されます（HTML は使えません）。
 window.CANCER_GIFT_ARTICLES = [
   {
-    id: 'award',
+    id: 'award-wellness-stay',
     category: 'アワード',
-    title: 'Cancer Gift アワード',
-    lead: 'Cancer Gift アワードについて、ここでご紹介します。',
+    title: 'Cancer Gift アワード ウェルネスステイ部門',
+    lead: 'Cancer Gift アワードのウェルネスステイ部門について、ここでご紹介します。',
+    body: '',
+    image: '',
+    link: '',
+    linkLabel: '',
+    sponsor: '',
+    date: '',
+    ready: false
+  },
+  {
+    id: 'award-products',
+    category: 'アワード',
+    title: 'Cancer Gift アワード 商品部門',
+    lead: 'Cancer Gift アワードの商品部門について、ここでご紹介します。',
     body: '',
     image: '',
     link: '',
