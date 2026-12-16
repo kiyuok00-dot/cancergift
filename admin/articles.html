@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>特集・コラム（記事）の管理｜Cancer Gift 運営サイト</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../staff.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../config.js"></script>
+  <script src="../staff.js"></script>
+  <style>
+    .admin-nav { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: -12px 0 32px; }
+    .admin-nav a { font-size: 12.5px; color: var(--accent-dark); text-decoration: none; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--sky-border); background: var(--white); }
+    .admin-nav a.current { background: var(--sky); border-color: var(--sky); color: var(--white); }
+    .form-group textarea {
+      width: 100%; padding: 10px 14px; border: 1px solid var(--sky-border); background: var(--white);
+      color: var(--text-main); font-family: var(--font-sans); font-size: 13px; line-height: 1.8; outline: none; resize: vertical;
+    }
+    .form-group textarea:focus { border-color: var(--sky); }
+    .form-hint { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; }
+    .form-section { font-size: 13px; color: var(--accent-dark); font-weight: 500; margin: 22px 0 10px; padding-top: 16px; border-top: 1px dashed var(--sky-border); }
+    .body-input { font-size: 14px !important; line-height: 2 !important; }
+    .photo-box { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .photo-preview { width: 160px; aspect-ratio: 4 / 3; background: var(--white); border: 1px solid var(--sky-border); display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 11.5px; color: var(--text-muted); }
+    .photo-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 6px 0 18px; }
+    .item-thumb { width: 64px; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--sky-pale); }
+    .ops { display: flex; gap: 6px; flex-wrap: wrap; }
+    .hidden-row td { color: var(--text-muted); }
+    .tag { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--sky-border); background: var(--white); white-space: nowrap; }
+    .tag.on { background: var(--sky); border-color: var(--sky); color: var(--white); }
+    .form-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="page-frame">
+    <header>
+      <div class="brand-logo">
+        <img class="brand-logo-img" src="../assets/cancer-gift-logo.png" alt="Cancer Gift" width="140" height="44">
+        <span class="brand-logo-sub">運営専用</span>
+      </div>
+      <div class="who" id="whoBox" hidden>
+        <span id="whoName"></span>
+        <button class="btn-pill small" type="button" id="logoutBtn">ログアウト</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="section-head">
+        <span class="section-en">MAGAZINE</span>
+        <span class="section-jp">特集・コラム（記事）の管理</span>
+        <div class="section-line"></div>
+      </div>
+      <nav class="admin-nav" aria-label="運営サイトのページ">
+        <a href="./">会社・キー・申込</a>
+        <a href="./items.html">ギフトの中身</a>
+        <a href="./articles.html" class="current" aria-current="page">特集・コラム</a>
+        <a href="./contacts.html">お問い合わせ</a>
+      </nav>
+
+      <div id="authView"></div>
+
+      <div id="appView" hidden>
+        <!-- 一覧 -->
+        <div class="panel-box" id="articleListPanel">
+          <h3>いま登録している記事</h3>
+          <p class="panel-note">利用者サイトの「特集・コラム」に、この順番で並びます。書きかけの記事や、時期が過ぎた記事は「表示しない」にしておくと、消さずにしまっておけます。<br>ここに1つも登録がないあいだは、サイトには「準備中」の記事が表示されます。</p>
+          <div style="overflow-x: auto;">
+            <table style="min-width: 760px;">
+              <thead><tr><th>順番</th><th>写真</th><th>タイトル</th><th>種類</th><th>日付</th><th>サイトに</th><th>操作</th></tr></thead>
+              <tbody id="articleTableBody"></tbody>
+            </table>
+          </div>
+          <p style="margin-top: 14px;"><button class="btn-pill primary" type="button" id="newArticleBtn">記事を追加する</button></p>
+        </div>
+
+        <!-- 入力 -->
+        <div class="panel-box" id="articleFormPanel" hidden>
+          <h3 id="articleFormTitle">記事を追加する</h3>
+          <p class="panel-note">ここに入れた文字は、そのまま利用者サイトに表示されます。利用者個人のことや、病気の診断・薬についての助言は書かないでください。<br>宣伝に見えないよう、本文には会社名や商品名を入れず、協賛いただいた場合は「協賛」の欄に会社名だけを入れてください。</p>
+          <input type="hidden" id="articleEditId" />
+
+          <div class="form-group">
+            <label for="fTitle">タイトル（必須）</label>
+            <input type="text" id="fTitle" maxlength="80" placeholder="例：おうちでできる、ループエクササイズ" />
+          </div>
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="fCategory">記事の種類</label>
+              <input type="text" id="fCategory" maxlength="20" list="categoryList" placeholder="例：STORY、アワード、からだを動かす" />
+              <datalist id="categoryList"></datalist>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="fDate">サイトに出す日付（なくても大丈夫です）</label>
+              <input type="date" id="fDate" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="fSlug">記事のアドレスに使う名前（英数字。あとから変えられません）</label>
+            <input type="text" id="fSlug" maxlength="40" placeholder="例：loop-exercise" />
+            <p class="form-hint">サイトでは「…/#article-この名前」が記事のアドレスになります。空のままにすると、自動でつけます。</p>
+          </div>
+          <div class="form-group">
+            <label for="fLead">ひとことの紹介（一覧のカードと、記事の冒頭に出ます）</label>
+            <textarea id="fLead" rows="2" maxlength="200"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="fBody">本文</label>
+            <textarea id="fBody" class="body-input" rows="16" maxlength="20000"></textarea>
+            <p class="form-hint">空の行をはさむと、段落が分かれます。行の先頭に「## 」と書くと、その行は小見出しになります（例：「## 用意するもの」）。https:// から始まる URL は、自動でリンクになります。</p>
+          </div>
+
+          <div class="form-section">写真（記事の一番上と、一覧のカードに出ます）</div>
+          <div class="photo-box">
+            <div class="photo-preview" id="photoPreview">写真なし</div>
+            <div>
+              <input type="file" id="fPhoto" accept="image/jpeg,image/png,image/webp" />
+              <p class="form-hint">JPEG・PNG・WebP、3MB まで。横長（16:9 か 4:3 くらい）の写真がきれいに見えます。</p>
+              <button class="link-btn" type="button" id="photoClearBtn">写真を外す</button>
+            </div>
+          </div>
+          <input type="hidden" id="fImageUrl" />
+
+          <div class="form-section">記事の最後に出すもの（あれば）</div>
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="fLinkLabel">ボタンの文字</label>
+              <input type="text" id="fLinkLabel" maxlength="30" placeholder="例：応募ページを見る" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="fLinkUrl">ボタンを押したときに開くページ（URL）</label>
+              <input type="url" id="fLinkUrl" maxlength="500" placeholder="https://" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-top: 16px;">
+            <label for="fSponsor">協賛いただいた会社の名前</label>
+            <input type="text" id="fSponsor" maxlength="80" placeholder="例：〇〇株式会社" />
+            <p class="form-hint">記事の最後に「協賛：〇〇」と小さく出ます。協賛がない記事は空のままにしてください。</p>
+          </div>
+
+          <label class="check-row"><input type="checkbox" id="fVisible" checked /> サイトに表示する</label>
+
+          <div class="form-actions">
+            <button class="btn-pill primary" type="button" id="articleSaveBtn">保存する</button>
+            <button class="btn-pill" type="button" id="articleCancelBtn">やめる</button>
+          </div>
+          <p class="msg" id="articleMsg" role="status"></p>
+        </div>
+      </div>
+    </main>
+
+    <footer>Cancer Gift（キャンサーギフト）運営サイト ・ このページの内容は社外に出さないでください</footer>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      const S = window.MaaiqStaff;
+      const { escapeHtml, showToast } = S;
+      const BUCKET = 'cg-articles';
+      const TABLE = 'cg_articles';
+      const SITE_URL = '../';
+      let articles = [];
+      let pendingFile = null;
+
+      const $ = id => document.getElementById(id);
+
+      function safeUrl(url) {
+        const u = String(url || '').trim();
+        return /^https:\/\/[^\s"'<>]+$/i.test(u) ? u : '';
+      }
+
+      // 写真の URL（Supabase に送った写真か、サイトの assets/articles/ のファイル）
+      function photoSrc(url) {
+        const u = String(url || '');
+        if (/^assets\/articles\/[A-Za-z0-9_.\-]+$/.test(u)) return SITE_URL + u;
+        return safeUrl(u);
+      }
+
+      function newId() {
+        return 'article-' + Date.now().toString(36);
+      }
+
+      function dateText(d) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || ''));
+        return m ? `${m[1]}.${m[2]}.${m[3]}` : '';
+      }
+
+      // ───── 一覧 ─────
+      async function loadArticles() {
+        const { data, error } = await S.client.from(TABLE).select('*').order('sort_order', { ascending: true });
+        if (error) { showToast('記事の一覧を読み込めませんでした。データベースの準備（supabase_articles.sql）がまだかもしれません。'); return; }
+        articles = data || [];
+        renderArticles();
+      }
+
+      function renderArticles() {
+        const body = $('articleTableBody');
+        const cats = [...new Set(['STORY', 'アワード', 'からだを動かす', 'お知らせ', ...articles.map(a => a.category).filter(Boolean)])];
+        $('categoryList').innerHTML = cats.map(c => `<option value="${escapeHtml(c)}"></option>`).join('');
+        if (!articles.length) {
+          body.innerHTML = '<tr><td colspan="7" style="text-align: center; color: var(--text-muted);">まだ登録がありません。「記事を追加する」から登録してください。</td></tr>';
+          return;
+        }
+        body.innerHTML = articles.map((a, i) => `
+          <tr class="${a.visible ? '' : 'hidden-row'}">
+            <td class="nowrap">${i + 1}</td>
+            <td>${photoSrc(a.image_url) ? `<img class="item-thumb" src="${escapeHtml(photoSrc(a.image_url))}" alt="">` : '<span class="tag">なし</span>'}</td>
+            <td><a href="${SITE_URL}#article-${escapeHtml(a.id)}" target="_blank" rel="noopener">${escapeHtml(a.title)}</a></td>
+            <td>${escapeHtml(a.category)}</td>
+            <td class="nowrap">${escapeHtml(dateText(a.published_on))}</td>
+            <td><span class="tag ${a.visible ? 'on' : ''}">${a.visible ? '表示中' : '表示しない'}</span></td>
+            <td><div class="ops">
+              <button class="btn-pill small" type="button" data-act="edit" data-i="${i}">編集</button>
+              <button class="btn-pill small" type="button" data-act="up" data-i="${i}" ${i === 0 ? 'disabled' : ''} aria-label="上へ">↑</button>
+              <button class="btn-pill small" type="button" data-act="down" data-i="${i}" ${i === articles.length - 1 ? 'disabled' : ''} aria-label="下へ">↓</button>
+              <button class="btn-pill small" type="button" data-act="toggle" data-i="${i}">${a.visible ? '表示しない' : '表示する'}</button>
+              <button class="link-btn" type="button" data-act="delete" data-i="${i}">消す</button>
+            </div></td>
+          </tr>`).join('');
+      }
+
+      async function move(i, dir) {
+        const j = i + dir;
+        if (j < 0 || j >= articles.length) return;
+        const reordered = articles.slice();
+        [reordered[i], reordered[j]] = [reordered[j], reordered[i]];
+        const results = await Promise.all(reordered.map((a, n) =>
+          S.client.from(TABLE).update({ sort_order: (n + 1) * 10 }).eq('id', a.id)));
+        if (results.some(r => r.error)) showToast('順番を変えられませんでした。');
+        loadArticles();
+      }
+
+      async function toggle(i) {
+        const a = articles[i];
+        const { error } = await S.client.from(TABLE).update({ visible: !a.visible, updated_at: new Date().toISOString() }).eq('id', a.id);
+        if (error) { showToast('変えられませんでした。'); return; }
+        showToast(a.visible ? 'サイトに表示しないようにしました。' : 'サイトに表示するようにしました。');
+        loadArticles();
+      }
+
+      async function remove(i) {
+        const a = articles[i];
+        if (!confirm(`「${a.title}」を消します。元に戻せません。\nしまっておくだけなら「表示しない」にするのがおすすめです。消してよいですか？`)) return;
+        const { error } = await S.client.from(TABLE).delete().eq('id', a.id);
+        if (error) { showToast('消せませんでした。'); return; }
+        showToast('消しました。');
+        if ($('articleEditId').value === a.id) closeForm();
+        loadArticles();
+      }
+
+      // ───── 入力 ─────
+      function showPhoto(src) {
+        $('photoPreview').innerHTML = src ? `<img src="${escapeHtml(src)}" alt="">` : '写真なし';
+      }
+
+      function openForm(a) {
+        $('articleFormTitle').textContent = a ? `「${a.title}」を編集する` : '記事を追加する';
+        $('articleEditId').value = a ? a.id : '';
+        $('fSlug').value = a ? a.id : '';
+        $('fSlug').disabled = !!a;
+        $('fTitle').value = a ? a.title : '';
+        $('fCategory').value = a ? a.category : '';
+        $('fDate').value = a && a.published_on ? String(a.published_on).slice(0, 10) : '';
+        $('fLead').value = a ? a.lead : '';
+        $('fBody').value = a ? a.body : '';
+        $('fImageUrl').value = a ? a.image_url : '';
+        $('fLinkLabel').value = a ? a.link_label : '';
+        $('fLinkUrl').value = a ? a.link_url : '';
+        $('fSponsor').value = a ? (a.sponsor || '') : '';
+        $('fVisible').checked = a ? a.visible : true;
+        $('fPhoto').value = '';
+        pendingFile = null;
+        showPhoto(a && photoSrc(a.image_url));
+        setFormMsg('');
+        $('articleFormPanel').hidden = false;
+        $('articleFormPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        $('fTitle').focus({ preventScroll: true });
+      }
+
+      function closeForm() {
+        $('articleFormPanel').hidden = true;
+        pendingFile = null;
+      }
+
+      function setFormMsg(text, isError) {
+        $('articleMsg').textContent = text || '';
+        $('articleMsg').className = 'msg' + (isError ? ' error' : '');
+      }
+
+      async function uploadPhoto(id) {
+        const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[pendingFile.type];
+        const path = `${id}-${Date.now().toString(36)}.${ext}`;
+        const { error } = await S.client.storage.from(BUCKET).upload(path, pendingFile, { contentType: pendingFile.type, upsert: false });
+        if (error) return null;
+        return S.client.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+      }
+
+      async function save() {
+        const title = $('fTitle').value.trim();
+        if (!title) { setFormMsg('タイトルを入れてください。', true); return; }
+        const linkUrl = $('fLinkUrl').value.trim();
+        if (linkUrl && !safeUrl(linkUrl)) { setFormMsg('ボタンの URL は https:// から始まる形で入れてください。', true); return; }
+        const editId = $('articleEditId').value;
+        const slug = $('fSlug').value.trim();
+        if (!editId && slug && !/^[A-Za-z0-9_-]{1,40}$/.test(slug)) {
+          setFormMsg('アドレスに使う名前は、半角の英数字と「-」「_」だけで入れてください。', true);
+          return;
+        }
+        if (!editId && slug && articles.some(a => a.id === slug)) {
+          setFormMsg('その名前は、ほかの記事で使っています。別の名前にしてください。', true);
+          return;
+        }
+        const id = editId || slug || newId();
+        $('articleSaveBtn').disabled = true;
+        setFormMsg('保存しています…');
+
+        let imageUrl = $('fImageUrl').value;
+        if (pendingFile) {
+          const uploaded = await uploadPhoto(id);
+          if (!uploaded) {
+            $('articleSaveBtn').disabled = false;
+            setFormMsg('写真を送れませんでした。3MB より小さい JPEG・PNG・WebP か確かめてください。', true);
+            return;
+          }
+          imageUrl = uploaded;
+        }
+
+        const row = {
+          title,
+          category: $('fCategory').value.trim(),
+          lead: $('fLead').value.trim(),
+          body: $('fBody').value.replace(/\s+$/, ''),
+          image_url: imageUrl,
+          link_url: linkUrl,
+          link_label: $('fLinkLabel').value.trim(),
+          sponsor: $('fSponsor').value.trim(),
+          published_on: $('fDate').value || null,
+          visible: $('fVisible').checked,
+          updated_at: new Date().toISOString()
+        };
+
+        let error;
+        if (editId) {
+          ({ error } = await S.client.from(TABLE).update(row).eq('id', editId));
+        } else {
+          const last = articles.length ? articles[articles.length - 1].sort_order : 0;
+          ({ error } = await S.client.from(TABLE).insert({ id, sort_order: last + 10, ...row }));
+        }
+        $('articleSaveBtn').disabled = false;
+        if (error) { setFormMsg('保存できませんでした。時間をおいてもう一度お試しください。', true); return; }
+        showToast('保存しました。サイトにもすぐ反映されます。');
+        closeForm();
+        loadArticles();
+      }
+
+      $('articleTableBody').addEventListener('click', e => {
+        const b = e.target.closest('[data-act]');
+        if (!b) return;
+        const i = parseInt(b.dataset.i, 10);
+        ({ edit: () => openForm(articles[i]), up: () => move(i, -1), down: () => move(i, 1), toggle: () => toggle(i), delete: () => remove(i) })[b.dataset.act]();
+      });
+      $('newArticleBtn').addEventListener('click', () => openForm(null));
+      $('articleCancelBtn').addEventListener('click', closeForm);
+      $('articleSaveBtn').addEventListener('click', save);
+      $('fPhoto').addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type) || f.size > 3 * 1024 * 1024) {
+          setFormMsg('写真は 3MB までの JPEG・PNG・WebP にしてください。', true);
+          e.target.value = '';
+          return;
+        }
+        pendingFile = f;
+        setFormMsg('');
+        showPhoto(URL.createObjectURL(f));
+      });
+      $('photoClearBtn').addEventListener('click', () => {
+        pendingFile = null;
+        $('fPhoto').value = '';
+        $('fImageUrl').value = '';
+        showPhoto('');
+      });
+
+      S.init({
+        role: 'admin',
+        wrongRoleText: 'このアカウントは運営サイト用ではありません。運営のアカウントでログインしてください。',
+        onReady: loadArticles
+      });
+    })();
+  </script>
+</body>
+</html>
