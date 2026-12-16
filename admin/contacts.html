@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>お問い合わせ｜Cancer Gift 運営サイト</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../staff.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../config.js"></script>
+  <script src="../staff.js"></script>
+  <style>
+    .admin-nav { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: -12px 0 32px; }
+    .admin-nav a { font-size: 12.5px; color: var(--accent-dark); text-decoration: none; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--sky-border); background: var(--white); }
+    .admin-nav a.current { background: var(--sky); border-color: var(--sky); color: var(--white); }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .msg-cell { white-space: pre-wrap; word-break: break-word; min-width: 280px; }
+    .nowrap { white-space: nowrap; }
+    .ops { display: flex; gap: 6px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="page-frame">
+    <header>
+      <div class="brand-logo">
+        <img class="brand-logo-img" src="../assets/cancer-gift-logo.png" alt="Cancer Gift" width="140" height="44">
+        <span class="brand-logo-sub">運営専用</span>
+      </div>
+      <div class="who" id="whoBox" hidden>
+        <span id="whoName"></span>
+        <button class="btn-pill small" type="button" id="logoutBtn">ログアウト</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="section-head">
+        <span class="section-en">CONTACT</span>
+        <span class="section-jp">お問い合わせ</span>
+        <div class="section-line"></div>
+      </div>
+      <nav class="admin-nav" aria-label="運営サイトのページ">
+        <a href="./">会社・キー・申込</a>
+        <a href="./items.html">ギフトの中身</a>
+        <a href="./contacts.html" class="current" aria-current="page">お問い合わせ</a>
+      </nav>
+
+      <div id="authView"></div>
+
+      <div id="appView" hidden>
+        <div class="panel-box" id="contactPanel">
+          <h3>届いたお問い合わせ</h3>
+          <p class="panel-note">利用者サイトの「運営について」ページのフォームから届いたお問い合わせです。運営のアカウントでログインした人だけが見られます。お返事は、表のメールアドレスにメールで送ってください。返事をしたら「対応済みにする」を押してください。お名前や内容は社外に出さないでください。</p>
+          <div class="toolbar">
+            <select id="contactFilter" aria-label="対応の状態でしぼりこむ">
+              <option value="new">未対応</option>
+              <option value="done">対応済み</option>
+              <option value="">すべて</option>
+            </select>
+            <button class="btn-pill small" type="button" id="contactReloadBtn">最新にする</button>
+          </div>
+          <p id="contactSummary" style="font-size: 13px; margin-bottom: 10px;"></p>
+          <div style="overflow-x: auto;">
+            <table style="min-width: 820px;">
+              <thead><tr><th>受付日</th><th>お名前</th><th>メールアドレス</th><th>お問い合わせの内容</th><th>状態</th><th>操作</th></tr></thead>
+              <tbody id="contactTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>Cancer Gift（キャンサーギフト）運営サイト ・ このページの内容は社外に出さないでください</footer>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      const S = window.MaaiqStaff;
+      const { escapeHtml, showToast, formatDate } = S;
+      const $ = id => document.getElementById(id);
+      const STATUS = { new: '未対応', done: '対応済み' };
+      let rows = [];
+
+      async function loadContacts() {
+        const { data, error } = await S.client.from('cg_contacts')
+          .select('id, name, email, message, status, created_at, done_at')
+          .order('created_at', { ascending: false }).limit(1000);
+        if (error) { showToast('お問い合わせを読み込めませんでした。'); return; }
+        rows = data || [];
+        renderContacts();
+      }
+
+      function renderContacts() {
+        const filter = $('contactFilter').value;
+        const shown = rows.filter(r => !filter || r.status === filter);
+        const waiting = rows.filter(r => r.status === 'new').length;
+        $('contactSummary').textContent = `${shown.length}件を表示（未対応 ${waiting}件）`;
+        $('contactTableBody').innerHTML = shown.length ? shown.map(r => {
+          const mail = /^[^\s@"<>]+@[^\s@"<>]+\.[^\s@"<>]+$/.test(r.email)
+            ? `<a href="mailto:${escapeHtml(r.email)}?subject=${encodeURIComponent('【Cancer Gift】お問い合わせへのお返事')}">${escapeHtml(r.email)}</a>`
+            : escapeHtml(r.email);
+          return `
+          <tr>
+            <td class="nowrap">${escapeHtml(formatDate(r.created_at))}</td>
+            <td>${escapeHtml(r.name)}</td>
+            <td>${mail}</td>
+            <td class="msg-cell">${escapeHtml(r.message)}</td>
+            <td class="nowrap">${escapeHtml(STATUS[r.status] || '')}${r.done_at ? `<br><span style="font-size: 11.5px; color: var(--text-muted);">${escapeHtml(formatDate(r.done_at))}</span>` : ''}</td>
+            <td class="nowrap"><div class="ops">${r.status === 'new'
+              ? `<button class="btn-pill small" type="button" data-done="${r.id}">対応済みにする</button>`
+              : `<button class="btn-pill small" type="button" data-back="${r.id}">未対応に戻す</button>`}
+              <button class="btn-pill small" type="button" data-delete="${r.id}">削除</button></div></td>
+          </tr>`;
+        }).join('')
+          : '<tr><td colspan="6" style="color: var(--text-muted);">該当するお問い合わせはありません。</td></tr>';
+      }
+
+      async function setStatus(id, status) {
+        const { error } = await S.client.from('cg_contacts')
+          .update({ status, done_at: status === 'done' ? new Date().toISOString() : null }).eq('id', id);
+        if (error) { showToast('変更できませんでした。'); return; }
+        showToast(`「${STATUS[status]}」にしました。`);
+        loadContacts();
+      }
+
+      async function removeContact(id) {
+        const r = rows.find(x => x.id === id);
+        if (!r || !confirm(`${r.name} さまのお問い合わせを削除します。元に戻せません。よろしいですか？`)) return;
+        const { error } = await S.client.from('cg_contacts').delete().eq('id', id);
+        if (error) { showToast('削除できませんでした。'); return; }
+        showToast('削除しました。');
+        loadContacts();
+      }
+
+      $('contactFilter').addEventListener('change', renderContacts);
+      $('contactReloadBtn').addEventListener('click', loadContacts);
+      $('contactTableBody').addEventListener('click', e => {
+        const b = e.target.closest('[data-done], [data-back], [data-delete]');
+        if (!b) return;
+        const d = b.dataset;
+        if (d.done) setStatus(parseInt(d.done, 10), 'done');
+        else if (d.back) setStatus(parseInt(d.back, 10), 'new');
+        else removeContact(parseInt(d.delete, 10));
+      });
+
+      S.init({
+        role: 'admin',
+        wrongRoleText: 'このアカウントは運営サイト用ではありません。運営のアカウントでログインしてください。',
+        onReady: loadContacts
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1888,6 +1888,19 @@
       font-weight: 500;
     }
 
+    /* 運営について・お問い合わせ */
+    .about-box { max-width: 640px; margin: 0 auto 20px; }
+    .about-story {
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.9;
+      color: var(--accent-dark);
+    }
+    .about-org { text-align: center; font-size: 13px; color: var(--text-sub); margin-top: 10px; }
+    #contactFormPanel { max-width: 640px; margin: 0 auto 20px; }
+    .about-staff-link { text-align: center; font-size: 12px; margin-top: 8px; }
+    .about-staff-link a { color: var(--text-muted); cursor: pointer; text-decoration: underline; }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--sky-border);
@@ -2640,6 +2653,24 @@
         </div>
       </section>
 
+      <!-- ==================== 4. 運営について ==================== -->
+      <section id="page-about" class="page-view">
+        <div class="section-head">
+          <span class="section-en">ABOUT US</span>
+          <span class="section-jp">運営について</span>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="panel-box about-box">
+          <p class="about-story">cancergift.co は、がんを経験した女性達により立ち上げられました。</p>
+          <p class="about-org">運営：一般社団法人プラスライフステージ</p>
+        </div>
+
+        <div class="panel-box" id="contactFormPanel"></div>
+
+        <p class="about-staff-link"><a onclick="navigateTo('admin')">運営チームの方はこちら</a></p>
+      </section>
+
       <!-- ==================== 5. MAAIQ 運営管理 ==================== -->
       <section id="page-admin" class="page-view">
         <div class="section-head">
@@ -2720,7 +2751,7 @@
         <a onclick="navigateTo('items')">ギフトの中身</a>
         <a onclick="navigateTo('gift')">応援ギフト</a>
         <a onclick="navigateTo('chat')">よくある質問</a>
-        <a onclick="navigateTo('admin')">Cancer Gift運営</a>
+        <a onclick="navigateTo('about')">運営について・お問い合わせ</a>
       </div>
       <div>Cancer Gift（キャンサーギフト）— 「がんと向き合う期間」をもっとプラスに｜個人情報保護方針・秘密厳守</div>
     </footer>
@@ -2918,7 +2949,7 @@
     // 3. ページ切り替え（全4ページ連動）
     // =========================================================
     function navigateTo(pageId) {
-      const validPages = ['top', 'items', 'gift', 'chat', 'admin'];
+      const validPages = ['top', 'items', 'gift', 'chat', 'about', 'admin'];
       // 品物の特設ページ（#item-1 や #item-ローマ字の名前）
       const itemMatch = /^item-([A-Za-z0-9_-]+)$/.exec(String(pageId || ''));
       const itemIndex = itemMatch ? findGiftItemIndex(itemMatch[1]) : -1;
@@ -4437,6 +4468,79 @@
       renderAll();
     }
 
+    // ---- 運営について：お問い合わせフォーム ----
+    // 送った内容は Supabase の表 cg_contacts に入り、運営サイト（/admin/contacts.html）で運営だけが読める（supabase/supabase_contacts.sql）
+    // ブラウザには保存しない
+    let contactSent = false;
+
+    function renderContactForm() {
+      const box = document.getElementById('contactFormPanel');
+      if (!box) return;
+      if (contactSent) {
+        box.innerHTML = `
+          <h3 style="font-size: 16px; font-weight: 500; color: var(--accent-dark); margin-bottom: 8px;">お問い合わせを受け付けました</h3>
+          <p style="font-size: 13.5px; color: var(--text-sub); line-height: 1.9;">ありがとうございます。内容を確かめて、入力いただいたメールアドレスにお返事します。お返事まで少しお時間をいただくことがあります。</p>`;
+        return;
+      }
+      const open = isSupabaseConnected && !!supabaseClient;
+      const dis = open ? '' : 'disabled';
+      box.innerHTML = `
+        <h3 style="font-size: 16px; font-weight: 500; color: var(--accent-dark); margin-bottom: 6px;">お問い合わせ</h3>
+        <p style="font-size: 13px; color: var(--text-sub); margin-bottom: 14px;">このフォームから送ると、Cancer Gift の運営に届きます。お返事はメールでお送りします。</p>
+        ${open ? '' : '<p class="order-locked">ただいま、お問い合わせの受付を準備しています。</p>'}
+        <form class="order-form" onsubmit="event.preventDefault(); submitContact();" novalidate>
+          <div class="form-group">
+            <label for="contact_name">お名前<span class="req">必須</span></label>
+            <input type="text" id="contact_name" maxlength="60" autocomplete="name" ${dis} />
+          </div>
+          <div class="form-group">
+            <label for="contact_email">お返事先のメールアドレス<span class="req">必須</span></label>
+            <input type="email" id="contact_email" maxlength="120" autocomplete="email" inputmode="email" ${dis} />
+          </div>
+          <div class="form-group">
+            <label for="contact_message">お問い合わせの内容<span class="req">必須</span></label>
+            <textarea id="contact_message" rows="6" maxlength="1500" ${dis}></textarea>
+            <p class="hint">病名や治療の内容など、病気に関することは書かなくて大丈夫です。</p>
+          </div>
+          <div class="hp-field" aria-hidden="true"><label>この欄は空のままにしてください<input type="text" id="contact_website" tabindex="-1" autocomplete="off" /></label></div>
+          <label class="consent"><input type="checkbox" id="contact_consent" ${dis} />入力した内容は、このお問い合わせへのお返事にだけ使われることに同意します。</label>
+          <div class="code-msg" id="contactMessage"></div>
+          <button class="btn-pill primary" type="submit" id="contactSubmitButton" ${dis}>送る</button>
+        </form>`;
+    }
+
+    function showContactMessage(text) {
+      const el = document.getElementById('contactMessage');
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'code-msg' + (text ? ' error' : '');
+    }
+
+    async function submitContact() {
+      if (!isSupabaseConnected || !supabaseClient) return;
+      if (document.getElementById('contact_website').value) return; // 自動送信（いたずら）を防ぐ
+      const val = id => String(document.getElementById(id).value || '').normalize('NFKC').trim();
+      const v = { name: val('contact_name').slice(0, 60), email: val('contact_email').slice(0, 120), message: val('contact_message').slice(0, 1500) };
+      if (!v.name) { showContactMessage('「お名前」を入力してください。'); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) { showContactMessage('メールアドレスをご確認ください。'); return; }
+      if (!v.message) { showContactMessage('「お問い合わせの内容」を入力してください。'); return; }
+      if (!document.getElementById('contact_consent').checked) { showContactMessage('内容をご確認のうえ、同意のチェックを入れてください。'); return; }
+      showContactMessage('');
+      const btn = document.getElementById('contactSubmitButton');
+      btn.disabled = true;
+      btn.textContent = '送っています…';
+      const { error } = await supabaseClient.rpc('cg_submit_contact', { p_name: v.name, p_email: v.email, p_message: v.message });
+      if (!error) {
+        contactSent = true;
+        renderContactForm();
+        showToast('お問い合わせを送りました。');
+      } else {
+        btn.disabled = false;
+        btn.textContent = '送る';
+        showContactMessage('送れませんでした。通信の状態を確かめて、もう一度お試しください。');
+      }
+    }
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -4451,6 +4555,7 @@
       const isItem = /^item-/.test(hash);
       if (hash && !isItem) navigateTo(hash);
       await initData();
+      renderContactForm();
       if (isItem) navigateTo(hash);
     });
   </script>
