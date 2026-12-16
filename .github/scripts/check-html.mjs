@@ -16,6 +16,7 @@ if (!/<html[^>]*lang="ja"/.test(html)) errors.push('<html lang="ja"> があり�
 const REQUIRED = {
   "index.html": ["page-top", "page-gift", "page-chat", "faqSearchInput", "faqResults", "faqCrisisBox", "faqAdminPanel", "page-admin", "codeEntryPanel", "orderFormPanel", "adminSiteLink"],
   "admin/index.html": ["authView", "appView", "companyPanel", "hrAccountPanel", "adminIssuePanel", "adminCodeTableBody", "logoutBtn"],
+  "admin/items.html": ["authView", "appView", "itemListPanel", "itemTableBody", "itemFormPanel", "logoutBtn"],
 };
 const key = file.replace(/\\/g, "/").replace(/^\.\//, "");
 const requiredIds = REQUIRED[key] ?? REQUIRED["index.html"];

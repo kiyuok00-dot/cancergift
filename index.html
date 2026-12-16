@@ -197,6 +197,56 @@
     .item-body .item-note { font-size: 11.5px; color: var(--text-muted); margin-top: 8px; }
     .item-body a { display: inline-block; margin-top: 10px; font-size: 12.5px; color: var(--accent-dark); }
     .item-cta { text-align: center; margin-top: 36px; }
+    /* 一覧のカードは、特設ページへの入り口 */
+    .item-card.is-link { cursor: pointer; transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+    .item-card.is-link:hover { border-color: var(--sky-light); box-shadow: 0 6px 22px rgba(132, 187, 63, 0.12); }
+    .item-card.is-link:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+    .item-body .item-more { display: inline-block; margin-top: 12px; font-size: 12.5px; color: var(--accent-dark); letter-spacing: 0.08em; border-bottom: 1px solid var(--sky-light); padding-bottom: 1px; }
+
+    /* 品物ごとの特設ページ */
+    .feature-crumb { font-size: 12px; color: var(--text-muted); margin-bottom: 26px; letter-spacing: 0.06em; }
+    .feature-crumb a { color: var(--accent-dark); text-decoration: none; cursor: pointer; }
+    .feature-crumb a:hover { text-decoration: underline; }
+    .feature-hero-photo { max-width: 880px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: linear-gradient(160deg, var(--sky-pale) 0%, #EAF6F8 55%, #FBF8E4 100%); display: flex; align-items: center; justify-content: center; }
+    .feature-hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .feature-hero-photo span { font-family: var(--font-en); font-style: italic; font-size: 34px; color: var(--gift-blue); letter-spacing: 0.08em; }
+    .feature-head { text-align: center; margin: 40px auto 0; max-width: 40em; }
+    .feature-no { font-family: var(--font-en); font-style: italic; font-size: 20px; color: var(--gift-blue); letter-spacing: 0.1em; }
+    .feature-sponsor { font-size: 12px; color: var(--accent-dark); letter-spacing: 0.12em; margin-top: 6px; }
+    .feature-head h1 { font-family: var(--font-serif); font-size: 26px; font-weight: 500; letter-spacing: 0.14em; line-height: 1.6; margin-top: 10px; }
+    .feature-head .section-line { margin-top: 18px; }
+    .feature-catch { font-family: var(--font-serif); font-size: 16px; color: var(--text-main); line-height: 2.1; margin-top: 22px; white-space: pre-wrap; }
+    .feature-story { max-width: 36em; margin: 0 auto; font-size: 14px; color: var(--text-sub); line-height: 2.2; white-space: pre-wrap; }
+    .feature-points { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; max-width: 880px; margin: 0 auto; list-style: none; }
+    .feature-points li { background: var(--sky-pale); border-radius: 14px; padding: 28px 24px 26px; text-align: center; }
+    .feature-points .point-no { font-family: var(--font-en); font-style: italic; font-size: 26px; color: var(--sky); line-height: 1; }
+    .feature-points h3 { font-family: var(--font-serif); font-size: 15.5px; font-weight: 500; color: var(--accent-dark); letter-spacing: 0.1em; margin: 12px 0 10px; }
+    .feature-points p { font-size: 13px; color: var(--text-sub); line-height: 2; white-space: pre-wrap; text-align: left; }
+    .feature-brand { max-width: 720px; margin: 0 auto; border: 1px solid var(--sky-border); border-radius: 14px; padding: 34px 32px; text-align: center; }
+    .feature-brand .feature-brand-en { font-family: var(--font-en); font-style: italic; font-size: 20px; color: var(--gift-blue); letter-spacing: 0.08em; }
+    .feature-brand h3 { font-family: var(--font-serif); font-size: 17px; font-weight: 500; letter-spacing: 0.12em; margin: 4px 0 14px; }
+    .feature-brand p { font-size: 13.5px; color: var(--text-sub); line-height: 2.1; white-space: pre-wrap; text-align: left; }
+    .feature-brand .btn-pill { margin-top: 20px; }
+    .feature-brand .feature-brand-note { font-size: 11.5px; color: var(--text-muted); margin-top: 10px; text-align: center; }
+    .feature-pending { max-width: 34em; margin: 0 auto; text-align: center; font-size: 14px; color: var(--text-sub); line-height: 2.1; }
+    .feature-cta { margin: 72px auto 0; max-width: 880px; border-radius: 16px; padding: 44px 28px; text-align: center; background: linear-gradient(160deg, #F7FBEF 0%, #EEF8FA 60%, #FBF8E6 100%); }
+    .feature-cta .feature-cta-en { font-family: var(--font-en); font-style: italic; font-size: 22px; color: var(--gift-blue); letter-spacing: 0.08em; }
+    .feature-cta h3 { font-family: var(--font-serif); font-size: 18px; font-weight: 500; letter-spacing: 0.12em; margin: 4px 0 12px; }
+    .feature-cta p { font-size: 13.5px; color: var(--text-sub); line-height: 2; }
+    .feature-cta .feature-cta-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 22px; }
+    .feature-others { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; max-width: 880px; margin: 0 auto; }
+    .feature-others .item-card .item-body { padding: 14px 16px 16px; }
+    .feature-others .item-card h3 { font-size: 14.5px; margin-bottom: 0; }
+    @media (max-width: 720px) {
+      .feature-hero-photo { border-radius: 10px; aspect-ratio: 4 / 3; }
+      .feature-head { margin-top: 28px; }
+      .feature-head h1 { font-size: 21px; letter-spacing: 0.1em; }
+      .feature-catch { font-size: 15px; }
+      .feature-story { font-size: 13.5px; }
+      .feature-brand { padding: 28px 20px; }
+      .feature-cta { padding: 36px 18px; margin-top: 56px; }
+      .feature-cta .feature-cta-btns .btn-pill { width: 100%; }
+    }
     /* 応援ギフトの申込 */
     .gift-mimosa {
       height: 240px;
@@ -2501,6 +2551,11 @@
         </div>
       </section>
 
+      <!-- 品物ごとの特設ページ（#item-番号 で開く。中身は gift-items.js から作る） -->
+      <section id="page-item" class="page-view">
+        <div id="itemFeature"></div>
+      </section>
+
       <section id="page-gift" class="page-view">
         <div class="section-head">
           <span class="section-en">SUPPORT GIFT</span>
@@ -2724,10 +2779,29 @@
       const statusEl = document.getElementById('dbStatusText');
       if (supabaseClient) {
         try {
-          const [faqRes, settingRes] = await Promise.all([
+          const [faqRes, settingRes, itemRes] = await Promise.all([
             supabaseClient.from('cg_faqs').select('*').order('sort_order', { ascending: true }),
-            supabaseClient.from('cg_settings').select('*').in('key', ['hr_contact', 'housework_services'])
+            supabaseClient.from('cg_settings').select('*').in('key', ['hr_contact', 'housework_services']),
+            supabaseClient.from('cg_gift_items').select('*').eq('visible', true).order('sort_order', { ascending: true })
           ]);
+
+          // ギフトの中身：運営サイトで登録した品物があれば、gift-items.js の代わりにそれを並べる
+          if (!itemRes.error && Array.isArray(itemRes.data) && itemRes.data.length > 0) {
+            window.CANCER_GIFT_ITEMS = itemRes.data.map(r => ({
+              id: r.id,
+              name: r.name,
+              sponsor: r.sponsor,
+              catch: r.catch_copy,
+              description: r.description,
+              points: Array.isArray(r.points) ? r.points : [],
+              image: r.image_url,
+              pageUrl: r.page_url,
+              link: r.sponsor_url,
+              sponsorAbout: r.sponsor_about,
+              note: r.note,
+              ready: true
+            }));
+          }
 
           if (!faqRes.error && faqRes.data) {
             isSupabaseConnected = true;
@@ -2815,16 +2889,22 @@
     // =========================================================
     function navigateTo(pageId) {
       const validPages = ['top', 'items', 'gift', 'chat', 'admin'];
-      const target = validPages.includes(pageId) ? pageId : 'top';
+      // 品物の特設ページ（#item-1 や #item-ローマ字の名前）
+      const itemMatch = /^item-([A-Za-z0-9_-]+)$/.exec(String(pageId || ''));
+      const itemIndex = itemMatch ? findGiftItemIndex(itemMatch[1]) : -1;
+      const target = itemIndex >= 0 ? 'item' : (validPages.includes(pageId) ? pageId : 'top');
+      if (itemIndex >= 0) renderItemFeature(itemIndex);
 
       document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
       document.getElementById('page-' + target).classList.add('active');
 
+      // 特設ページを見ているあいだは、上のメニューの「ギフトの中身」を選んだ状態にする
+      const navPage = target === 'item' ? 'items' : target;
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.page === target);
+        btn.classList.toggle('active', btn.dataset.page === navPage);
       });
 
-      window.location.hash = target;
+      window.location.hash = itemIndex >= 0 ? pageId : target;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -3936,28 +4016,140 @@
     }
 
     // ---- ギフトの中身（gift-items.js の内容を並べる）----
+    function getGiftItems() {
+      return Array.isArray(window.CANCER_GIFT_ITEMS) ? window.CANCER_GIFT_ITEMS : [];
+    }
+
+    // 特設ページのアドレスに使う名前（id がなければ、上からの番号）
+    function giftItemSlug(it, i) {
+      const id = String((it && it.id) || '');
+      return /^[A-Za-z0-9_-]+$/.test(id) ? id : String(i + 1);
+    }
+
+    function findGiftItemIndex(slug) {
+      return getGiftItems().findIndex((it, i) => giftItemSlug(it, i) === slug);
+    }
+
+    // 写真は assets/items/ のファイルか、運営サイトから Supabase に入れたものだけ使う
+    function giftItemImage(path) {
+      const p = String(path || '');
+      if (/^assets\/items\/[A-Za-z0-9_.\-]+$/.test(p)) return p;
+      const base = String((window.MAAIQ_CONFIG || {}).SUPABASE_URL || '').replace(/\/+$/, '');
+      if (base && p.startsWith(base + '/storage/v1/object/public/cg-gift-items/') && /^[A-Za-z0-9_.:\/\-]+$/.test(p)) return p;
+      return '';
+    }
+
+    // 別の場所で作った特設ページがあればそちらを新しいタブで、なければサイト内の特設ページを開く
+    function openGiftItem(i) {
+      const it = getGiftItems()[i];
+      const external = safeUrl(it && it.pageUrl);
+      if (external && it.ready !== false) {
+        window.open(external, '_blank', 'noopener');
+        return;
+      }
+      navigateTo('item-' + giftItemSlug(it, i));
+    }
+
+    function giftItemCard(it, i, compact) {
+      const img = giftItemImage(it.image);
+      const pending = it.ready === false;
+      const external = !pending && safeUrl(it.pageUrl);
+      return `<article class="item-card is-link" role="link" tabindex="0" aria-label="${escapeHtml(it.name)}の特設ページを開く"
+          onclick="openGiftItem(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGiftItem(${i});}">
+          <div class="item-photo">${img ? `<img src="${escapeHtml(img)}" alt="" loading="lazy">` : '<span>Cancer Gift</span>'}</div>
+          <div class="item-body">
+            ${it.sponsor ? `<div class="item-sponsor">協賛：${escapeHtml(it.sponsor)}</div>` : ''}
+            <h3>${escapeHtml(it.name)}${pending ? '<span class="care-badge">準備中</span>' : ''}</h3>
+            ${compact ? '' : `<p>${escapeHtml(it.catch || it.description)}</p>
+            ${it.note ? `<p class="item-note">${escapeHtml(it.note)}</p>` : ''}
+            <span class="item-more">特設ページを見る${external ? '<span class="visually-hidden">（新しいタブで開きます）</span> ↗' : ''}</span>`}
+          </div>
+        </article>`;
+    }
+
     function renderGiftItems() {
       const box = document.getElementById('giftItemList');
       if (!box) return;
-      const items = Array.isArray(window.CANCER_GIFT_ITEMS) ? window.CANCER_GIFT_ITEMS : [];
+      const items = getGiftItems();
       if (!items.length) {
         box.innerHTML = '<p class="care-empty">ただいま準備中です。</p>';
         return;
       }
-      box.innerHTML = items.map(it => {
-        const img = /^assets\/items\/[A-Za-z0-9_.\-]+$/.test(it.image || '') ? it.image : '';
-        const link = safeUrl(it.link);
-        return `<article class="item-card">
-          <div class="item-photo">${img ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(it.name)}" loading="lazy">` : '<span>Cancer Gift</span>'}</div>
-          <div class="item-body">
-            ${it.sponsor ? `<div class="item-sponsor">協賛：${escapeHtml(it.sponsor)}</div>` : ''}
-            <h3>${escapeHtml(it.name)}${it.ready === false ? '<span class="care-badge">準備中</span>' : ''}</h3>
-            <p>${escapeHtml(it.description)}</p>
-            ${it.note ? `<p class="item-note">${escapeHtml(it.note)}</p>` : ''}
-            ${link && it.ready !== false ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">くわしく見る</a>` : ''}
+      box.innerHTML = items.map((it, i) => giftItemCard(it, i, false)).join('');
+      // 特設ページを開いているときは、そちらも最新の内容にする
+      const m = /^#item-([A-Za-z0-9_-]+)$/.exec(window.location.hash);
+      if (m && findGiftItemIndex(m[1]) >= 0) renderItemFeature(findGiftItemIndex(m[1]));
+    }
+
+    // 特設ページの小見出し（「整える」と同じ、中央の見出し）
+    function featureSubhead(title, lead) {
+      return `<div class="section-head section-subhead">
+          <span class="section-subhead-jp">${escapeHtml(title)}</span>
+          <div class="section-line"></div>
+          ${lead ? `<p class="section-subhead-lead">${escapeHtml(lead)}</p>` : ''}
+        </div>`;
+    }
+
+    function renderItemFeature(i) {
+      const box = document.getElementById('itemFeature');
+      const items = getGiftItems();
+      const it = items[i];
+      if (!box || !it) return;
+      const pending = it.ready === false;
+      const img = giftItemImage(it.image);
+      const points = (Array.isArray(it.points) ? it.points : []).filter(p => p && (p.title || p.text));
+      const link = safeUrl(it.link);
+      const others = items.map((o, j) => j).filter(j => j !== i);
+
+      box.innerHTML = `
+        <nav class="feature-crumb" aria-label="現在の場所">
+          <a onclick="navigateTo('top')">トップ</a> ／ <a onclick="navigateTo('items')">ギフトの中身</a> ／ ${escapeHtml(it.name)}
+        </nav>
+
+        <div class="feature-hero-photo">${img ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(it.name)}">` : '<span>Cancer Gift</span>'}</div>
+
+        <div class="feature-head">
+          <div class="feature-no">Gift Item ${String(i + 1).padStart(2, '0')}</div>
+          ${it.sponsor ? `<div class="feature-sponsor">協賛：${escapeHtml(it.sponsor)}</div>` : ''}
+          <h1>${escapeHtml(it.name)}${pending ? '<span class="care-badge">準備中</span>' : ''}</h1>
+          <div class="section-line"></div>
+          ${it.catch ? `<p class="feature-catch">${escapeHtml(it.catch)}</p>` : ''}
+        </div>
+
+        ${featureSubhead('この品物について')}
+        <p class="feature-story">${escapeHtml(it.description)}</p>
+        ${pending ? '<p class="feature-pending" style="margin-top: 18px;">くわしいご紹介は、ただいま準備中です。<br>もうしばらくお待ちください。</p>' : ''}
+
+        ${points.length ? `${featureSubhead('おすすめのポイント')}
+        <ol class="feature-points">${points.map((p, n) => `<li>
+            <div class="point-no">${String(n + 1).padStart(2, '0')}</div>
+            ${p.title ? `<h3>${escapeHtml(p.title)}</h3>` : ''}
+            ${p.text ? `<p>${escapeHtml(p.text)}</p>` : ''}
+          </li>`).join('')}</ol>` : ''}
+
+        ${it.sponsor && (it.sponsorAbout || (link && !pending)) ? `${featureSubhead('協賛会社さまについて')}
+        <div class="feature-brand">
+          <div class="feature-brand-en">Sponsor</div>
+          <h3>${escapeHtml(it.sponsor)}</h3>
+          ${it.sponsorAbout ? `<p>${escapeHtml(it.sponsorAbout)}</p>` : ''}
+          ${link && !pending ? `<a class="btn-pill" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(it.sponsor)}のサイトを見る</a>
+          <p class="feature-brand-note">新しいタブで、協賛会社さまのサイトが開きます。</p>` : ''}
+        </div>` : ''}
+
+        <div class="feature-cta">
+          <div class="feature-cta-en">Support Gift</div>
+          <h3>応援メッセージとともにお届けします</h3>
+          <p>この品物は、Cancer Gift の応援ギフトに入れてお届けしています。<br>中身はお届けする時期によって変わります。</p>
+          <div class="feature-cta-btns">
+            <button class="btn-pill primary" onclick="navigateTo('gift')">応援ギフトを受け取る</button>
+            <button class="btn-pill" onclick="navigateTo('items')">ギフトの中身の一覧へ</button>
+            <button class="btn-pill" onclick="navigateTo('top')">Cancer Gift のトップへ</button>
           </div>
-        </article>`;
-      }).join('');
+        </div>
+
+        ${others.length ? `${featureSubhead('ほかの品物も見る')}
+        <div class="feature-others">${others.map(j => giftItemCard(items[j], j, true)).join('')}</div>` : ''}
+      `;
     }
 
     // ---- 応援ギフト：お届け先の入力と申し込み ----
