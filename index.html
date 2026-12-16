@@ -440,6 +440,9 @@
       margin-bottom: 36px;
     }
 
+    /* コラムどうしの上下はゆったりあける */
+    .section-head:not(.section-subhead) { padding-top: 48px; }
+
     .section-en {
       font-family: var(--font-en);
       font-size: 28px;
@@ -735,7 +738,8 @@
     .care-blobs {
       list-style: none;
       margin: 22px 0 0;
-      padding: 18px 4px 28px;
+      /* 右の列を下げた分（丸の高さの約4割）だけ下をあけ、お知らせと重ならないようにする */
+      padding: 18px 4px calc(26% + 16px);
       border-top: 1px dashed var(--sky-border);
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -850,7 +854,7 @@
     }
 
     @media (max-width: 720px) {
-      .care-blobs { column-gap: 5%; padding: 14px 0 22%; }
+      .care-blobs { column-gap: 5%; padding: 14px 0 calc(26% + 12px); }
       .care-blob { padding: 14% 12%; }
       .care-blob .tile-en { font-size: 19px; }
       .care-blob .tile-jp { font-size: 10.5px; line-height: 1.5; }
@@ -867,7 +871,7 @@
     .card p.care-blobs-note > span { display: inline-block; }
 
     @media (min-width: 900px) {
-      .benefit-stack > .card > .care-blobs { padding-bottom: 110px; }
+      .benefit-stack > .card > .care-blobs { padding-bottom: 150px; }
       .benefit-stack > .card > .care-blobs-note {
         grid-column: 2;
         grid-row: 6;
@@ -885,7 +889,7 @@
       .benefit-stack > .care-blobs-card > .care-blobs {
         max-width: 560px;
         margin: 0 auto;
-        padding: 0 0 110px;
+        padding: 0 0 150px;
         border-left: none;
       }
       .benefit-stack > .care-blobs-card > .care-blobs-note {
