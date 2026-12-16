@@ -36,3 +36,4 @@ hero-lime.jpg（かぼす）・cancer-gift-logo.png（Cancer Gift のロゴ）�
 - utowa-logo.jpg … 持ち主からもらった UTOWA のロゴ画像を、ぼやけないように輪郭を整えて作り直したものです。
 
 - `assets/articles/award-products-cover.jpg` … Cancer Gift アワード（商品部門）のロゴを、白地と紺の二重の枠で囲んだ表紙画像（持ち主から受け取ったロゴを使用）。
+- utowa-lecture-drapes.jpg・utowa-room-model.jpg・utowa-makeup-lesson.jpg・utowa-joint-project.jpg … 持ち主からもらった cancergift.co の UTOWA 記事の画面から切り抜いて並べた写真です。
