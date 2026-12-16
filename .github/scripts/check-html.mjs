@@ -26,7 +26,18 @@ for (const id of requiredIds) {
   if (!html.includes(`id="${id}"`)) errors.push(`必須要素 id="${id}" が見つかりません`);
 }
 
-const scriptRe = /<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;
+// 構造化データ（検索エンジン向けの JSON）は、JSON として正しいかを確かめる
+const jsonLdRe = /<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi;
+let j;
+while ((j = jsonLdRe.exec(html))) {
+  try {
+    JSON.parse(j[1]);
+  } catch (e) {
+    errors.push(`構造化データ（ld+json）の JSON が正しくありません: ${e.message}`);
+  }
+}
+
+const scriptRe = /<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/gi;
 let m;
 let n = 0;
 while ((m = scriptRe.exec(html))) {

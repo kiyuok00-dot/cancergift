@@ -1,0 +1,6 @@
+# 検索エンジンへのお願い（どのページを見てよいか）
+# 運営サイト（admin/）は各ページに「検索に出さない（noindex）」の印があるので、ここでは止めずに印を読んでもらう
+User-agent: *
+Allow: /
+
+Sitemap: https://cancergift.co/sitemap.xml
