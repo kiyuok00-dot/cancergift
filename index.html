@@ -907,24 +907,27 @@
       .care-blob .blob-shape { transition: none; }
     }
 
-    /* 日常・家事の補助：見出しと説明は上に出し、カードの中はタイルを2列・大きめに並べる */
-    .care-tiles-card > .care-tiles-2col {
+    /* 日常・家事の補助：見出しと説明は上に出し、カードの中はタイルを1列で縦に大きく並べる */
+    .care-tiles-card > .care-tiles-stack {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 640px;
       margin: 0 auto;
       padding: 0;
       border-top: none;
+      border-left: none;
       gap: 16px;
     }
 
-    .care-tiles-2col .care-tile { padding: 18px 20px; }
-    .care-tiles-2col .care-tile .tile-en { font-size: 22px; }
-    .care-tiles-2col .care-tile .tile-jp { font-size: 12px; }
-    .care-tiles-2col .care-tile .care-badge { top: 12px; right: 12px; font-size: 10.5px; }
+    .care-tiles-stack .care-tile { aspect-ratio: 16 / 9; padding: 20px 24px; gap: 4px; }
+    .care-tiles-stack .care-tile .tile-en { font-size: 26px; }
+    .care-tiles-stack .care-tile .tile-jp { font-size: 13.5px; min-height: 0; }
+    .care-tiles-stack .care-tile .care-badge { top: 14px; right: 14px; font-size: 11px; }
 
     @media (min-width: 900px) {
       .benefit-stack > .care-tiles-card { display: block; padding: 40px 36px; }
-      .benefit-stack > .card > .care-tiles-2col {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        max-width: 720px;
+      .benefit-stack > .card > .care-tiles-stack {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 640px;
         margin: 0 auto;
         padding: 0;
         border-left: none;
@@ -933,10 +936,9 @@
     }
 
     @media (max-width: 720px) {
-      .care-tiles-card > .care-tiles-2col { gap: 10px; }
-      .care-tiles-2col .care-tile { padding: 12px 13px; }
-      .care-tiles-2col .care-tile .tile-en { font-size: 17px; }
-      .care-tiles-2col .care-tile .tile-jp { font-size: 10.5px; }
+      .care-tiles-stack .care-tile { aspect-ratio: 4 / 3; padding: 16px 18px; }
+      .care-tiles-stack .care-tile .tile-en { font-size: 22px; }
+      .care-tiles-stack .care-tile .tile-jp { font-size: 12.5px; }
     }
 
     /* 日常・家事の補助（並び順で色を変える。人事・運営がサービスを増やしても6色をくり返す） */
@@ -2311,7 +2313,7 @@
 
         <div class="benefit-stack">
           <div class="card care-tiles-card">
-            <ul class="care-tiles care-tiles-2col" id="careListHousework"></ul>
+            <ul class="care-tiles care-tiles-stack" id="careListHousework"></ul>
           </div>
         </div>
 
