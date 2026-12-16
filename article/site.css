@@ -789,7 +789,7 @@
     }
 
     /* それぞれの見た目（添付の参考資料より） */
-    .tile-calendar { background: linear-gradient(160deg, #C3B8DD 0%, #ABA0CD 100%); }
+    .tile-calendar { background: #FBEBEB; color: #5A4646; }
     .tile-daily { background: linear-gradient(to bottom, #DCEEEE 0 18%, #EAF5F4 18% 100%); color: #3E4A3C; }
     .tile-doctor { background: linear-gradient(160deg, #EDEDED 0%, #E2E2E2 100%); color: #4A4A4A; }
     .tile-checklist { background: #FDECEC; color: #5A4646; background-image: url('../assets/care/checklist-flower-pale.jpg'); background-size: cover; background-position: center; }
