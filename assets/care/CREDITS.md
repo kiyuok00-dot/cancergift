@@ -42,3 +42,4 @@ hero-lime.jpg（かぼす）・cancer-gift-logo.png（Cancer Gift のロゴ）�
 - mimc-soap.jpg・mimc-event.jpg・mimc-lavender-book.jpg・mimc-base.jpg・mimc-cheek.jpg・mimc-rouge.jpg・mimc-field.jpg … 持ち主からもらった cancergift.co の MiMC 記事の画面から切り抜いた写真です（書籍の表紙は、持ち主が掲載の許可を得ています）。
 - breathe-lavender-pale.jpg … Unsplash https://unsplash.com/photos/close-up-photo-of-lavender-SavQfLRm4Do （Unsplash License）。トップの「Breathe」の丸に使用。
 - littlewins-mimosa-pale.jpg … 持ち主から受け取ったミモザの写真（縦長に切り抜き）。トップの「Little Wins」の丸に使用。
+- checklist-flower-pale.jpg … 持ち主から受け取ったピンクの花の写真（縦長に切り抜き）。トップの「Check List」の丸に使用。
