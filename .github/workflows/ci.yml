@@ -38,9 +38,11 @@ jobs:
           node .github/scripts/check-html.mjs admin/index.html
           node .github/scripts/check-html.mjs admin/items.html
           node .github/scripts/check-html.mjs admin/contacts.html
+          node .github/scripts/check-html.mjs admin/articles.html
           node --check staff.js
           node --check config.js
           node --check gift-items.js
+          node --check articles.js
 
       - name: 秘密情報のスキャン
         uses: gitleaks/gitleaks-action@v2

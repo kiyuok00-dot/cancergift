@@ -11,6 +11,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script src="gift-items.js"></script>
+  <script src="articles.js"></script>
   <style>
     :root {
       --sky: #84BB3F;
@@ -251,6 +252,25 @@
       .feature-brand { padding: 28px 20px; }
       .feature-cta { padding: 36px 18px; margin-top: 56px; }
       .feature-cta .feature-cta-btns .btn-pill { width: 100%; }
+    }
+    /* 読みもの（記事の一覧と記事ページ） */
+    .journal-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-top: 8px; }
+    .journal-meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 11.5px; color: var(--text-muted); letter-spacing: 0.08em; margin-bottom: 6px; }
+    .journal-cat { display: inline-block; font-size: 11px; color: var(--accent-dark); border: 1px solid var(--sky-light); border-radius: 999px; padding: 1px 10px; background: var(--white); }
+    .journal-head .journal-meta { justify-content: center; margin: 0 0 6px; }
+    .journal-lead { max-width: 504px; margin: 22px auto 0; font-family: var(--font-serif); font-size: 16px; color: var(--text-main); line-height: 2.1; white-space: pre-wrap; }
+    .journal-body { max-width: 504px; margin: 44px auto 0; }
+    .journal-body h2 { font-family: var(--font-serif); font-size: 18px; font-weight: 500; color: var(--accent-dark); letter-spacing: 0.1em; margin: 44px 0 16px; padding-left: 14px; border-left: 3px solid var(--sky); line-height: 1.6; }
+    .journal-body p { font-size: 14px; color: var(--text-sub); line-height: 2.2; white-space: pre-wrap; margin-bottom: 1.4em; }
+    .journal-body a { color: var(--accent-dark); word-break: break-all; }
+    .journal-link { text-align: center; margin-top: 36px; }
+    .journal-link p { font-size: 11.5px; color: var(--text-muted); margin-top: 10px; }
+    .journal-sponsor { max-width: 504px; margin: 36px auto 0; text-align: right; font-size: 11.5px; color: var(--text-muted); letter-spacing: 0.08em; }
+    .journal-note { max-width: 504px; margin: 44px auto 0; font-size: 12px; color: var(--text-muted); line-height: 1.9; padding-top: 14px; border-top: 1px dashed var(--sky-border); }
+    @media (max-width: 720px) {
+      .journal-lead { font-size: 15px; }
+      .journal-body h2 { font-size: 16.5px; }
+      .journal-body p { font-size: 13.5px; }
     }
     /* 応援ギフトの申込 */
     .gift-mimosa {
@@ -2093,6 +2113,7 @@
         <button class="nav-btn active" data-page="top" onclick="navigateTo('top')">トップ</button>
         <button class="nav-btn" data-page="items" onclick="navigateTo('items')">ギフトの中身</button>
         <button class="nav-btn" data-page="gift" onclick="navigateTo('gift')">応援ギフト</button>
+        <button class="nav-btn" data-page="articles" onclick="navigateTo('articles')">読みもの</button>
         <button class="nav-btn" data-page="chat" onclick="navigateTo('chat')">よくある質問</button>
       </nav>
     </header>
@@ -2628,6 +2649,24 @@
         <div class="panel-box" id="orderFormPanel"></div>
       </section>
 
+      <!-- ==================== 読みもの（記事の一覧） ==================== -->
+      <section id="page-articles" class="page-view">
+        <div class="section-head">
+          <span class="section-en">JOURNAL</span>
+          <span class="section-jp">読みもの</span>
+          <div class="section-line"></div>
+        </div>
+
+        <p class="article-intro">Cancer Gift からのお知らせや、毎日をすこし心地よくするヒントをお届けします。気になるものから、ゆっくりお読みください。</p>
+
+        <div class="journal-list" id="articleList"></div>
+      </section>
+
+      <!-- 記事のページ（#article-ローマ字の名前 で開く。中身は articles.js か運営サイトの登録から作る） -->
+      <section id="page-article" class="page-view">
+        <div id="articleView"></div>
+      </section>
+
       <!-- ==================== 3. CHAT PAGE ==================== -->
       <section id="page-chat" class="page-view">
         <div class="section-head">
@@ -2750,6 +2789,7 @@
         <a onclick="navigateTo('top')">トップ</a>
         <a onclick="navigateTo('items')">ギフトの中身</a>
         <a onclick="navigateTo('gift')">応援ギフト</a>
+        <a onclick="navigateTo('articles')">読みもの</a>
         <a onclick="navigateTo('chat')">よくある質問</a>
         <a onclick="navigateTo('about')">運営について・お問い合わせ</a>
       </div>
@@ -2823,11 +2863,29 @@
       const statusEl = document.getElementById('dbStatusText');
       if (supabaseClient) {
         try {
-          const [faqRes, settingRes, itemRes] = await Promise.all([
+          const [faqRes, settingRes, itemRes, articleRes] = await Promise.all([
             supabaseClient.from('cg_faqs').select('*').order('sort_order', { ascending: true }),
             supabaseClient.from('cg_settings').select('*').in('key', ['hr_contact', 'housework_services']),
-            supabaseClient.from('cg_gift_items').select('*').eq('visible', true).order('sort_order', { ascending: true })
+            supabaseClient.from('cg_gift_items').select('*').eq('visible', true).order('sort_order', { ascending: true }),
+            supabaseClient.from('cg_articles').select('*').eq('visible', true).order('sort_order', { ascending: true })
           ]);
+
+          // 読みもの：運営サイトで登録した記事があれば、articles.js の代わりにそれを並べる
+          if (!articleRes.error && Array.isArray(articleRes.data) && articleRes.data.length > 0) {
+            window.CANCER_GIFT_ARTICLES = articleRes.data.map(r => ({
+              id: r.id,
+              category: r.category,
+              title: r.title,
+              lead: r.lead,
+              body: r.body,
+              image: r.image_url,
+              link: r.link_url,
+              linkLabel: r.link_label,
+              sponsor: r.sponsor || '',
+              date: r.published_on || '',
+              ready: true
+            }));
+          }
 
           // ギフトの中身：運営サイトで登録した品物があれば、gift-items.js の代わりにそれを並べる
           if (!itemRes.error && Array.isArray(itemRes.data) && itemRes.data.length > 0) {
@@ -2949,23 +3007,27 @@
     // 3. ページ切り替え（全4ページ連動）
     // =========================================================
     function navigateTo(pageId) {
-      const validPages = ['top', 'items', 'gift', 'chat', 'about', 'admin'];
+      const validPages = ['top', 'items', 'gift', 'articles', 'chat', 'about', 'admin'];
       // 品物の特設ページ（#item-1 や #item-ローマ字の名前）
       const itemMatch = /^item-([A-Za-z0-9_-]+)$/.exec(String(pageId || ''));
       const itemIndex = itemMatch ? findGiftItemIndex(itemMatch[1]) : -1;
-      const target = itemIndex >= 0 ? 'item' : (validPages.includes(pageId) ? pageId : 'top');
+      // 読みものの記事ページ（#article-ローマ字の名前）
+      const articleMatch = /^article-([A-Za-z0-9_-]+)$/.exec(String(pageId || ''));
+      const articleIndex = articleMatch ? findArticleIndex(articleMatch[1]) : -1;
+      const target = itemIndex >= 0 ? 'item' : articleIndex >= 0 ? 'article' : (validPages.includes(pageId) ? pageId : 'top');
       if (itemIndex >= 0) renderItemFeature(itemIndex);
+      if (articleIndex >= 0) renderArticle(articleIndex);
 
       document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
       document.getElementById('page-' + target).classList.add('active');
 
       // 特設ページを見ているあいだは、上のメニューの「ギフトの中身」を選んだ状態にする
-      const navPage = target === 'item' ? 'items' : target;
+      const navPage = target === 'item' ? 'items' : target === 'article' ? 'articles' : target;
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.page === navPage);
       });
 
-      window.location.hash = itemIndex >= 0 ? pageId : target;
+      window.location.hash = (itemIndex >= 0 || articleIndex >= 0) ? pageId : target;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2986,6 +3048,7 @@
       renderCodeArea();
       renderOrderForm();
       renderGiftItems();
+      renderArticles();
     }
 
     // =========================================================
@@ -4329,6 +4392,143 @@
       `;
     }
 
+    // ---- 読みもの（articles.js か、運営サイトで登録した記事を並べる）----
+    function getArticles() {
+      return Array.isArray(window.CANCER_GIFT_ARTICLES) ? window.CANCER_GIFT_ARTICLES : [];
+    }
+
+    function articleSlug(a, i) {
+      const id = String((a && a.id) || '');
+      return /^[A-Za-z0-9_-]+$/.test(id) ? id : String(i + 1);
+    }
+
+    function findArticleIndex(slug) {
+      return getArticles().findIndex((a, i) => articleSlug(a, i) === slug);
+    }
+
+    // 写真は assets/articles/ のファイルか、運営サイトから Supabase に入れたものだけ使う
+    function articleImage(path) {
+      const p = String(path || '');
+      if (/^assets\/articles\/[A-Za-z0-9_.\-]+$/.test(p)) return p;
+      const base = String((window.MAAIQ_CONFIG || {}).SUPABASE_URL || '').replace(/\/+$/, '');
+      if (base && p.startsWith(base + '/storage/v1/object/public/cg-articles/') && /^[A-Za-z0-9_.:\/\-]+$/.test(p)) return p;
+      return '';
+    }
+
+    // 日付（2027-01-15）を「2027.01.15」の形にする。形が違うときは出さない
+    function articleDate(d) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || ''));
+      return m ? `${m[1]}.${m[2]}.${m[3]}` : '';
+    }
+
+    function articleMeta(a) {
+      const date = articleDate(a.date);
+      if (!a.category && !date) return '';
+      return `<div class="journal-meta">${a.category ? `<span class="journal-cat">${escapeHtml(a.category)}</span>` : ''}${date ? `<span>${escapeHtml(date)}</span>` : ''}</div>`;
+    }
+
+    // 本文の中の https:// の URL だけをリンクにする（それ以外の文字はそのまま文字として出す）
+    function linkifyText(text) {
+      return String(text || '').split(/(https:\/\/[^\s"'<>「」（）、。]+)/).map((part, n) => {
+        if (n % 2 === 1 && safeUrl(part)) {
+          return `<a href="${escapeHtml(part)}" target="_blank" rel="noopener noreferrer">${escapeHtml(part)}</a>`;
+        }
+        return escapeHtml(part);
+      }).join('');
+    }
+
+    // 本文：「## 」で始まる行は小見出し、空の行で段落を分ける
+    function articleBodyHtml(body) {
+      const blocks = [];
+      let para = [];
+      const flush = () => {
+        if (para.length) blocks.push(`<p>${linkifyText(para.join('\n'))}</p>`);
+        para = [];
+      };
+      String(body || '').replace(/\r\n?/g, '\n').split('\n').forEach(line => {
+        const h = /^\s*(?:##|＃＃)\s*(.+)$/.exec(line);
+        if (h) { flush(); blocks.push(`<h2>${escapeHtml(h[1].trim())}</h2>`); return; }
+        if (!line.trim()) { flush(); return; }
+        para.push(line);
+      });
+      flush();
+      return blocks.join('');
+    }
+
+    function articleCard(a, i, compact) {
+      const img = articleImage(a.image);
+      const pending = a.ready === false;
+      const slug = articleSlug(a, i);
+      return `<article class="item-card is-link" role="link" tabindex="0" aria-label="${escapeHtml(a.title)}を読む"
+          onclick="navigateTo('article-${slug}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('article-${slug}');}">
+          <div class="item-photo">${img ? `<img src="${escapeHtml(img)}" alt="" loading="lazy">` : '<span>Cancer Gift</span>'}</div>
+          <div class="item-body">
+            ${articleMeta(a)}
+            <h3>${escapeHtml(a.title)}${pending ? '<span class="care-badge">準備中</span>' : ''}</h3>
+            ${compact ? '' : `${a.lead ? `<p>${escapeHtml(a.lead)}</p>` : ''}
+            <span class="item-more">記事を読む</span>`}
+          </div>
+        </article>`;
+    }
+
+    function renderArticles() {
+      const box = document.getElementById('articleList');
+      if (!box) return;
+      const list = getArticles();
+      box.innerHTML = list.length
+        ? list.map((a, i) => articleCard(a, i, false)).join('')
+        : '<p class="care-empty">記事は、ただいま準備中です。</p>';
+      // 記事のページを開いているときは、そちらも最新の内容にする
+      const m = /^#article-([A-Za-z0-9_-]+)$/.exec(window.location.hash);
+      if (m && findArticleIndex(m[1]) >= 0) renderArticle(findArticleIndex(m[1]));
+    }
+
+    function renderArticle(i) {
+      const box = document.getElementById('articleView');
+      const list = getArticles();
+      const a = list[i];
+      if (!box || !a) return;
+      const pending = a.ready === false;
+      const img = articleImage(a.image);
+      const link = safeUrl(a.link);
+      const body = articleBodyHtml(a.body);
+      const others = list.map((o, j) => j).filter(j => j !== i);
+
+      box.innerHTML = `
+        <nav class="feature-crumb" aria-label="現在の場所">
+          <a onclick="navigateTo('top')">トップ</a> ／ <a onclick="navigateTo('articles')">読みもの</a> ／ ${escapeHtml(a.title)}
+        </nav>
+
+        ${img ? `<div class="feature-hero-photo"><img src="${escapeHtml(img)}" alt="${escapeHtml(a.title)}"></div>` : ''}
+
+        <div class="feature-head journal-head">
+          ${articleMeta(a)}
+          <h1>${escapeHtml(a.title)}${pending ? '<span class="care-badge">準備中</span>' : ''}</h1>
+          <div class="section-line"></div>
+          ${a.lead ? `<p class="journal-lead">${escapeHtml(a.lead)}</p>` : ''}
+        </div>
+
+        ${body ? `<div class="journal-body">${body}</div>` : ''}
+        ${pending || !body ? '<p class="feature-pending" style="margin-top: 36px;">くわしい記事は、ただいま準備中です。<br>もうしばらくお待ちください。</p>' : ''}
+
+        ${link && !pending ? `<div class="journal-link">
+          <a class="btn-pill primary" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.linkLabel || 'くわしく見る')}</a>
+          <p>新しいタブで開きます。</p>
+        </div>` : ''}
+
+        ${a.sponsor ? `<p class="journal-sponsor">協賛：${escapeHtml(a.sponsor)}</p>` : ''}
+
+        <p class="journal-note">※ここに書かれているのは一般的な情報です。体を動かすことなど、体調に関わることは、その日の体調に合わせて無理のない範囲で行い、治療中の方や不安のある方は担当医にご相談ください。</p>
+
+        ${others.length ? `${featureSubhead('ほかの記事も読む')}
+        <div class="feature-others">${others.map(j => articleCard(list[j], j, true)).join('')}</div>` : ''}
+
+        <div class="item-cta">
+          <button class="btn-pill" onclick="navigateTo('articles')">読みものの一覧へ</button>
+        </div>
+      `;
+    }
+
     // ---- 応援ギフト：お届け先の入力と申し込み ----
     // 入力された名前・住所などは、この画面から申込メール用の URL に送るだけで、ブラウザやデータベースには保存しない
     const ORDER_FIELDS = [
@@ -4551,8 +4751,8 @@
     // 起動処理
     window.addEventListener('DOMContentLoaded', async () => {
       const hash = window.location.hash.replace('#', '');
-      // 品物の特設ページ（#item-〜）は、品物の一覧を読み込んでから開く
-      const isItem = /^item-/.test(hash);
+      // 品物の特設ページ（#item-〜）と記事のページ（#article-〜）は、一覧を読み込んでから開く
+      const isItem = /^(item|article)-/.test(hash);
       if (hash && !isItem) navigateTo(hash);
       await initData();
       renderContactForm();
