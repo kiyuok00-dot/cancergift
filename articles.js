@@ -242,6 +242,8 @@ window.CANCER_GIFT_ARTICLES = [
       '化学療法中は、いつもより肌のトーンがダウンしがち。UTOWA カラーカウンセリングで、今の自分に似合う色をブラッシュアップしました。',
       '（株式会社UTOWA「paula dorf beauty studio」「UTOWA AOYAMA」にて）',
       '',
+      '[写真] assets/articles/utowa-counseling.jpg カラーカウンセリングの様子',
+      '',
       '## 化学療法中のトーンダウンに合わせて、今を楽しむ',
       'パーソナルカラーとは、その人に調和し、最大限に魅力的にみせる色のグループのことです。体調の変化とともに変わることもあり、化学療法中は肌トラブルや色素沈着がおこりやすく、いつもより肌の色がくすむことも。',
       '「隠すのではなく、今の肌に合わせて色を選び直せばよいだけ！」と教えてくれるのは、UTOWA カラーアナリストの熊谷葉子さんです。',
@@ -271,7 +273,7 @@ window.CANCER_GIFT_ARTICLES = [
       '廣瀬佐都子さん（UTOWA PR）',
       'がん治療中の女性を応援する活動を、定期的に行ってくださっています。'
     ].join('\n'),
-    image: 'assets/articles/utowa-counseling.jpg',
+    image: 'assets/articles/utowa-logo.jpg',
     link: '',
     linkLabel: '',
     sponsor: '',
