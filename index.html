@@ -3901,9 +3901,11 @@
     // ---- 応援ギフト：コードの確認 ----
     // ふだんはコードなしで申し込めます。config.js で REQUIRE_CODE: true にすると、引き換えコードが必要になります
     const REQUIRE_CODE = MAAIQ_CONFIG.REQUIRE_CODE === true;
-    // 申込内容を受け取り、Cancer Gift にメールを送る Google Apps Script の URL（docs/ORDER_MAIL.md）
+    // お届け先の受け取り先：ふだんは Supabase の表（運営サイトで見る。docs/ORDER_MAIL.md）。
+    // Supabase につながらないときだけ、config.js の Google Apps Script の URL を使う
     const ORDER_ENDPOINT = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(MAAIQ_CONFIG.ORDER_ENDPOINT || '') ? MAAIQ_CONFIG.ORDER_ENDPOINT : '';
-    let pendingOrder = null;     // メールが送れなかったときに、もう一度送るための控え（画面の中だけ）
+    let pendingOrder = null;     // 送れなかったときに、もう一度送るための控え（画面の中だけ）
+    function orderReceiverReady() { return isSupabaseConnected || !!ORDER_ENDPOINT; }
 
     function renderCodeArea() {
       const box = document.getElementById('codeEntryPanel');
@@ -4129,7 +4131,7 @@
     }
 
     // ---- 応援ギフト：お届け先の入力と申し込み ----
-    // 入力された名前・住所などは、この画面から申込メール用の URL に送るだけで、ブラウザやデータベースには保存しない
+    // 入力された名前・住所などは、運営だけが読める Supabase の表に送る（ブラウザには残さない）
     const ORDER_FIELDS = [
       { id: 'name', label: 'お名前', required: true, type: 'text', autocomplete: 'name', max: 60 },
       { id: 'kana', label: 'ふりがな', required: false, type: 'text', autocomplete: 'off', max: 60 },
@@ -4149,14 +4151,14 @@
             <strong>お届け先を受け付けました</strong><br>
             応援メッセージとともに、ギフトをお届けします。
             <div class="order-no">${escapeHtml(lastOrder.order_no)}</div>
-            上の受付番号を控えておいてください。${lastOrder.demo ? '（お試し中のため、どこにも送られていません）' : '入力いただいたメールアドレスに、受付の控えをお送りしました。発送の準備ができたら、Cancer Gift からご案内します。'}
+            上の受付番号を控えておいてください。${lastOrder.demo ? '（お試し中のため、どこにも送られていません）' : '発送の準備ができたら、入力いただいたメールアドレスに Cancer Gift からご案内します。'}
           </div>
           ${pendingOrder ? `<div class="code-msg error" style="margin-top: 12px;">お届け先を Cancer Gift に送れませんでした。通信の状態を確かめて、もう一度送ってください。</div>
           <div class="code-form"><button class="btn-pill primary" onclick="sendPendingOrder()">もう一度送る</button></div>` : ''}`;
         return;
       }
-      // 受け取り先（Google Apps Script）が未設定のあいだは、入力しても届かないので受付を止めておく
-      const open = !!ORDER_ENDPOINT;
+      // 受け取り先が使えないあいだは、入力しても届かないので受付を止めておく
+      const open = orderReceiverReady();
       const ready = open && (!REQUIRE_CODE || !!currentCode);
       const fields = ORDER_FIELDS.map(f => {
         const attrs = `id="order_${f.id}" name="${f.id}" maxlength="${f.max}" ${f.required ? 'required' : ''} ${f.autocomplete ? `autocomplete="${f.autocomplete}"` : ''} ${f.placeholder ? `placeholder="${escapeHtml(f.placeholder)}"` : ''} ${f.inputmode ? `inputmode="${f.inputmode}"` : ''} ${ready ? '' : 'disabled'}`;
@@ -4203,6 +4205,23 @@
       return { value: v };
     }
 
+    // 送れたら受付番号を、送れなかったら null を返す
+    async function sendOrder(order) {
+      if (isSupabaseConnected && supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient.rpc('cg_submit_order', {
+            p_name: order.name, p_kana: order.kana, p_postal: order.postal, p_address: order.address,
+            p_phone: order.phone, p_email: order.email, p_note: order.note,
+            p_code: order.code || '', p_order_no: order.code ? order.order_no : ''
+          });
+          return !error && data ? data : null;
+        } catch (e) {
+          return null;
+        }
+      }
+      return (await sendOrderMail(order)) ? order.order_no : null;
+    }
+
     async function sendOrderMail(order) {
       if (!ORDER_ENDPOINT) return false;
       try {
@@ -4216,7 +4235,7 @@
     }
 
     async function submitOrder() {
-      if (!ORDER_ENDPOINT) return;
+      if (!orderReceiverReady()) return;
       if (REQUIRE_CODE && !currentCode) { showOrderMessage('先に引き換えコードを確認してください。'); return; }
       if (document.getElementById('order_website').value) return; // 自動送信（いたずら）を防ぐ
       const form = readOrderForm();
@@ -4226,7 +4245,7 @@
       btn.disabled = true;
       btn.textContent = '送っています…';
 
-      const demo = !ORDER_ENDPOINT || (REQUIRE_CODE && (!isSupabaseConnected || currentCode === DEMO_CODE));
+      const demo = !orderReceiverReady() || (REQUIRE_CODE && (!isSupabaseConnected || currentCode === DEMO_CODE));
       let orderNo = null;
       if (demo) {
         if (!REQUIRE_CODE || currentCode === DEMO_CODE) orderNo = generateOrderNo();
@@ -4248,7 +4267,11 @@
       }
 
       const order = Object.assign({ order_no: orderNo, code: REQUIRE_CODE ? currentCode : '' }, form.value);
-      if (!demo && !(await sendOrderMail(order))) pendingOrder = order;
+      if (!demo) {
+        const sentNo = await sendOrder(order);
+        if (sentNo) orderNo = sentNo;
+        else pendingOrder = order;
+      }
       lastOrder = { order_no: orderNo, demo };
       currentCode = null;
       renderAll();
@@ -4258,7 +4281,7 @@
 
     async function sendPendingOrder() {
       if (!pendingOrder) return;
-      if (await sendOrderMail(pendingOrder)) {
+      if (await sendOrder(pendingOrder)) {
         pendingOrder = null;
         showToast('お届け先を送りました。');
       } else {
