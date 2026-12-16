@@ -1019,6 +1019,7 @@
     .tile-hwp-grocery { background-image: url('assets/care/hw-grocery.jpg'); background-color: #B59A76; }
     .tile-hwp-baby { background-image: url('assets/care/hw-baby.jpg'); background-color: #E8D6CF; }
     .tile-hwp-laundry { background-image: url('assets/care/hw-laundry.jpg'); background-color: #E9E6E1; }
+    .tile-hwp-wellness { background-image: url('assets/care/hw-wellness.jpg'); background-color: #7FA9A6; }
     .tile-hwp-yoga { background-image: url('assets/care/hw-yoga.jpg'); background-color: #E9E7E3; }
     .tile-hwp-hats { background-image: url('assets/care/hw-hats.jpg'); background-color: #8E8C8A; }
 
@@ -2704,7 +2705,7 @@
         <!-- 日常・家事の補助：割引サービスの掲載 -->
         <div class="panel-box" id="houseworkAdminPanel">
           <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--accent-dark);">日常・家事の補助：割引サービスの掲載</h3>
-          <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">トップページの「日常・家事の補助」に出るサービスです。上から6つがカードに並び、残りは「ほかのサービスも見る」から見られます。提携が決まっていないものは「サンプル」にチェックを入れたままにしてください（利用者には「準備中」と表示され、リンクも出ません）。リンクには https:// から始まるURLを入れてください。「割引の内容」「使い方」「リンク」は、会員キー（運営サイトで会社ごとに確認できます）を入れた人にだけ表示されます。</p>
+          <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">トップページの「日常・家事の補助」に出るサービスです。上から8つがカードに並び、残りは「ほかのサービスも見る」から見られます。提携が決まっていないものは「サンプル」にチェックを入れたままにしてください（利用者には「準備中」と表示され、リンクも出ません）。リンクには https:// から始まるURLを入れてください。「割引の内容」「使い方」「リンク」は、会員キー（運営サイトで会社ごとに確認できます）を入れた人にだけ表示されます。</p>
           <div id="houseworkAdminList"></div>
           <button class="btn-pill" onclick="addHousework()">＋ サービスを追加</button>
           <button class="btn-pill primary" onclick="saveHousework()">掲載内容を保存する</button>
@@ -3239,7 +3240,7 @@
     }
 
     // 家事サービス：カテゴリから英語の名前を決め、並び順で色を決める
-    const HOUSEWORK_EN = { '家事代行': 'Cleaning', '食事': 'Meals', '買い物': 'Shopping', '外見のケア': 'Appearance', '洗濯': 'Laundry', 'ヨガ・スポーツ': 'Yoga' };
+    const HOUSEWORK_EN = { '家事代行': 'Cleaning', '食事': 'Meals', '買い物': 'Shopping', '外見のケア': 'Appearance', '洗濯': 'Laundry', 'ヨガ・スポーツ': 'Yoga', 'ウェルネスステイ': 'Wellness Stay' };
 
     // 写真のないカテゴリは、並び順が変わっても同じ色にする（外見のケアはピンク）
     const HOUSEWORK_LOOK = { '外見のケア': 'hw5' };
@@ -3260,6 +3261,7 @@
       if (h.category === '洗濯') return 'laundry';
       if (h.category === '外見のケア') return 'hats';
       if (h.category === 'ヨガ・スポーツ') return 'yoga';
+      if (h.category === 'ウェルネスステイ') return 'wellness';
       return '';
     }
 
@@ -3303,7 +3305,8 @@
       { id: 'hw-4', category: '買い物', title: 'ネットスーパー・買い物代行', description: '重い食料品や日用品を、ご自宅まで届けてもらえるサービスです。', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: true },
       { id: 'hw-5', category: '外見のケア', title: 'ウィッグ・帽子のサービス', description: '治療による髪の変化に備えるウィッグや帽子を扱うサービスです。購入の前に、病院の医療者やがん相談支援センターに相談してみるのもおすすめです。', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: true },
       { id: 'hw-6', category: '洗濯', title: '衣類のクリーニング宅配', description: '集荷から仕上げ・お届けまで、家にいながら頼めるクリーニングです。', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: true },
-      { id: 'hw-7', category: 'ヨガ・スポーツ', title: 'ヨガ・スポーツ', description: 'オンラインや近くの教室で、自分のペースで体を動かせるサービスです。始める前に、主治医や病院の医療者に相談しておくと安心です。', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: true }
+      { id: 'hw-7', category: 'ヨガ・スポーツ', title: 'ヨガ・スポーツ', description: 'オンラインや近くの教室で、自分のペースで体を動かせるサービスです。始める前に、主治医や病院の医療者に相談しておくと安心です。', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: true },
+      { id: 'hw-8', category: 'ウェルネスステイ', title: 'ウェルネスステイ', description: '心と身体が喜ぶ宿泊のサービスです。体調にあわせて、無理のない予定でゆっくり過ごしてください。', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: true }
     ];
 
     // 割引の内容・使い方・リンクは、会員キーを確かめたあとにだけ受け取る（サービスの id → 中身）
@@ -3393,8 +3396,8 @@
       if (!r) return;
       r.innerHTML = RECOVER_TOOLS.map(careBlobButton).join('');
       const hw = visibleHousework();
-      let hwHtml = hw.slice(0, 6).map((h, i) => careTileButton(houseworkTile(h, i), `openHousework('${escapeHtml(h.id)}')`)).join('');
-      if (hw.length > 6) hwHtml += `<li class="wide"><button type="button" class="care-mini-btn" onclick="openHouseworkAll()">ほかのサービスも見る（全${hw.length}件）</button></li>`;
+      let hwHtml = hw.slice(0, 8).map((h, i) => careTileButton(houseworkTile(h, i), `openHousework('${escapeHtml(h.id)}')`)).join('');
+      if (hw.length > 8) hwHtml += `<li class="wide"><button type="button" class="care-mini-btn" onclick="openHouseworkAll()">ほかのサービスも見る（全${hw.length}件）</button></li>`;
       if (!hw.length) hwHtml = '<li class="care-empty wide">ただいま準備中です。</li>';
       document.getElementById('careListHousework').innerHTML = hwHtml;
       document.getElementById('careListHotline').innerHTML = HOTLINES.map(h => careTileButton(hotlineTile(h), `openHotline('${h.id}')`)).join('');
