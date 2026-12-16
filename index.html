@@ -1818,6 +1818,33 @@
       color: var(--accent-dark);
     }
 
+    /* 外部の信頼できる情報源（国立がん研究センター がん情報サービス） */
+    .footer-partner {
+      margin: 0 auto 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-partner a {
+      display: inline-block;
+      line-height: 0;
+    }
+
+    .footer-partner img {
+      display: block;
+      max-width: 220px;
+      height: auto;
+      border: 1px solid var(--sky-border);
+      border-radius: 6px;
+      background: var(--white);
+    }
+
+    .footer-partner a:hover img {
+      border-color: var(--accent-dark);
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -2618,6 +2645,14 @@
         <a onclick="navigateTo('gift')">応援ギフト</a>
         <a onclick="navigateTo('chat')">よくある質問</a>
         <a onclick="navigateTo('admin')">Cancer Gift運営</a>
+      </div>
+      <div class="footer-partner">
+        <div>がんについての信頼できる情報は</div>
+        <!-- 公式のリンク用バナーを使用（https://ganjoho.jp/aboutus/attention/aboutlink.html） -->
+        <a href="https://ganjoho.jp/public/index.html" target="_blank" rel="noopener noreferrer">
+          <img src="https://ganjoho.jp/aboutus/attention/image/ganjoho_banner_C1.png" alt="国立がん研究センター がん情報サービス" referrerpolicy="no-referrer" loading="lazy">
+        </a>
+        <div>国立がん研究センター がん情報サービス（外部サイト）</div>
       </div>
       <div>Cancer Gift（キャンサーギフト）— 「がんと向き合う期間」をもっとプラスに｜個人情報保護方針・秘密厳守</div>
     </footer>
