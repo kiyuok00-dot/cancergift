@@ -1882,9 +1882,10 @@
       line-height: 0;
     }
 
+    /* 公式バナーを元の約半分の大きさで表示（幅は画像の読み込み後に設定） */
     .footer-partner img {
       display: block;
-      max-width: 220px;
+      max-width: 110px;
       height: auto;
       border: 1px solid var(--sky-border);
       border-radius: 6px;
@@ -2705,7 +2706,7 @@
         <div>がんについての信頼できる情報は</div>
         <!-- 公式のリンク用バナーを使用（https://ganjoho.jp/aboutus/attention/aboutlink.html） -->
         <a href="https://ganjoho.jp/public/index.html" target="_blank" rel="noopener noreferrer">
-          <img src="https://ganjoho.jp/aboutus/attention/image/ganjoho_banner_C1.png" alt="国立がん研究センター がん情報サービス" referrerpolicy="no-referrer" loading="lazy">
+          <img src="https://ganjoho.jp/aboutus/attention/image/ganjoho_banner_C1.png" alt="国立がん研究センター がん情報サービス" referrerpolicy="no-referrer" loading="lazy" onload="this.style.width = Math.round(Math.min(this.naturalWidth, 220) / 2) + 'px'">
         </a>
         <div>国立がん研究センター がん情報サービス（外部サイト）</div>
       </div>
