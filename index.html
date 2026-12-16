@@ -183,6 +183,41 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* 応援ギフトの申込 */
+    .support-gift-intro h3 { font-size: 16px; font-weight: 500; color: var(--accent-dark); margin-bottom: 10px; }
+    .support-gift-intro p { font-size: 13.5px; color: var(--text-sub); line-height: 2; }
+    .order-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 16px; font-size: 13px; }
+    .order-steps span { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 50%; background: var(--sky); color: #FFFFFF; font-size: 12px; }
+    .order-form .form-group { margin-bottom: 14px; }
+    .order-form .req { color: var(--danger); font-size: 11px; margin-left: 6px; }
+    .order-form .hint { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; }
+    .order-form .consent { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--text-sub); margin: 8px 0 18px; }
+    .order-form .consent input { width: auto; margin-top: 5px; }
+    .order-form .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .order-locked { font-size: 13px; color: var(--text-muted); }
+    .gift-notice {
+      position: relative;
+      margin: 0 0 28px;
+      padding: 30px 24px 26px;
+      text-align: center;
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--sky-pale) 100%);
+      border: 1px solid var(--sky-border);
+    }
+    .gift-notice::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid var(--sky-border);
+      pointer-events: none;
+    }
+    .gift-notice-en { font-family: var(--font-en); font-style: italic; font-size: 22px; color: var(--gift-blue); letter-spacing: 0.06em; line-height: 1.2; }
+    .gift-notice h3 { font-family: var(--font-serif); font-size: 16px; font-weight: 500; color: var(--accent-dark); letter-spacing: 0.12em; margin: 4px 0 16px; }
+    .gift-notice p { font-size: 13px; color: var(--text-sub); line-height: 2; }
+    .gift-notice strong { font-weight: 500; color: var(--text-main); }
+    .gift-notice .gift-notice-main { font-family: var(--font-serif); font-size: 16px; color: var(--text-main); margin: 10px 0; }
+    .gift-notice .gift-notice-main strong { border-bottom: 1px solid var(--gift-blue); padding-bottom: 2px; }
+    .gift-notice .gift-notice-small { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
+
     /* Hero Section (TOP) */
     /* TOP の写真（かぼす）。ロゴとキャッチコピーだけをのせる */
     /* ロゴとキャッチコピーを近づけて、写真の中ほどに並べる */
@@ -1648,9 +1683,8 @@
       </a>
       <nav class="nav-links" aria-label="メインナビゲーション">
         <button class="nav-btn active" data-page="top" onclick="navigateTo('top')">トップ</button>
-        <button class="nav-btn" data-page="gift" onclick="navigateTo('gift')">ギフト交換</button>
+        <button class="nav-btn" data-page="gift" onclick="navigateTo('gift')">応援ギフト</button>
         <button class="nav-btn" data-page="chat" onclick="navigateTo('chat')">よくある質問</button>
-        <button class="nav-btn" data-page="hr" onclick="navigateTo('hr')">人事管理</button>
       </nav>
     </header>
 
@@ -1660,7 +1694,7 @@
         <span id="dbStatusText" style="color: var(--accent-dark);">● 接続確認中...</span>
       </div>
       <div>
-        引き換えコード：<span class="point-pill" id="codeStatusText">未入力</span>
+        応援ギフト：<span class="point-pill" id="codeStatusText">未申込</span>
       </div>
     </div>
 
@@ -1679,7 +1713,7 @@
             Cancer Giftは、がんと向き合いながら働く方を応援する福利厚生ポータルです。
           </p>
           <div class="hero-actions">
-            <button class="btn-pill primary" onclick="navigateTo('gift')">ギフト交換を見る</button>
+            <button class="btn-pill primary" onclick="navigateTo('gift')">応援ギフトを申し込む</button>
             <button class="btn-pill" onclick="navigateTo('chat')">よくある質問を見る</button>
           </div>
         </div>
@@ -1703,8 +1737,8 @@
           </div>
           <div class="card">
             <span class="card-tag">STEP 03</span>
-            <h3>はじまりと、おかえりのギフト</h3>
-            <p>治療や休職のはじまりと、職場に戻る「おかえりなさい」のときに、会社からの贈りものをお選びいただけます。</p>
+            <h3>あなたへの、応援ギフト</h3>
+            <p>お名前とお届け先を入力して申し込むと、その時々に選んだ「応援ギフト」をご自宅にお届けします。</p>
           </div>
         </div>
 
@@ -2107,27 +2141,46 @@
       <!-- ==================== 2. GIFT PAGE ==================== -->
       <section id="page-gift" class="page-view">
         <div class="section-head">
-          <span class="section-en">GIFT CATALOG</span>
-          <span class="section-jp">心に寄り添うギフト</span>
+          <span class="section-en">SUPPORT GIFT</span>
+          <span class="section-jp">応援ギフトのお申し込み</span>
           <div class="section-line"></div>
         </div>
 
+        <div class="panel-box support-gift-intro">
+          <h3>がんと向き合うあなたへ、応援ギフトをお届けします</h3>
+          <p>Cancer Gift の応援ギフトは、その時々の季節や状況に合わせて選んだ品物を、1つお届けするものです。中身はお届けする時期によって変わるため、あらかじめお選びいただくことはできません。どんなものが届くかは、開けてからのお楽しみにしていただけたらうれしいです。</p>
+          <ol class="order-steps">
+            <li><span>1</span>お申し込みの条件を確かめる</li>
+            <li><span>2</span>お名前とお届け先を入力</li>
+            <li><span>3</span>Cancer Gift から発送のご案内をします</li>
+          </ol>
+        </div>
+
+        <aside class="gift-notice" aria-label="お申し込みの条件">
+          <p class="gift-notice-en">For You</p>
+          <h3>お申し込みいただける方</h3>
+          <p>応援ギフトは、Cancer Gift の趣旨にご賛同いただいた<strong>協賛会社さまからのプレゼント</strong>です。</p>
+          <p class="gift-notice-main">はじめて、がんと診断された方へ<br><span style="display: inline-block;"><strong>おひとりさま1回かぎり</strong></span><span style="display: inline-block;">お送りしています。</span></p>
+          <p>それ以外の方からのお申し込みは、お受けできません。あらかじめご了承ください。</p>
+          <p class="gift-notice-small">診断書などの書類は必要ありません。病名や治療の内容をうかがうこともありません。</p>
+        </aside>
+
         <div class="panel-box code-box" id="codeEntryPanel"></div>
 
-        <div class="gift-grid" id="giftCatalogGrid"></div>
+        <div class="panel-box" id="orderFormPanel"></div>
       </section>
 
       <!-- ==================== 3. CHAT PAGE ==================== -->
       <section id="page-chat" class="page-view">
         <div class="section-head">
           <span class="section-en">Q&amp;A</span>
-          <span class="section-jp">治療と仕事・休職・復職のよくある質問（人事部がお答えします）</span>
+          <span class="section-jp">治療と仕事・休職・復職のよくある質問</span>
           <div class="section-line"></div>
         </div>
 
         <div class="faq-container">
           <div class="faq-search">
-            <input type="text" id="faqSearchInput" placeholder="知りたいことを入力してください（例：通院、傷病手当金、ギフト）" oninput="renderFaqs()" onkeydown="if(event.key==='Enter') renderFaqs()" />
+            <input type="text" id="faqSearchInput" placeholder="知りたいことを入力してください（例：通院、傷病手当金、応援ギフト）" oninput="renderFaqs()" onkeydown="if(event.key==='Enter') renderFaqs()" />
             <button class="btn-pill primary" style="padding: 10px 24px;" onclick="renderFaqs()">さがす</button>
           </div>
           <div class="faq-cats" id="faqCategoryChips"></div>
@@ -2142,25 +2195,26 @@
         </div>
       </section>
 
-      <!-- ==================== 4. HR ADMIN PAGE ==================== -->
-      <section id="page-hr" class="page-view">
+      <!-- ==================== 5. MAAIQ 運営管理 ==================== -->
+      <section id="page-admin" class="page-view">
         <div class="section-head">
-          <span class="section-en">HR MANAGEMENT</span>
-          <span class="section-jp">人事担当者向け：引き換えコードの利用状況・よくある質問の管理</span>
+          <span class="section-en">CANCER GIFT ADMIN</span>
+          <span class="section-jp">Cancer Gift運営管理：よくある質問と支援メニューの編集</span>
           <div class="section-line"></div>
         </div>
+        <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 20px; text-align: center;">Cancer Gift運営チーム向けのページです。よくある質問と、支援メニューの掲載内容を編集できます。</p>
 
-        <!-- Code issuing moved to the HR site -->
-        <div class="panel-box" id="hrSiteNotice">
-          <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--accent-dark);">ギフト交換キーの発行と利用状況</h3>
-          <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">キーの発行と利用状況の確認は、ログインして使う「人事サイト」に移りました。Cancer Gift からお送りした招待メールのアドレスとパスワードでログインしてください。</p>
-          <a class="btn-pill primary" id="hrSiteLink" href="hr/" style="text-decoration: none; display: inline-block;">人事サイトを開く</a>
+        <!-- Code issuing moved to the admin site -->
+        <div class="panel-box" id="adminSiteNotice">
+          <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--accent-dark);">引き換えコードの発行・使われたコードの一覧</h3>
+          <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">運営だけがログインして使う「運営サイト」で行います。お届け先などの申込内容は、サイトには保存されず、運営のメールに届きます。</p>
+          <a class="btn-pill primary" id="adminSiteLink" href="admin/" style="text-decoration: none; display: inline-block;">運営サイトを開く</a>
         </div>
 
         <!-- FAQ Admin -->
         <div class="panel-box" id="faqAdminPanel">
           <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--accent-dark);">よくある質問の登録・編集</h3>
-          <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">ここで登録した内容が「よくある質問」ページに表示されます。キーワードを入れておくと、従業員が検索したときに見つかりやすくなります。</p>
+          <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">ここで登録した内容が「よくある質問」ページに表示されます。キーワードを入れておくと、利用者が検索したときに見つかりやすくなります。</p>
           <input type="hidden" id="faqEditId" />
           <div class="form-row">
             <div class="form-group">
@@ -2174,7 +2228,7 @@
           </div>
           <div class="form-group" style="margin-bottom: 12px;">
             <label>回答</label>
-            <textarea id="faqAnswer" rows="5" placeholder="従業員にわかりやすい言葉で回答を書いてください。"></textarea>
+            <textarea id="faqAnswer" rows="5" placeholder="利用者にわかりやすい言葉で回答を書いてください。"></textarea>
           </div>
           <div class="form-group" style="margin-bottom: 14px;">
             <label>キーワード（読点「、」区切り）</label>
@@ -2196,40 +2250,11 @@
             </table>
           </div>
 
-          <h3 style="font-size: 14px; font-weight: 500; margin: 26px 0 10px; color: var(--accent-dark);">人事の問い合わせ先</h3>
+          <h3 style="font-size: 14px; font-weight: 500; margin: 26px 0 10px; color: var(--accent-dark);">Cancer Gift のお問い合わせ先</h3>
           <div class="form-group" style="margin-bottom: 12px;">
-            <textarea id="hrContactInput" rows="3" placeholder="例：人事部 休職サポート担当（平日 9:00〜17:00）&#10;メール：jinji@example.co.jp"></textarea>
+            <textarea id="hrContactInput" rows="3" placeholder="例：Cancer Gift 事務局（平日 10:00〜17:00）&#10;メール：info@example.com"></textarea>
           </div>
           <button class="btn-pill" onclick="saveHrContact()">問い合わせ先を保存する</button>
-        </div>
-      </section>
-      <!-- ==================== 5. MAAIQ 運営管理 ==================== -->
-      <section id="page-admin" class="page-view">
-        <div class="section-head">
-          <span class="section-en">CANCER GIFT ADMIN</span>
-          <span class="section-jp">Cancer Gift運営管理：ギフトと支援メニューの編集</span>
-          <div class="section-line"></div>
-        </div>
-        <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 20px; text-align: center;">Cancer Gift運営チーム向けのページです。ここで変更したギフトの写真・説明・リンク・動画が、ギフト交換ページに反映されます。</p>
-
-        <!-- Code issuing moved to the admin site -->
-        <div class="panel-box" id="adminSiteNotice">
-          <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--accent-dark);">会社・人事アカウント・ギフト交換キー・申込一覧</h3>
-          <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">これらは、運営だけがログインして使う「運営サイト」に移りました。</p>
-          <a class="btn-pill primary" id="adminSiteLink" href="admin/" style="text-decoration: none; display: inline-block;">運営サイトを開く</a>
-        </div>
-
-        <!-- Gift Editor -->
-        <div class="panel-box" id="giftEditorPanel">
-          <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--accent-dark);">ギフトの編集（写真・リンク・動画・6つの選択肢）</h3>
-          <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">写真を選ぶと自動で小さくしてから保存します。リンクと動画には https:// から始まるURLを入れてください（動画は YouTube / Vimeo なら画面の中で再生できます）。</p>
-          <div class="form-group" style="margin-bottom: 16px;">
-            <label>編集するギフト</label>
-            <select id="giftEditSelect" onchange="renderGiftEditor()"></select>
-          </div>
-          <div id="giftEditorFields"></div>
-          <button class="btn-pill primary" onclick="saveGiftEdits()">変更を保存する</button>
-          <button class="btn-pill" onclick="deleteGift()">このギフトを削除する</button>
         </div>
 
         <!-- 日常・家事の補助：割引サービスの掲載 -->
@@ -2241,45 +2266,14 @@
           <button class="btn-pill primary" onclick="saveHousework()">掲載内容を保存する</button>
         </div>
 
-        <!-- Add Gift Form -->
-        <div class="panel-box">
-          <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 14px; color: var(--accent-dark);">＋ 新しいギフトを追加</h3>
-          <div class="form-row">
-            <div class="form-group">
-              <label>カテゴリー</label>
-              <select id="newGiftCategory">
-                <option value="心身のケア">心身のケア</option>
-                <option value="暮らしの整え直し">暮らしの整え直し</option>
-                <option value="治療中のサポート">治療中のサポート</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>ギフト名</label>
-              <input type="text" id="newGiftTitle" placeholder="例：国産有機ルイボスティー詰め合わせ" />
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>説明文</label>
-              <input type="text" id="newGiftDesc" placeholder="ギフトの特徴やおすすめの利用シーン" />
-            </div>
-            <div class="form-group">
-              <label>写真ファイル（任意）</label>
-              <input type="file" id="newGiftImageFile" accept="image/*" />
-            </div>
-          </div>
-          <button class="btn-pill primary" onclick="addNewGift()">カタログに追加する</button>
-        </div>
-
       </section>
     </main>
 
     <footer>
       <div class="footer-links">
         <a onclick="navigateTo('top')">トップ</a>
-        <a onclick="navigateTo('gift')">ギフト交換</a>
+        <a onclick="navigateTo('gift')">応援ギフト</a>
         <a onclick="navigateTo('chat')">よくある質問</a>
-        <a onclick="navigateTo('hr')">人事管理</a>
         <a onclick="navigateTo('admin')">Cancer Gift運営</a>
       </div>
       <div>Cancer Gift（キャンサーギフト）— 「がんと向き合う期間」をもっとプラスに｜個人情報保護方針・秘密厳守</div>
@@ -2302,28 +2296,6 @@
     </div>
   </div>
 
-  <!-- ギフトの選択肢（6つの中から選ぶ） -->
-  <div class="gift-modal" id="giftModal" onclick="if(event.target === this) closeGiftModal()">
-    <div class="gift-modal-box" role="dialog" aria-modal="true" aria-labelledby="giftModalTitle">
-      <div class="gift-modal-head">
-        <div>
-          <h3 id="giftModalTitle" style="font-size: 18px; font-weight: 500; margin: 6px 0;"></h3>
-          <p id="giftModalDesc" style="font-size: 13px; color: var(--text-sub);"></p>
-          <div class="gift-links" id="giftModalLinks"></div>
-        </div>
-        <button class="gift-modal-close" onclick="closeGiftModal()" aria-label="閉じる">×</button>
-      </div>
-      <div id="giftModalVideo"></div>
-      <p style="font-size: 13px; margin: 16px 0 10px;">お好きなものを1つ選んでください。</p>
-      <div class="opt-grid" id="giftOptionGrid"></div>
-      <div id="giftConfirmArea"></div>
-      <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;" id="giftModalActions">
-        <button class="btn-pill primary" id="giftRedeemButton" onclick="confirmRedeem()">このギフトに決める</button>
-        <span style="font-size: 12.5px; color: var(--text-sub);" id="giftModalHint"></span>
-      </div>
-    </div>
-  </div>
-
   <div id="toast" class="toast"></div>
 
   <script>
@@ -2342,42 +2314,30 @@
       supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     }
 
-    // 初期データ（ギフトカタログ）
-    let gifts = [
-      { id: 'gift-1', category: '心身のケア', title: '準備中', description: '体調や気分に合わせて選べる、カフェインレスの有機ハーブティーとマヌカハニーの詰め合わせ。', points: 3500, image_url: '' },
-      { id: 'gift-2', category: '暮らしの整え直し', title: '準備中', description: '温めるだけで食べられる、素材本来の味わいを大切にした栄養バランスのよいレトルトセット。', points: 5000, image_url: '' },
-      { id: 'gift-3', category: '心身のケア', title: '準備中', description: '深い休息と睡眠リズムの整え直しをサポートする、ラベンダー香る温熱アイピロー。', points: 4000, image_url: '' },
-      { id: 'gift-4', category: '暮らしの整え直し', title: '準備中', description: '水回りやお部屋の掃除をプロに任せて、安心して休養に専念できる2時間チケット。', points: 10000, image_url: '' },
-      { id: 'gift-5', category: '心身のケア', title: '準備中', description: 'ただいま準備中です。もうしばらくお待ちください。', points: 5000, image_url: '' },
-      { id: 'gift-6', category: '暮らしの整え直し', title: '準備中', description: 'ただいま準備中です。もうしばらくお待ちください。', points: 5000, image_url: '' },
-      { id: 'gift-7', category: '心身のケア', title: '準備中', description: 'ただいま準備中です。もうしばらくお待ちください。', points: 5000, image_url: '' },
-      { id: 'gift-8', category: '暮らしの整え直し', title: '準備中', description: 'ただいま準備中です。もうしばらくお待ちください。', points: 5000, image_url: '' },
-      { id: 'gift-9', category: '心身のケア', title: '準備中', description: 'ただいま準備中です。もうしばらくお待ちください。', points: 5000, image_url: '' }
-    ];
 
     // よくある質問（人事が編集。以下は初期サンプルです。自社の規程に合わせて書き換えてください）
     const FAQ_CATEGORIES = ['治療と仕事', '休職の手続き', 'お金・給付', '復職', 'Cancer Giftの使い方'];
 
     let faqs = [
-      { id: 'faq-9', category: '治療と仕事', question: 'がんと診断されました。仕事は辞めたほうがよいですか？', answer: '急いで退職を決める必要はありません。治療を続けながら働くための制度は、少しずつ整ってきています。まずは担当医に治療の予定や体調の見通しを確かめ、会社の制度（休職、時間単位の休暇、短時間勤務など）について人事の問い合わせ先にご相談ください。がん相談支援センターでも、仕事についての相談ができます。', keywords: '退職、辞める、仕事、診断、がん、続ける', sort_order: 1 },
-      { id: 'faq-10', category: '治療と仕事', question: '通院のために、ときどき休んだり早く帰ったりできますか？', answer: '会社によって、時間単位の有給休暇、時差出勤、在宅勤務、短時間勤務などの制度があります。どの制度が使えるかは就業規則によって異なりますので、人事の問い合わせ先にご相談ください。通院の予定がわかっていれば、早めにお知らせいただくと調整しやすくなります。', keywords: '通院、休み、早退、時間休、在宅、テレワーク、時差出勤、短時間', sort_order: 2 },
+      { id: 'faq-9', category: '治療と仕事', question: 'がんと診断されました。仕事は辞めたほうがよいですか？', answer: '急いで退職を決める必要はありません。治療を続けながら働くための制度は、少しずつ整ってきています。まずは担当医に治療の予定や体調の見通しを確かめ、会社の制度（休職、時間単位の休暇、短時間勤務など）についてお勤め先の人事担当者にご相談ください。がん相談支援センターでも、仕事についての相談ができます。', keywords: '退職、辞める、仕事、診断、がん、続ける', sort_order: 1 },
+      { id: 'faq-10', category: '治療と仕事', question: '通院のために、ときどき休んだり早く帰ったりできますか？', answer: '会社によって、時間単位の有給休暇、時差出勤、在宅勤務、短時間勤務などの制度があります。どの制度が使えるかは就業規則によって異なりますので、お勤め先の人事担当者にご相談ください。通院の予定がわかっていれば、早めにお知らせいただくと調整しやすくなります。', keywords: '通院、休み、早退、時間休、在宅、テレワーク、時差出勤、短時間', sort_order: 2 },
       { id: 'faq-11', category: '治療と仕事', question: '病気のことは、職場のだれにどこまで伝えればよいですか？', answer: 'どこまで伝えるかは、ご本人が決めてかまいません。配慮をお願いしたいことがあるときは、人事担当者や産業医に相談すると、必要な範囲で上司などと調整します。健康に関する情報は、ご本人の同意なく、ほかの人に伝えることはありません。', keywords: '伝える、上司、同僚、病名、秘密、個人情報、職場', sort_order: 3 },
       { id: 'faq-12', category: 'お金・給付', question: '治療費が高くなりそうで心配です。', answer: '1か月の医療費の自己負担が上限額をこえたときは、健康保険の「高額療養費制度」で、こえた分が払い戻されます。マイナ保険証などを使うと、窓口での支払いをはじめから上限額までにできる場合があります。くわしくは、加入している健康保険の窓口や、病院の相談窓口にご確認ください。', keywords: '医療費、治療費、高額療養費、お金、限度額、入院', sort_order: 7 },
-      { id: 'faq-1', category: '休職の手続き', question: '休職を始めるとき、会社に何を提出すればよいですか？', answer: '一般的には、主治医の診断書と休職届を人事部へ提出します。必要な書類や提出方法は会社の規程によって異なりますので、詳しくは人事の問い合わせ先までご連絡ください。', keywords: '診断書、休職届、書類、手続き、提出', sort_order: 4 },
+      { id: 'faq-1', category: '休職の手続き', question: '休職を始めるとき、会社に何を提出すればよいですか？', answer: '一般的には、主治医の診断書と休職届を人事部へ提出します。必要な書類や提出方法は会社の規程によって異なりますので、詳しくはお勤め先の人事担当者にご確認ください。', keywords: '診断書、休職届、書類、手続き、提出', sort_order: 4 },
       { id: 'faq-2', category: '休職の手続き', question: '休職中、会社とはどのくらい連絡を取ればよいですか？', answer: '体調を優先していただくため、連絡は必要最小限で大丈夫です。月に1回程度、メールなど負担の少ない方法で近況をお知らせいただく形が一般的です。連絡の頻度や方法は、人事担当と相談して決められます。', keywords: '連絡、報告、メール、頻度、上司', sort_order: 5 },
-      { id: 'faq-3', category: 'お金・給付', question: '病気やけがで休職中、お給料はどうなりますか？', answer: '休職中は会社からの給与が出ない場合が多いですが、健康保険の「傷病手当金」を受け取れることがあります。連続して3日休んだあと、4日目以降の休みについて、給与のおよそ3分の2が、通算で最長1年6か月まで支給されます。申請書は人事部経由で健康保険組合に提出します。', keywords: '給与、給料、お金、傷病手当金、手当、収入', sort_order: 6 },
-      { id: 'faq-4', category: 'お金・給付', question: '休職中の社会保険料や住民税はどうなりますか？', answer: '休職中も社会保険料（健康保険・厚生年金）や住民税の支払いは続きます。給与から差し引けない期間の支払い方法（会社への振込など）は会社によって異なりますので、人事の問い合わせ先にご確認ください。産休・育休中は、申し出により社会保険料が免除されます。', keywords: '社会保険料、住民税、税金、保険料、支払い、免除', sort_order: 8 },
+      { id: 'faq-3', category: 'お金・給付', question: '病気やけがで休職中、お給料はどうなりますか？', answer: '休職中は会社からの給与が出ない場合が多いですが、健康保険の「傷病手当金」を受け取れることがあります。連続して3日休んだあと、4日目以降の休みについて、給与のおよそ3分の2が、通算で最長1年6か月まで支給されます。申請書は、勤務先を通して健康保険の窓口に提出するのが一般的です。', keywords: '給与、給料、お金、傷病手当金、手当、収入', sort_order: 6 },
+      { id: 'faq-4', category: 'お金・給付', question: '休職中の社会保険料や住民税はどうなりますか？', answer: '休職中も社会保険料（健康保険・厚生年金）や住民税の支払いは続きます。給与から差し引けない期間の支払い方法（会社への振込など）は会社によって異なりますので、お勤め先の人事担当者にご確認ください。産休・育休中は、申し出により社会保険料が免除されます。', keywords: '社会保険料、住民税、税金、保険料、支払い、免除', sort_order: 8 },
       { id: 'faq-6', category: '復職', question: '復職するときはどんな流れになりますか？', answer: '担当医に「復職可能」と判断してもらったあと、診断書を提出し、人事・上司・産業医との面談を経て復職日を決めるのが一般的な流れです。短時間勤務から始める「慣らし勤務」ができる場合もあります。焦らず、ご自身のペースで相談してください。', keywords: '復職、復帰、職場復帰、面談、産業医、慣らし勤務、時短', sort_order: 9 },
-      { id: 'faq-7', category: 'Cancer Giftの使い方', question: 'ギフトはどうやって選びますか？', answer: '「ギフト交換」ページで、お手元のカードに書かれた引き換えコードを入力してください。カタログの中からお好きなギフトを1つ選んで申し込めます。1つのコードで選べるのは1回だけです。コードが見つからないときは、人事の問い合わせ先にご連絡ください。', keywords: 'ギフト、引き換えコード、コード、カタログ、選び方、使い方、交換', sort_order: 10 },
-      { id: 'faq-8', category: 'Cancer Giftの使い方', question: 'このページで検索した内容は会社に伝わりますか？', answer: 'このページで入力した言葉は保存されず、会社や人事に送られることもありません。安心してお使いください。', keywords: '秘密、プライバシー、個人情報、検索、会社に伝わる', sort_order: 11 }
+      { id: 'faq-7', category: 'Cancer Giftの使い方', question: '応援ギフトはどうやって申し込みますか？', answer: '「応援ギフト」ページで、お名前とお届け先を入れて申し込んでください。応援ギフトは協賛会社さまからのプレゼントで、はじめてがんと診断された方へ、おひとりさま1回かぎりお送りしています。中身はその時々に選んだ品物になるため、選んでいただくことはできません。診断書などの書類は必要ありません。申し込みのあと、Cancer Gift から発送のご案内をします。', keywords: 'ギフト、応援ギフト、引き換えコード、コード、申し込み、申込、住所、届け先、使い方', sort_order: 10 },
+      { id: 'faq-8', category: 'Cancer Giftの使い方', question: 'このページで検索した内容は会社に伝わりますか？', answer: 'このページで入力した言葉は保存されず、会社や Cancer Gift に送られることもありません。安心してお使いください。', keywords: '秘密、プライバシー、個人情報、検索、会社に伝わる', sort_order: 11 }
     ];
 
-    let hrContact = '人事部 休職サポート担当\n（問い合わせ先は「人事管理」ページで設定できます）';
+    let hrContact = 'Cancer Gift 事務局\n（お問い合わせ先は「Cancer Gift運営」ページで設定できます）';
 
     // 引き換えコード（照合はデータベース側で行う。Supabase 未設定のときは、お試し用のコードだけ使える）
     const DEMO_CODE = 'MAAIQ-TEST-2345';
     let currentCode = null;      // 入力済みで未使用のコード
-    let lastOrder = null;        // 直前の申込結果
+    let lastOrder = null;        // 直前の申込結果（申込番号だけ。名前や住所は持たない）
 
     // =========================================================
     // 2. データ同期（Supabase優先 / 未設定時は自動ローカル保存）
@@ -2386,18 +2346,14 @@
       const statusEl = document.getElementById('dbStatusText');
       if (supabaseClient) {
         try {
-          const [giftRes, faqRes, settingRes] = await Promise.all([
-            supabaseClient.from('maaiq_gifts').select('*').order('created_at', { ascending: true }),
+          const [faqRes, settingRes] = await Promise.all([
             supabaseClient.from('maaiq_faqs').select('*').order('sort_order', { ascending: true }),
             supabaseClient.from('maaiq_settings').select('*').in('key', ['hr_contact', 'housework_services'])
           ]);
 
-          if (!giftRes.error && giftRes.data) {
+          if (!faqRes.error && faqRes.data) {
             isSupabaseConnected = true;
-            if (giftRes.data.length > 0) gifts = giftRes.data;
-          }
-          if (!faqRes.error && faqRes.data && faqRes.data.length > 0) {
-            faqs = faqRes.data;
+            if (faqRes.data.length > 0) faqs = faqRes.data;
           }
           if (!settingRes.error && settingRes.data) {
             const hrRow = settingRes.data.find(r => r.key === 'hr_contact');
@@ -2415,8 +2371,6 @@
       } else {
         const parsed = await loadLocalState();
         if (parsed) {
-          // ギフトの初期データを入れ替えたときは、ブラウザに保存された古いギフトを一度だけ使わずに新しい内容を表示する
-          if (parsed.giftCatalogVersion === GIFT_CATALOG_VERSION) gifts = parsed.gifts || gifts;
           faqs = parsed.faqs || faqs;
           hrContact = parsed.hrContact || hrContact;
           if (Array.isArray(parsed.housework)) housework = parsed.housework;
@@ -2424,14 +2378,11 @@
         statusEl.textContent = '● スタンドアロン稼働中（ANON_KEY設定でDB永続化）';
       }
 
-      gifts.forEach(ensureGiftOptions);
       renderAll();
     }
 
     // ブラウザ内の保存（Supabase 未設定時）。写真も入るので容量の大きい IndexedDB を使う
     const LOCAL_KEY = 'maaiq_cancer_portal_state_v1';
-    // ギフトの初期データを変えたら数字を1つ増やす（保存済みの古いギフトが新しい初期データに置き換わる）
-    const GIFT_CATALOG_VERSION = 2;
 
     function openLocalDb() {
       return new Promise((resolve, reject) => {
@@ -2462,7 +2413,7 @@
 
     async function saveLocalFallback() {
       if (isSupabaseConnected) return;
-      const state = JSON.parse(JSON.stringify({ gifts, faqs, hrContact, housework, giftCatalogVersion: GIFT_CATALOG_VERSION }));
+      const state = JSON.parse(JSON.stringify({ faqs, hrContact, housework }));
       try {
         const db = await openLocalDb();
         await new Promise((resolve, reject) => {
@@ -2485,7 +2436,7 @@
     // 3. ページ切り替え（全4ページ連動）
     // =========================================================
     function navigateTo(pageId) {
-      const validPages = ['top', 'gift', 'chat', 'hr', 'admin'];
+      const validPages = ['top', 'gift', 'chat', 'admin'];
       const target = validPages.includes(pageId) ? pageId : 'top';
 
       document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
@@ -2510,81 +2461,11 @@
     function renderAll() {
       renderFaqs();
       renderFaqAdmin();
-      renderGiftEditor();
       renderCareLists();
       renderHouseworkAdmin();
 
       renderCodeArea();
-
-      // Gift Catalog
-      const giftGrid = document.getElementById('giftCatalogGrid');
-      giftGrid.innerHTML = gifts.map(g => `
-        <div class="gift-card">
-          <div class="gift-thumb">
-            ${safeImage(g.image_url) ? `<img src="${escapeHtml(safeImage(g.image_url))}" alt="${escapeHtml(g.title)}">` : `<span>CANCER GIFT</span>`}
-          </div>
-          <div class="gift-body">
-            <div>
-              <h3 style="font-size:15px; font-weight:500; margin-bottom:8px;">${escapeHtml(g.title)}</h3>
-              <p style="font-size:13px; color:var(--text-sub);">${escapeHtml(g.description)}</p>
-              ${giftLinksHtml(g)}
-            </div>
-            <div>
-              <button class="btn-pill" style="width:100%;" onclick="openGiftModal('${escapeHtml(g.id)}')">${(g.options || []).length}つの中から選ぶ</button>
-            </div>
-          </div>
-        </div>
-      `).join('');
-
-    }
-
-    // =========================================================
-    // 5. ギフトの追加
-    // =========================================================
-    async function addNewGift() {
-      const category = document.getElementById('newGiftCategory').value;
-      const title = document.getElementById('newGiftTitle').value.trim();
-      const description = document.getElementById('newGiftDesc').value.trim();
-      const fileInput = document.getElementById('newGiftImageFile');
-
-      if (!title) {
-        showToast('ギフト名を入力してください。');
-        return;
-      }
-
-      const newId = 'gift-' + Date.now();
-      let image_url = '';
-      if (fileInput.files && fileInput.files[0]) {
-        image_url = await storeImage(fileInput.files[0], `${newId}/main`);
-        if (!image_url) return;
-      }
-
-      const newGift = {
-        id: newId,
-        category,
-        title,
-        description: description || '休職期間中の心と暮らしに寄り添うサポートギフトです。',
-        points: 0,
-        image_url,
-        link_url: '',
-        video_url: '',
-        options: []
-      };
-      ensureGiftOptions(newGift);
-
-      gifts.push(newGift);
-
-      if (isSupabaseConnected && supabaseClient) {
-        await supabaseClient.from('maaiq_gifts').insert(newGift);
-      }
-
-      document.getElementById('newGiftTitle').value = '';
-      document.getElementById('newGiftDesc').value = '';
-      fileInput.value = '';
-
-      saveLocalFallback();
-      renderAll();
-      showToast('新しいギフトをカタログに追加しました。');
+      renderOrderForm();
     }
 
     // =========================================================
@@ -2681,10 +2562,10 @@
       }
 
       document.getElementById('faqContactBox').innerHTML =
-        `<strong>解決しないときは、人事にお問い合わせください</strong>${escapeHtml(hrContact)}`;
+        `<strong>解決しないときは、こちらにお問い合わせください</strong>${escapeHtml(hrContact)}`;
     }
 
-    // ---- 人事向け：質問の登録・編集・削除 ----
+    // ---- 運営向け：質問の登録・編集・削除 ----
     function renderFaqAdmin() {
       const select = document.getElementById('faqCategory');
       if (select && select.options.length === 0) {
@@ -2786,65 +2667,8 @@
     }
 
     // =========================================================
-    // 7. ギフトの選択肢（各ギフト6つ）・写真・リンク・動画
+    // 7. URL の確認（https:// のものだけを使う）
     // =========================================================
-    const OPTION_COUNT = 6;
-
-    // 初期サンプル（人事管理ページで写真・文言・リンク・動画を変更できます）
-    const DEFAULT_GIFT_OPTIONS = {
-      'gift-1': [
-        ['準備中', '寝る前にほっとできる、やさしい香りの組み合わせ。'],
-        ['準備中', 'ノンカフェインで、時間を気にせず飲めます。'],
-        ['準備中', 'すっきりした香りで気分転換したいときに。'],
-        ['準備中', '体を内側から温めたいときに。'],
-        ['準備中', '落ち着いた時間を過ごしたいときに。'],
-        ['準備中', 'その日の気分で選べる詰め合わせ。']
-      ],
-      'gift-2': [
-        ['準備中', '白粥・鮭粥・梅粥など、胃にやさしいお粥。'],
-        ['準備中', 'かぼちゃ・じゃがいも・とうもろこしのポタージュ。'],
-        ['準備中', 'ミネストローネなど、具だくさんのスープ。'],
-        ['準備中', '生姜やなつめを使った、体を温めるスープ。'],
-        ['準備中', 'ごはんを入れて温めるだけの雑炊の素。'],
-        ['準備中', 'お粥とスープを少しずつ楽しめるセット。']
-      ],
-      'gift-3': [
-        ['準備中', '定番の落ち着く香り。'],
-        ['準備中', 'やさしく甘い香り。'],
-        ['準備中', '香りが苦手な方や、つわりの時期にも。'],
-        ['準備中', 'さわやかな和の香り。'],
-        ['準備中', '森林浴のような落ち着く香り。'],
-        ['準備中', '華やかでやさしい香り。']
-      ],
-      'gift-4': [
-        ['準備中', 'キッチン・お風呂・トイレなどをまとめて。'],
-        ['準備中', '掃除機がけや拭き掃除をおまかせ。'],
-        ['準備中', '数日分のおかずを作り置き。'],
-        ['準備中', '洗濯物の片付けや衣替えのお手伝い。'],
-        ['準備中', '日用品や食材の買い物をおまかせ。'],
-        ['準備中', '散らかりがちな場所を一緒に整えます。']
-      ],
-      'gift-5': Array.from({ length: 6 }, () => ['準備中', '']),
-      'gift-6': Array.from({ length: 6 }, () => ['準備中', '']),
-      'gift-7': Array.from({ length: 6 }, () => ['準備中', '']),
-      'gift-8': Array.from({ length: 6 }, () => ['準備中', '']),
-      'gift-9': Array.from({ length: 6 }, () => ['準備中', ''])
-    };
-
-    function ensureGiftOptions(gift) {
-      if (!Array.isArray(gift.options)) gift.options = [];
-      const defaults = DEFAULT_GIFT_OPTIONS[gift.id] || [];
-      for (let i = gift.options.length; i < OPTION_COUNT; i++) {
-        const d = defaults[i] || [`${gift.title}（タイプ${i + 1}）`, ''];
-        gift.options.push({ id: `${gift.id}-opt${i + 1}`, title: d[0], description: d[1], image_url: '', link_url: '', video_url: '' });
-      }
-      gift.link_url = gift.link_url || '';
-      gift.video_url = gift.video_url || '';
-      return gift;
-    }
-
-    gifts.forEach(ensureGiftOptions);
-
     // https:// のURLだけを使う（それ以外は無視）
     function safeUrl(url) {
       const u = String(url || '').trim();
@@ -2885,93 +2709,6 @@
       if (video) links.push(`<a href="${escapeHtml(video)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">動画を見る</a>`);
       return links.length ? `<div class="gift-links">${links.join('')}</div>` : '';
     }
-
-    // ---- 従業員向け：6つの中から選んで交換 ----
-    let modalGiftId = null;
-    let modalOptionId = null;
-
-    function openGiftModal(giftId) {
-      const gift = gifts.find(g => g.id === giftId);
-      if (!gift) return;
-      modalGiftId = giftId;
-      modalOptionId = null;
-      document.getElementById('giftModalTitle').textContent = gift.title;
-      document.getElementById('giftModalDesc').textContent = gift.description;
-      document.getElementById('giftConfirmArea').innerHTML = '';
-      document.getElementById('giftModalLinks').innerHTML = safeUrl(gift.link_url)
-        ? `<a href="${escapeHtml(safeUrl(gift.link_url))}" target="_blank" rel="noopener">詳しく見る</a>` : '';
-      document.getElementById('giftModalVideo').innerHTML = videoHtml(gift.video_url);
-      renderGiftOptions();
-      document.getElementById('giftModal').classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function renderGiftOptions() {
-      const gift = gifts.find(g => g.id === modalGiftId);
-      if (!gift) return;
-      document.getElementById('giftOptionGrid').innerHTML = gift.options.map(o => `
-        <div class="opt-card ${o.id === modalOptionId ? 'selected' : ''}" role="button" tabindex="0"
-             aria-pressed="${o.id === modalOptionId}" onclick="selectGiftOption('${escapeHtml(o.id)}')"
-             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectGiftOption('${escapeHtml(o.id)}')}">
-          <div class="opt-thumb">
-            ${safeImage(o.image_url) ? `<img src="${escapeHtml(safeImage(o.image_url))}" alt="${escapeHtml(o.title)}">` : `<span>${escapeHtml(o.title)}</span>`}
-          </div>
-          <div class="opt-body">
-            <h4>${o.id === modalOptionId ? '✓ ' : ''}${escapeHtml(o.title)}</h4>
-            <p style="color: var(--text-sub);">${escapeHtml(o.description)}</p>
-            ${giftLinksHtml(o)}
-          </div>
-        </div>`).join('');
-      const btn = document.getElementById('giftRedeemButton');
-      const canChoose = !!currentCode && !!modalOptionId;
-      btn.disabled = !canChoose;
-      btn.style.opacity = canChoose ? '1' : '0.5';
-      document.getElementById('giftModalHint').textContent = !currentCode
-        ? 'ギフトを選ぶには、先に「ギフト交換」ページで引き換えコードを入力してください。'
-        : (modalOptionId ? '' : 'お好きなものを1つ選んでください。');
-    }
-
-    function selectGiftOption(optionId) {
-      modalOptionId = optionId;
-      document.getElementById('giftConfirmArea').innerHTML = '';
-      document.getElementById('giftModalActions').style.display = 'flex';
-      renderGiftOptions();
-    }
-
-    function closeGiftModal() {
-      document.getElementById('giftModal').classList.remove('open');
-      document.getElementById('giftModalVideo').innerHTML = '';
-      document.body.style.overflow = '';
-    }
-
-    // 「このギフトに決める」→ 確認 →「申し込む」の2段階にする（1つのコードで1回だけ）
-    function confirmRedeem() {
-      if (!currentCode) {
-        showToast('先に引き換えコードを入力してください。');
-        return;
-      }
-      if (!modalGiftId || !modalOptionId) {
-        showToast('ギフトを1つ選んでください。');
-        return;
-      }
-      const gift = gifts.find(g => g.id === modalGiftId);
-      const option = gift && gift.options.find(o => o.id === modalOptionId);
-      if (!gift || !option) return;
-      document.getElementById('giftModalActions').style.display = 'none';
-      document.getElementById('giftConfirmArea').innerHTML = `
-        <div class="confirm-box">
-          「${escapeHtml(gift.title)}（${escapeHtml(option.title)}）」に決めますか？<br>
-          1つのコードで選べるのは1回だけです。申し込んだあとは変更できません。
-        </div>
-        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <button class="btn-pill primary" id="giftFinalButton" onclick="redeemSelected()">この内容で申し込む</button>
-          <button class="btn-pill" onclick="selectGiftOption(modalOptionId)">選びなおす</button>
-        </div>`;
-    }
-
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeGiftModal();
-    });
 
     // =========================================================
     // 9. 支援メニューのケアサービス（各カード6つ）
@@ -3703,7 +3440,7 @@
     }
 
     // =========================================================
-    // 8. 引き換えコード
+    // 8. 応援ギフトの申し込み（引き換えコード・お届け先・申込メール）
     // =========================================================
     function normalizeCode(input) {
       const raw = String(input || '').normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^MAAIQ/, '');
@@ -3719,43 +3456,46 @@
       return `M${ymd}-${String(n[0] % 10000).padStart(4, '0')}`;
     }
 
-    // ---- 従業員向け：コード入力 ----
+    // ---- 応援ギフト：コードの確認 ----
+    // ふだんはコードなしで申し込めます。config.js で REQUIRE_CODE: true にすると、引き換えコードが必要になります
+    const REQUIRE_CODE = MAAIQ_CONFIG.REQUIRE_CODE === true;
+    // 申込内容を受け取り、Cancer Gift にメールを送る Google Apps Script の URL（docs/ORDER_MAIL.md）
+    const ORDER_ENDPOINT = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(MAAIQ_CONFIG.ORDER_ENDPOINT || '') ? MAAIQ_CONFIG.ORDER_ENDPOINT : '';
+    let pendingOrder = null;     // メールが送れなかったときに、もう一度送るための控え（画面の中だけ）
+
     function renderCodeArea() {
       const box = document.getElementById('codeEntryPanel');
       const status = document.getElementById('codeStatusText');
       if (!box) return;
       if (lastOrder) {
         status.textContent = '申込済み';
-        box.innerHTML = `
-          <div class="code-ok">
-            <strong>お申し込みを受け付けました</strong><br>
-            ${escapeHtml(lastOrder.choice_title)}
-            <div class="order-no">${escapeHtml(lastOrder.order_no)}</div>
-            上の申込番号を控えておいてください。お届けについては、会社の人事担当を通じてCancer Gift運営からご案内します。
-          </div>
-          <div class="code-form"><button class="btn-pill" onclick="resetCodeEntry()">別のコードを入力する</button></div>`;
+        box.hidden = true;
         return;
       }
+      status.textContent = '未申込';
+      if (!REQUIRE_CODE) {
+        box.hidden = true;
+        return;
+      }
+      box.hidden = false;
       if (currentCode) {
-        status.textContent = currentCode;
         box.innerHTML = `
           <div class="code-ok">
             <strong>コード ${escapeHtml(currentCode)} が使えます</strong><br>
-            下の中から、お好きなギフトを1つお選びください。
+            下の欄に、お名前とお届け先を入力してください。
           </div>
           <div class="code-form"><button class="btn-pill" onclick="resetCodeEntry()">別のコードを入力する</button></div>`;
         return;
       }
-      status.textContent = '未入力';
       box.innerHTML = `
-        <h3 style="font-size: 16px; font-weight: 500; color: var(--accent-dark);">引き換えコードを入力してください</h3>
-        <p style="font-size: 13px; color: var(--text-sub); margin-top: 6px;">お手元のカードに書かれたコードを入力すると、お好きなギフトを1つお選びいただけます。</p>
+        <h3 style="font-size: 16px; font-weight: 500; color: var(--accent-dark);">1. 引き換えコードを入力してください</h3>
+        <p style="font-size: 13px; color: var(--text-sub); margin-top: 6px;">お手元のカードやメールに書かれたコードを入力してください。</p>
         <div class="code-form">
-          <input type="text" id="codeInput" placeholder="MAAIQ-XXXX-XXXX" autocomplete="off" onkeydown="if(event.key==='Enter') enterCode()" />
+          <input type="text" id="codeInput" placeholder="MAAIQ-XXXX-XXXX" autocomplete="off" aria-label="引き換えコード" onkeydown="if(event.key==='Enter') enterCode()" />
           <button class="btn-pill primary" onclick="enterCode()">確認する</button>
         </div>
         <div class="code-msg" id="codeMessage"></div>
-        ${isSupabaseConnected ? '' : `<p style="font-size: 12px; color: var(--text-muted); margin-top: 8px;">お試し中です：${escapeHtml(DEMO_CODE)} を入れると、申し込みまでの流れを確認できます（申し込みは保存されません）。</p>`}`;
+        ${isSupabaseConnected ? '' : `<p style="font-size: 12px; color: var(--text-muted); margin-top: 8px;">お試し中です：${escapeHtml(DEMO_CODE)} を入れると、申し込みまでの流れを確認できます（どこにも送られません）。</p>`}`;
     }
 
     function showCodeMessage(text, isError) {
@@ -3785,13 +3525,13 @@
         currentCode = code;
         lastOrder = null;
         renderAll();
-        showToast('コードを確認しました。ギフトを1つお選びください。');
+        showToast('コードを確認しました。お名前とお届け先を入力してください。');
       } else if (status === 'used') {
-        showCodeMessage('このコードはすでに使われています。お心当たりがないときは、人事の問い合わせ先にご連絡ください。', true);
+        showCodeMessage('このコードはすでに使われています。お心当たりがないときは、Cancer Gift にお問い合わせください。', true);
       } else if (status === 'expired') {
-        showCodeMessage('このコードは有効期限が過ぎています。人事の問い合わせ先にご連絡いただければ、新しいコードをお届けします。', true);
+        showCodeMessage('このコードは有効期限が過ぎています。お手数ですが、Cancer Gift にお問い合わせください。', true);
       } else if (status === 'revoked') {
-        showCodeMessage('このコードはいま使えなくなっています。お手数ですが、人事の問い合わせ先にご連絡ください。', true);
+        showCodeMessage('このコードはいま使えなくなっています。お手数ですが、Cancer Gift にお問い合わせください。', true);
       } else if (status === 'locked') {
         showCodeMessage('入力が続いたため、しばらく受け付けを止めています。15分ほどたってから、もう一度お試しください。', true);
       } else if (status === 'not_found') {
@@ -3804,223 +3544,144 @@
     function resetCodeEntry() {
       currentCode = null;
       lastOrder = null;
+      pendingOrder = null;
       renderAll();
     }
 
-    async function redeemSelected() {
-      const gift = gifts.find(g => g.id === modalGiftId);
-      const option = gift && gift.options.find(o => o.id === modalOptionId);
-      if (!currentCode || !gift || !option) return;
-      const finalBtn = document.getElementById('giftFinalButton');
-      if (finalBtn) finalBtn.disabled = true;
-      const choiceTitle = `${gift.title}（${option.title}）`;
-      let orderNo = null;
+    // ---- 応援ギフト：お届け先の入力と申し込み ----
+    // 入力された名前・住所などは、この画面から申込メール用の URL に送るだけで、ブラウザやデータベースには保存しない
+    const ORDER_FIELDS = [
+      { id: 'name', label: 'お名前', required: true, type: 'text', autocomplete: 'name', max: 60 },
+      { id: 'kana', label: 'ふりがな', required: false, type: 'text', autocomplete: 'off', max: 60 },
+      { id: 'postal', label: '郵便番号', required: true, type: 'text', autocomplete: 'postal-code', max: 8, placeholder: '例：123-4567', inputmode: 'numeric' },
+      { id: 'address', label: 'ご住所（都道府県から）', required: true, type: 'text', autocomplete: 'street-address', max: 200, placeholder: '例：東京都〇〇区〇〇 1-2-3 〇〇マンション 101' },
+      { id: 'phone', label: '電話番号', required: true, type: 'tel', autocomplete: 'tel', max: 20, hint: '配送会社からの連絡に使います。' },
+      { id: 'email', label: 'メールアドレス', required: true, type: 'email', autocomplete: 'email', max: 120, hint: '申し込みの控えと、発送のご案内をお送りします。' },
+      { id: 'note', label: '配達についてのご希望（任意）', required: false, type: 'textarea', max: 300, hint: '置き配の場所など。病気や体調のことは書かなくて大丈夫です。' }
+    ];
 
-      if (isSupabaseConnected && supabaseClient) {
+    function renderOrderForm() {
+      const box = document.getElementById('orderFormPanel');
+      if (!box) return;
+      if (lastOrder) {
+        box.innerHTML = `
+          <div class="code-ok">
+            <strong>お申し込みを受け付けました</strong><br>
+            応援ギフトを1つお届けします。
+            <div class="order-no">${escapeHtml(lastOrder.order_no)}</div>
+            上の申込番号を控えておいてください。${lastOrder.demo ? '（お試し中のため、どこにも送られていません）' : '入力いただいたメールアドレスに、申し込みの控えをお送りしました。発送の準備ができたら、Cancer Gift からご案内します。'}
+          </div>
+          ${pendingOrder ? `<div class="code-msg error" style="margin-top: 12px;">申し込みの内容を Cancer Gift に送れませんでした。通信の状態を確かめて、もう一度送ってください。</div>
+          <div class="code-form"><button class="btn-pill primary" onclick="sendPendingOrder()">もう一度送る</button></div>` : ''}`;
+        return;
+      }
+      const ready = !REQUIRE_CODE || !!currentCode;
+      const fields = ORDER_FIELDS.map(f => {
+        const attrs = `id="order_${f.id}" name="${f.id}" maxlength="${f.max}" ${f.required ? 'required' : ''} ${f.autocomplete ? `autocomplete="${f.autocomplete}"` : ''} ${f.placeholder ? `placeholder="${escapeHtml(f.placeholder)}"` : ''} ${f.inputmode ? `inputmode="${f.inputmode}"` : ''} ${ready ? '' : 'disabled'}`;
+        const input = f.type === 'textarea' ? `<textarea ${attrs} rows="3"></textarea>` : `<input type="${f.type}" ${attrs} />`;
+        return `<div class="form-group">
+            <label for="order_${f.id}">${escapeHtml(f.label)}${f.required ? '<span class="req">必須</span>' : ''}</label>
+            ${input}
+            ${f.hint ? `<p class="hint">${escapeHtml(f.hint)}</p>` : ''}
+          </div>`;
+      }).join('');
+      box.innerHTML = `
+        <h3 style="font-size: 16px; font-weight: 500; color: var(--accent-dark); margin-bottom: 12px;">${REQUIRE_CODE ? '2. ' : ''}お名前とお届け先を入力してください</h3>
+        ${ready ? '' : '<p class="order-locked">先に、上の欄で引き換えコードを確認してください。</p>'}
+        <form class="order-form" onsubmit="event.preventDefault(); submitOrder();" novalidate>
+          ${fields}
+          <div class="hp-field" aria-hidden="true"><label>この欄は空のままにしてください<input type="text" id="order_website" tabindex="-1" autocomplete="off" /></label></div>
+          <label class="consent"><input type="checkbox" id="order_eligible" ${ready ? '' : 'disabled'} />はじめてがんと診断された本人で、応援ギフトを申し込むのは今回がはじめてです。</label>
+          <label class="consent"><input type="checkbox" id="order_consent" ${ready ? '' : 'disabled'} />入力した内容は、応援ギフトのお届けと、そのためのご連絡にだけ使われることに同意します。</label>
+          <div class="code-msg" id="orderMessage"></div>
+          <button class="btn-pill primary" type="submit" id="orderSubmitButton" ${ready ? '' : 'disabled'}>この内容で申し込む</button>
+        </form>`;
+    }
+
+    function showOrderMessage(text) {
+      const el = document.getElementById('orderMessage');
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'code-msg' + (text ? ' error' : '');
+    }
+
+    function readOrderForm() {
+      const v = {};
+      for (const f of ORDER_FIELDS) {
+        v[f.id] = String(document.getElementById(`order_${f.id}`).value || '').normalize('NFKC').trim().slice(0, f.max);
+        if (f.required && !v[f.id]) return { error: `「${f.label}」を入力してください。` };
+      }
+      v.postal = v.postal.replace(/[^0-9]/g, '');
+      if (!/^\d{7}$/.test(v.postal)) return { error: '郵便番号は7けたの数字で入力してください。' };
+      v.postal = `${v.postal.slice(0, 3)}-${v.postal.slice(3)}`;
+      if (!/^[0-9+\-() ]{10,20}$/.test(v.phone)) return { error: '電話番号をご確認ください（数字とハイフンで入力してください）。' };
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) return { error: 'メールアドレスをご確認ください。' };
+      if (!document.getElementById('order_eligible').checked) return { error: 'お申し込みの条件をご確認のうえ、チェックを入れてください。' };
+      if (!document.getElementById('order_consent').checked) return { error: '内容をご確認のうえ、同意のチェックを入れてください。' };
+      return { value: v };
+    }
+
+    async function sendOrderMail(order) {
+      if (!ORDER_ENDPOINT) return false;
+      try {
+        // text/plain で送ると、Google Apps Script にそのまま届く（追加の確認通信が要らない）
+        const res = await fetch(ORDER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(order) });
+        const data = await res.json();
+        return !!(data && data.ok);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function submitOrder() {
+      if (REQUIRE_CODE && !currentCode) { showOrderMessage('先に引き換えコードを確認してください。'); return; }
+      if (document.getElementById('order_website').value) return; // 自動送信（いたずら）を防ぐ
+      const form = readOrderForm();
+      if (form.error) { showOrderMessage(form.error); return; }
+      showOrderMessage('');
+      const btn = document.getElementById('orderSubmitButton');
+      btn.disabled = true;
+      btn.textContent = '送っています…';
+
+      const demo = !ORDER_ENDPOINT || (REQUIRE_CODE && (!isSupabaseConnected || currentCode === DEMO_CODE));
+      let orderNo = null;
+      if (demo) {
+        if (!REQUIRE_CODE || currentCode === DEMO_CODE) orderNo = generateOrderNo();
+      } else if (REQUIRE_CODE) {
+        // コードを先に「使用済み」にしてから、申込メールを送る（同じコードで二重に申し込めないようにする）
         const { data, error } = await supabaseClient.rpc('maaiq_redeem_code', {
-          p_code: currentCode, p_gift_id: gift.id, p_option_id: option.id, p_choice_title: choiceTitle
+          p_code: currentCode, p_gift_id: 'support-gift', p_option_id: 'support-gift', p_choice_title: '応援ギフト'
         });
         if (!error) orderNo = data;
       } else {
-        // お試し中：申し込みの流れだけを確認できる（どこにも保存しない）
-        if (currentCode === DEMO_CODE) orderNo = generateOrderNo();
+        orderNo = generateOrderNo();
       }
 
       if (!orderNo) {
-        showToast('申し込みできませんでした。コードがすでに使われたか、有効期限が過ぎている可能性があります。');
-        currentCode = null;
-        closeGiftModal();
-        renderAll();
+        btn.disabled = false;
+        btn.textContent = 'この内容で申し込む';
+        showOrderMessage('申し込みできませんでした。コードがすでに使われたか、有効期限が過ぎている可能性があります。');
         return;
       }
-      lastOrder = { order_no: orderNo, choice_title: choiceTitle };
+
+      const order = Object.assign({ order_no: orderNo, code: REQUIRE_CODE ? currentCode : '' }, form.value);
+      if (!demo && !(await sendOrderMail(order))) pendingOrder = order;
+      lastOrder = { order_no: orderNo, demo };
       currentCode = null;
-      closeGiftModal();
       renderAll();
       navigateTo('gift');
-      showToast('お申し込みを受け付けました。');
+      showToast(pendingOrder ? '申込番号はできましたが、内容を送れませんでした。' : 'お申し込みを受け付けました。');
     }
 
-
-    // ---- 写真：小さくしてから保存（Supabase 設定時はストレージへ）----
-    function compressImage(file, maxSize = 900, quality = 0.82) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(reader.error);
-        reader.onload = () => {
-          const img = new Image();
-          img.onerror = () => reject(new Error('画像を読み込めませんでした'));
-          img.onload = () => {
-            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#FFFFFF';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function storeImage(file, path) {
-      let dataUrl;
-      try {
-        dataUrl = await compressImage(file);
-      } catch (e) {
-        showToast('写真を読み込めませんでした。JPEG か PNG の写真を選んでください。');
-        return '';
+    async function sendPendingOrder() {
+      if (!pendingOrder) return;
+      if (await sendOrderMail(pendingOrder)) {
+        pendingOrder = null;
+        showToast('お申し込みの内容を送りました。');
+      } else {
+        showToast('まだ送れませんでした。時間をおいて、もう一度お試しください。');
       }
-      if (isSupabaseConnected && supabaseClient) {
-        try {
-          const blob = await (await fetch(dataUrl)).blob();
-          const objectPath = `${path}-${Date.now()}.jpg`;
-          const { error } = await supabaseClient.storage.from('gift-images').upload(objectPath, blob, { contentType: 'image/jpeg', upsert: true });
-          if (!error) {
-            return supabaseClient.storage.from('gift-images').getPublicUrl(objectPath).data.publicUrl;
-          }
-        } catch (e) { /* 失敗したら下の data URL で保存する */ }
-      }
-      return dataUrl;
-    }
-
-    // ---- 人事向け：ギフトの編集 ----
-    function giftFieldsHtml(prefix, item, heading) {
-      const img = safeImage(item.image_url);
-      return `
-        <div class="gift-editor-block">
-          <h4>${heading}</h4>
-          <div class="form-row">
-            <div class="form-group">
-              <label>名前</label>
-              <input type="text" id="${prefix}-title" value="${escapeHtml(item.title)}" />
-            </div>
-            <div class="form-group" style="flex: 2;">
-              <label>説明</label>
-              <input type="text" id="${prefix}-description" value="${escapeHtml(item.description)}" />
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>リンク（商品ページなど）</label>
-              <input type="url" id="${prefix}-link" placeholder="https://" value="${escapeHtml(item.link_url || '')}" />
-            </div>
-            <div class="form-group">
-              <label>動画のURL（YouTube など）</label>
-              <input type="url" id="${prefix}-video" placeholder="https://www.youtube.com/watch?v=..." value="${escapeHtml(item.video_url || '')}" />
-            </div>
-          </div>
-          <div class="img-edit">
-            <div class="img-preview" id="${prefix}-preview">${img ? `<img src="${escapeHtml(img)}" alt="">` : '写真なし'}</div>
-            <div class="form-group">
-              <label>写真を変更</label>
-              <input type="file" accept="image/*" id="${prefix}-file" onchange="previewGiftImage('${prefix}')" />
-            </div>
-            <button class="btn-pill" style="padding: 6px 16px; font-size: 12px;" onclick="clearGiftImage('${prefix}')">写真を外す</button>
-          </div>
-        </div>`;
-    }
-
-    // 編集中の写真（保存ボタンを押すまで確定しない）
-    let pendingImages = {};
-
-    function renderGiftEditor() {
-      const select = document.getElementById('giftEditSelect');
-      if (!select) return;
-      const current = select.value || (gifts[0] && gifts[0].id);
-      select.innerHTML = gifts.map(g => `<option value="${escapeHtml(g.id)}" ${g.id === current ? 'selected' : ''}>${escapeHtml(g.title)}</option>`).join('');
-      const gift = gifts.find(g => g.id === select.value);
-      const box = document.getElementById('giftEditorFields');
-      pendingImages = {};
-      if (!gift) {
-        box.innerHTML = '<p style="font-size: 13px;">ギフトがありません。</p>';
-        return;
-      }
-      box.innerHTML = `
-        ${giftFieldsHtml('ge-main', gift, 'ギフト全体（カタログに表示される写真・説明）')}
-        ${gift.options.map((o, i) => giftFieldsHtml(`ge-opt${i}`, o, `選択肢 ${i + 1}`)).join('')}`;
-    }
-
-    async function previewGiftImage(prefix) {
-      const input = document.getElementById(`${prefix}-file`);
-      if (!input.files || !input.files[0]) return;
-      try {
-        const dataUrl = await compressImage(input.files[0]);
-        pendingImages[prefix] = { file: input.files[0], preview: dataUrl };
-        document.getElementById(`${prefix}-preview`).innerHTML = `<img src="${escapeHtml(dataUrl)}" alt="">`;
-      } catch (e) {
-        showToast('写真を読み込めませんでした。JPEG か PNG の写真を選んでください。');
-      }
-    }
-
-    function clearGiftImage(prefix) {
-      pendingImages[prefix] = { clear: true };
-      document.getElementById(`${prefix}-file`).value = '';
-      document.getElementById(`${prefix}-preview`).textContent = '写真なし';
-    }
-
-    async function applyFields(prefix, item, pathPrefix) {
-      const val = id => document.getElementById(`${prefix}-${id}`).value.trim();
-      item.title = val('title') || item.title;
-      item.description = val('description');
-      const link = val('link');
-      const video = val('video');
-      if ((link && !safeUrl(link)) || (video && !safeUrl(video))) {
-        throw new Error('リンクと動画は https:// から始まるURLを入れてください。');
-      }
-      item.link_url = link;
-      item.video_url = video;
-      const pending = pendingImages[prefix];
-      if (pending && pending.clear) item.image_url = '';
-      if (pending && pending.file) {
-        const url = await storeImage(pending.file, pathPrefix);
-        if (url) item.image_url = url;
-      }
-    }
-
-    async function saveGiftEdits() {
-      const gift = gifts.find(g => g.id === document.getElementById('giftEditSelect').value);
-      if (!gift) return;
-      try {
-        await applyFields('ge-main', gift, `${gift.id}/main`);
-        for (let i = 0; i < gift.options.length; i++) {
-          await applyFields(`ge-opt${i}`, gift.options[i], `${gift.id}/opt${i + 1}`);
-        }
-      } catch (e) {
-        showToast(e.message);
-        return;
-      }
-
-      if (isSupabaseConnected && supabaseClient) {
-        const { error } = await supabaseClient.from('maaiq_gifts').upsert({
-          id: gift.id, category: gift.category, title: gift.title, description: gift.description,
-          points: gift.points, image_url: gift.image_url, link_url: gift.link_url, video_url: gift.video_url, options: gift.options
-        });
-        if (error) {
-          showToast('データベースに保存できませんでした。supabase_gift_options.sql を実行したか確認してください。');
-          return;
-        }
-      }
-      await saveLocalFallback();
       renderAll();
-      showToast('ギフトの変更を保存しました。');
-    }
-
-    async function deleteGift() {
-      const gift = gifts.find(g => g.id === document.getElementById('giftEditSelect').value);
-      if (!gift || !confirm(`「${gift.title}」をカタログから削除しますか？`)) return;
-      gifts = gifts.filter(g => g.id !== gift.id);
-      if (isSupabaseConnected && supabaseClient) {
-        await supabaseClient.from('maaiq_gifts').delete().eq('id', gift.id);
-      }
-      document.getElementById('giftEditSelect').value = '';
-      await saveLocalFallback();
-      renderAll();
-      showToast('ギフトを削除しました。');
     }
 
     function showToast(msg) {
