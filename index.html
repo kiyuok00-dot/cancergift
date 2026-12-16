@@ -703,6 +703,136 @@
     .tile-breath { background-image: url('assets/care/lavender.jpg'); background-color: #7B5BA6; }
     .tile-good { background-image: url('assets/care/mimosa.jpg'); background-color: #C9C94A; background-position: 30% 40%; }
 
+    /* 回復・休養サポート：6つのツールを「やわらかい縦長の丸」で2つずつ、少しずらして並べる */
+    .care-blobs {
+      list-style: none;
+      margin: 22px 0 0;
+      padding: 18px 4px 28px;
+      border-top: 1px dashed var(--sky-border);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 6%;
+      row-gap: 6px;
+    }
+
+    /* 右の列だけ少し下げて、手描きの丸のように互い違いにする */
+    .care-blobs > li:nth-child(even) { transform: translateY(38%); }
+    .care-blobs > li:nth-child(5) { transform: translateX(6%); }
+    .care-blobs > li:nth-child(3) { transform: translateX(-4%); }
+
+    .care-blob {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      padding: 16% 14%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      color: #3A3550;
+      text-align: center;
+      border-radius: 50%;
+    }
+
+    /* ぼやっとした丸（ふちをぼかし、1つずつ形と傾きを変える） */
+    .care-blob .blob-shape {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      border-radius: 58% 42% 52% 48% / 46% 54% 46% 54%;
+      filter: blur(2.5px);
+      box-shadow: 0 10px 26px rgba(62, 74, 60, 0.10);
+      transition: transform 0.6s ease, border-radius 0.9s ease, box-shadow 0.4s ease;
+    }
+
+    .care-blobs > li:nth-child(1) .blob-shape { border-radius: 62% 38% 46% 54% / 44% 52% 48% 56%; transform: rotate(-4deg); }
+    .care-blobs > li:nth-child(2) .blob-shape { border-radius: 46% 54% 58% 42% / 52% 42% 58% 48%; transform: rotate(3deg); }
+    .care-blobs > li:nth-child(3) .blob-shape { border-radius: 52% 48% 40% 60% / 56% 50% 50% 44%; transform: rotate(2deg); }
+    .care-blobs > li:nth-child(4) .blob-shape { border-radius: 40% 60% 54% 46% / 48% 56% 44% 52%; transform: rotate(-3deg); }
+    .care-blobs > li:nth-child(5) .blob-shape { border-radius: 56% 44% 62% 38% / 42% 48% 52% 58%; transform: rotate(-2deg); }
+    .care-blobs > li:nth-child(6) .blob-shape { border-radius: 48% 52% 44% 56% / 58% 46% 54% 42%; transform: rotate(4deg); }
+
+    .care-blob .blob-shape::after { display: none; }
+    .care-blob .tile-daily { background: linear-gradient(160deg, #E2F1EF 0%, #D3E9E6 100%); }
+
+    /* 写真の丸は、文字が読めるよう内側をうすく暗くする */
+    .care-blob.on-photo { color: #FFFFFF; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55); }
+    .care-blob.on-photo .blob-shape { box-shadow: inset 0 0 0 999px rgba(40, 36, 32, 0.22), 0 10px 26px rgba(62, 74, 60, 0.12); }
+
+    .care-blob > span:not(.blob-shape) { position: relative; }
+
+    .care-blob .tile-en {
+      font-family: var(--font-en);
+      font-size: 24px;
+      line-height: 1.1;
+      letter-spacing: 0.03em;
+    }
+
+    .care-blob .tile-jp {
+      font-size: 12px;
+      line-height: 1.6;
+      letter-spacing: 0.03em;
+    }
+
+    .care-blob .tile-sub {
+      margin-top: 4px;
+      font-size: 10.5px;
+      line-height: 1.6;
+      opacity: 0.85;
+    }
+
+    .care-blob:hover .blob-shape,
+    .care-blob:focus-visible .blob-shape {
+      transform: rotate(0deg) scale(1.04);
+      border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+      box-shadow: 0 14px 32px rgba(62, 74, 60, 0.16);
+    }
+
+    .care-blob.on-photo:hover .blob-shape,
+    .care-blob.on-photo:focus-visible .blob-shape {
+      box-shadow: inset 0 0 0 999px rgba(40, 36, 32, 0.22), 0 14px 32px rgba(62, 74, 60, 0.18);
+    }
+
+    .care-blob:focus-visible {
+      outline: 2px solid var(--accent-dark);
+      outline-offset: 4px;
+    }
+
+    @media (min-width: 900px) {
+      .benefit-stack > .card > .care-blobs {
+        grid-column: 2;
+        grid-row: 1 / -1;
+        width: 100%;
+        max-width: 520px;
+        margin: 0;
+        padding: 8px 0 120px 36px;
+        border-top: none;
+        border-left: 1px dashed var(--sky-border);
+        align-self: start;
+        justify-self: stretch;
+        column-gap: 8%;
+        row-gap: 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .care-blobs { column-gap: 5%; padding: 14px 0 22%; }
+      .care-blob { padding: 14% 12%; }
+      .care-blob .tile-en { font-size: 19px; }
+      .care-blob .tile-jp { font-size: 10.5px; line-height: 1.5; }
+      .care-blob .tile-sub { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .care-blob .blob-shape { transition: none; }
+    }
+
     /* 日常・家事の補助（並び順で色を変える。人事・運営がサービスを増やしても6色をくり返す） */
     .tile-hw1 { background: linear-gradient(160deg, #E3EDDB 0%, #D2E2C6 100%); color: #3F4D3A; }
     .tile-hw2 { background: linear-gradient(to bottom, #F2DCC6 0 16%, #F8EADC 16% 100%); color: #5A4636; }
@@ -1816,7 +1946,7 @@
             <span class="card-tag">心身のケア</span>
             <h3>回復・休養サポート</h3>
             <p>通院の予定や体調の記録、担当医との相談の準備、治療の合間のひと休みに使えるツールを、ご自身のペースでご利用いただけます。</p>
-            <ul class="care-tiles" id="careListRecover"></ul>
+            <ul class="care-blobs" id="careListRecover"></ul>
             <p class="care-list-note">記録は、お使いの端末の中だけに保存されます。会社や人事に送られることはありません。</p>
           </div>
           <div class="card">
@@ -2841,6 +2971,12 @@
       return `<li><button type="button" class="${careTileClass(t)}" onclick="${onclick}" aria-label="${escapeHtml(label)}">${careTileInner(t)}</button></li>`;
     }
 
+    // 回復・休養サポート：ぼやっとした縦長の丸（1つずつ説明も添える）
+    function careBlobButton(t) {
+      const label = `${t.title}（${t.sub}）`;
+      return `<li><button type="button" class="care-blob${t.photo ? ' on-photo' : ''}" onclick="openCareTool('${t.id}')" aria-label="${escapeHtml(label)}"><span class="blob-shape tile-${t.look || t.id}" aria-hidden="true"></span><span class="tile-en">${escapeHtml(t.en)}</span><span class="tile-jp">${escapeHtml(t.title)}</span><span class="tile-sub">${escapeHtml(t.sub)}</span></button></li>`;
+    }
+
     // 家事サービス：カテゴリから英語の名前を決め、並び順で色を決める
     const HOUSEWORK_EN = { '家事代行': 'Cleaning', '食事': 'Meals', '買い物': 'Shopping', '外見のケア': 'Appearance', '洗濯': 'Laundry' };
 
@@ -2980,7 +3116,7 @@
     function renderCareLists() {
       const r = document.getElementById('careListRecover');
       if (!r) return;
-      r.innerHTML = RECOVER_TOOLS.map(t => careTileButton(t, `openCareTool('${t.id}')`)).join('');
+      r.innerHTML = RECOVER_TOOLS.map(careBlobButton).join('');
       const hw = visibleHousework();
       let hwHtml = hw.slice(0, 6).map((h, i) => careTileButton(houseworkTile(h, i), `openHousework('${escapeHtml(h.id)}')`)).join('');
       if (hw.length > 6) hwHtml += `<li class="wide"><button type="button" class="care-mini-btn" onclick="openHouseworkAll()">ほかのサービスも見る（全${hw.length}件）</button></li>`;
