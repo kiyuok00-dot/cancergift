@@ -44,6 +44,7 @@
         <div class="panel-box" id="companyPanel">
           <h3>会社</h3>
           <p class="panel-note">ギフトを届ける会社を登録します。「有効日数」は、その会社で発行したキーが使える日数です（発行した日から数えます）。</p>
+          <p class="panel-note">「会員キー」は、トップページの「日常・家事の補助」（割引サービス）を開くための合言葉です。会社ごとに1つあり、社員の方みんなで同じキーを使います（何回でも使えます）。会社の人事の方に伝え、社内で案内してもらってください。会員でなくなった会社のキーや、社外に広まってしまったキーは「作り直す」で新しくすると、古いキーはすぐに使えなくなります。</p>
           <div class="form-row">
             <div class="form-group" style="margin-bottom: 0;">
               <label for="companyName">会社名</label>
@@ -59,7 +60,7 @@
           <button class="btn-pill" type="button" id="companyCancelBtn" hidden>編集をやめる</button>
           <div style="overflow-x: auto; margin-top: 18px;">
             <table>
-              <thead><tr><th>会社名</th><th>有効日数</th><th>使えるキー</th><th>使用済み</th><th>操作</th></tr></thead>
+              <thead><tr><th>会社名</th><th>会員キー（割引サービス用）</th><th>有効日数</th><th>使えるキー</th><th>使用済み</th><th>操作</th></tr></thead>
               <tbody id="companyTableBody"></tbody>
             </table>
           </div>
@@ -152,6 +153,7 @@
       const S = window.MaaiqStaff;
       const { escapeHtml, showToast, formatDate, statusBadge } = S;
       let companies = [];
+      let memberKeys = {}; // 会社の id → 会員キー
       let hrAccounts = [];
       let codeRows = [];
       let lastIssued = [];
@@ -170,6 +172,9 @@
         const r = await call('maaiq_admin_list_companies', undefined, '会社の一覧を読み込めませんでした。');
         if (!r.ok) return;
         companies = r.data || [];
+        const k = await call('cg_admin_list_member_keys', undefined, '会員キーを読み込めませんでした。');
+        memberKeys = {};
+        if (k.ok) (k.data || []).forEach(row => { memberKeys[row.company_id] = row.member_key; });
         renderCompanies();
       }
 
@@ -182,12 +187,15 @@
         document.getElementById('companyTableBody').innerHTML = companies.length ? companies.map(c => `
           <tr>
             <td>${escapeHtml(c.name)}</td>
+            <td class="nowrap"><code>${escapeHtml(memberKeys[c.id] || '―')}</code>
+              <button class="btn-pill small" type="button" data-copy-member="${escapeHtml(c.id)}">コピー</button>
+              <button class="btn-pill small" type="button" data-reset-member="${escapeHtml(c.id)}">作り直す</button></td>
             <td class="nowrap">${escapeHtml(c.valid_days)}日</td>
             <td class="nowrap">${escapeHtml(c.unused_count)}件</td>
             <td class="nowrap">${escapeHtml(c.used_count)}件</td>
             <td><button class="btn-pill small" type="button" data-edit-company="${escapeHtml(c.id)}">編集</button></td>
           </tr>`).join('')
-          : '<tr><td colspan="5" style="color: var(--text-muted);">まだ会社が登録されていません。</td></tr>';
+          : '<tr><td colspan="6" style="color: var(--text-muted);">まだ会社が登録されていません。</td></tr>';
         ['hrCompany', 'issueCompany'].forEach(id => {
           const el = document.getElementById(id);
           const keep = el.value;
@@ -233,6 +241,16 @@
         await loadCompanies();
         loadHr();
         loadCodes();
+      }
+
+      async function resetMemberKey(id) {
+        const c = companies.find(x => x.id === id);
+        if (!c) return;
+        if (!confirm(`${c.name} の会員キーを新しく作り直します。いまのキーはすぐに使えなくなるので、新しいキーを人事の方にお伝えください。よろしいですか？`)) return;
+        const r = await call('cg_admin_reset_member_key', { p_company_id: id }, '会員キーを作り直せませんでした。');
+        if (!r.ok) return;
+        showToast('会員キーを作り直しました。');
+        loadCompanies();
       }
 
       // ───── 人事アカウント ─────
@@ -374,6 +392,10 @@
       document.getElementById('companyTableBody').addEventListener('click', e => {
         const b = e.target.closest('[data-edit-company]');
         if (b) editCompany(b.dataset.editCompany);
+        const copy = e.target.closest('[data-copy-member]');
+        if (copy && memberKeys[copy.dataset.copyMember]) copyText(memberKeys[copy.dataset.copyMember]);
+        const reset = e.target.closest('[data-reset-member]');
+        if (reset) resetMemberKey(reset.dataset.resetMember);
       });
       document.getElementById('hrLinkBtn').addEventListener('click', linkHr);
       document.getElementById('hrTableBody').addEventListener('click', e => {

@@ -39,6 +39,8 @@
    8. `supabase/supabase_admin_revoke.sql`（運営がキーを止めるしくみ）を貼り付けて Run
    9. `supabase/supabase_lockdown.sql`（ギフト・よくある質問の編集を運営だけにする）を貼り付けて Run
       → 続けて下の「ログインの準備」を行ってください
+   9-2. `supabase/supabase_cancergift.sql` と `supabase/supabase_member_key.sql`（「日常・家事の補助」の割引サービスを会員企業の社員だけに見せる会員キー）を貼り付けて Run
+      → 会員キーは運営サイトの「会社」の表で確認・コピー・作り直しができます
    10. Project Settings → API の「anon public」キー（または publishable キー）をコピーし、`config.js` の
       `SUPABASE_ANON_KEY: 'YOUR_SUPABASE_ANON_KEY'` の部分に貼り付ける（利用者・人事・運営の3つのサイトで共通）
       （anon キーは公開して良いキーです。`service_role` キーは絶対に貼らないでください）
