@@ -829,6 +829,28 @@
       .care-blob .tile-sub { display: none; }
     }
 
+    /* 6つの丸の下に、小さく「端末の中だけに保存」のお知らせ */
+    .card p.care-blobs-note {
+      margin-top: 4px;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .card p.care-blobs-note > span { display: inline-block; }
+
+    @media (min-width: 900px) {
+      .benefit-stack > .card > .care-blobs { padding-bottom: 110px; }
+      .benefit-stack > .card > .care-blobs-note {
+        grid-column: 2;
+        grid-row: 6;
+        justify-self: stretch;
+        max-width: 520px;
+        margin: 0;
+        padding-left: 36px;
+        border-left: 1px dashed var(--sky-border);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .care-blob .blob-shape { transition: none; }
     }
@@ -1946,7 +1968,7 @@
             <span class="card-tag">整える</span>
             <p>通院の予定や体調の記録、担当医との相談の準備、治療の合間のひと休みに使えるツールを、ご自身のペースでご利用いただけます。</p>
             <ul class="care-blobs" id="careListRecover"></ul>
-            <p class="care-list-note">記録は、お使いの端末の中だけに保存されます。会社や人事に送られることはありません。</p>
+            <p class="care-list-note care-blobs-note"><span>記録は端末の中だけに保存され、</span><span>会社に共有されることはありません。</span></p>
           </div>
           <div class="card">
             <span class="card-tag">暮らしの整え直し</span>
