@@ -907,6 +907,38 @@
       .care-blob .blob-shape { transition: none; }
     }
 
+    /* 日常・家事の補助：見出しと説明は上に出し、カードの中はタイルを2列・大きめに並べる */
+    .care-tiles-card > .care-tiles-2col {
+      margin: 0 auto;
+      padding: 0;
+      border-top: none;
+      gap: 16px;
+    }
+
+    .care-tiles-2col .care-tile { padding: 18px 20px; }
+    .care-tiles-2col .care-tile .tile-en { font-size: 22px; }
+    .care-tiles-2col .care-tile .tile-jp { font-size: 12px; }
+    .care-tiles-2col .care-tile .care-badge { top: 12px; right: 12px; font-size: 10.5px; }
+
+    @media (min-width: 900px) {
+      .benefit-stack > .care-tiles-card { display: block; padding: 40px 36px; }
+      .benefit-stack > .card > .care-tiles-2col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0;
+        border-left: none;
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .care-tiles-card > .care-tiles-2col { gap: 10px; }
+      .care-tiles-2col .care-tile { padding: 12px 13px; }
+      .care-tiles-2col .care-tile .tile-en { font-size: 17px; }
+      .care-tiles-2col .care-tile .tile-jp { font-size: 10.5px; }
+    }
+
     /* 日常・家事の補助（並び順で色を変える。人事・運営がサービスを増やしても6色をくり返す） */
     .tile-hw1 { background: linear-gradient(160deg, #E3EDDB 0%, #D2E2C6 100%); color: #3F4D3A; }
     .tile-hw2 { background: linear-gradient(to bottom, #F2DCC6 0 16%, #F8EADC 16% 100%); color: #5A4636; }
@@ -2271,12 +2303,15 @@
           </details>
         </div>
 
+        <div class="section-head section-subhead">
+          <span class="section-subhead-jp">日常・家事の補助</span>
+          <div class="section-line"></div>
+          <p class="section-subhead-lead"><span>治療で体力が落ちている時期や、</span><span>通院が続く時期の負担を少しでも減らせるよう、</span><span>日常の暮らしを整えるための</span><span>サービスを用意しています。</span></p>
+        </div>
+
         <div class="benefit-stack">
-          <div class="card">
-            <span class="card-tag">暮らしの整え直し</span>
-            <h3>日常・家事の補助</h3>
-            <p>治療で体力が落ちている時期や、通院が続く時期の負担を少しでも減らせるよう、日常の暮らしを整えるためのサービスを用意しています。</p>
-            <ul class="care-tiles" id="careListHousework"></ul>
+          <div class="card care-tiles-card">
+            <ul class="care-tiles care-tiles-2col" id="careListHousework"></ul>
           </div>
         </div>
 
