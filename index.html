@@ -2673,7 +2673,6 @@
         <div class="panel-box about-box">
           <dl class="about-list">
             <dt>運営</dt><dd>一般社団法人プラスライフステージ</dd>
-            <dt>代表</dt><dd>太田 由貴子</dd>
           </dl>
           <p class="about-story">cancergift.co は、がんを経験した女性達により立ち上げられました。</p>
         </div>
@@ -4481,8 +4480,8 @@
     }
 
     // ---- 運営について：お問い合わせフォーム ----
-    // 送った内容は、応援ギフトと同じ Google Apps Script（持ち主のアカウント）に届き、運営にメールで知らされる（docs/ORDER_MAIL.md）
-    // ブラウザやデータベースには保存しない
+    // 送った内容は Supabase の表 cg_contacts に入り、運営サイト（/admin/contacts.html）で運営だけが読める（supabase/supabase_contacts.sql）
+    // ブラウザには保存しない
     let contactSent = false;
 
     function renderContactForm() {
@@ -4494,7 +4493,7 @@
           <p style="font-size: 13.5px; color: var(--text-sub); line-height: 1.9;">ありがとうございます。内容を確かめて、入力いただいたメールアドレスにお返事します。お返事まで少しお時間をいただくことがあります。</p>`;
         return;
       }
-      const open = !!ORDER_ENDPOINT;
+      const open = isSupabaseConnected && !!supabaseClient;
       const dis = open ? '' : 'disabled';
       box.innerHTML = `
         <h3 style="font-size: 16px; font-weight: 500; color: var(--accent-dark); margin-bottom: 6px;">お問い合わせ</h3>
@@ -4529,10 +4528,10 @@
     }
 
     async function submitContact() {
-      if (!ORDER_ENDPOINT) return;
+      if (!isSupabaseConnected || !supabaseClient) return;
       if (document.getElementById('contact_website').value) return; // 自動送信（いたずら）を防ぐ
       const val = id => String(document.getElementById(id).value || '').normalize('NFKC').trim();
-      const v = { type: 'contact', name: val('contact_name').slice(0, 60), email: val('contact_email').slice(0, 120), message: val('contact_message').slice(0, 1500) };
+      const v = { name: val('contact_name').slice(0, 60), email: val('contact_email').slice(0, 120), message: val('contact_message').slice(0, 1500) };
       if (!v.name) { showContactMessage('「お名前」を入力してください。'); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) { showContactMessage('メールアドレスをご確認ください。'); return; }
       if (!v.message) { showContactMessage('「お問い合わせの内容」を入力してください。'); return; }
@@ -4541,7 +4540,8 @@
       const btn = document.getElementById('contactSubmitButton');
       btn.disabled = true;
       btn.textContent = '送っています…';
-      if (await sendOrderMail(v)) {
+      const { error } = await supabaseClient.rpc('cg_submit_contact', { p_name: v.name, p_email: v.email, p_message: v.message });
+      if (!error) {
         contactSent = true;
         renderContactForm();
         showToast('お問い合わせを送りました。');
@@ -4565,8 +4565,8 @@
       // 品物の特設ページ（#item-〜）は、品物の一覧を読み込んでから開く
       const isItem = /^item-/.test(hash);
       if (hash && !isItem) navigateTo(hash);
-      renderContactForm();
       await initData();
+      renderContactForm();
       if (isItem) navigateTo(hash);
     });
   </script>

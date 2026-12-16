@@ -8,9 +8,6 @@
  * 2. このスプレッドシートの「お届け先」シートに1行ずつ残す（発送の管理用）
  * 3. 入力した方に、受付の控えメールを送る
  *
- * 「運営について」ページのお問い合わせフォーム（type: 'contact'）も、このスクリプトで受け取ります。
- * 運営にメールで知らせ、「お問い合わせ」シートに残します（メールに返信すると、お問い合わせした方に届きます）。
- *
  * 受け取るメールアドレスはこのファイルに書かず、
  * Apps Script の「プロジェクトの設定 → スクリプト プロパティ」に NOTIFY_TO として保存してください。
  */
@@ -29,8 +26,6 @@ function doPost(e) {
   } catch (err) {
     return reply_({ ok: false });
   }
-  if (o && o.type === 'contact') return handleContact_(o, to);
-
   const v = {};
   Object.keys(LIMITS).forEach(k => { v[k] = clean_(o[k], LIMITS[k]); });
   if (!v.name || !/^\d{3}-\d{4}$/.test(v.postal) || !v.address || !/^[0-9+\-() ]{10,20}$/.test(v.phone)
@@ -94,57 +89,6 @@ function doPost(e) {
     ].join('\n'),
     replyTo: to,
     name: 'Cancer Gift'
-  });
-
-  return reply_({ ok: true });
-}
-
-// 「運営について」ページのお問い合わせフォームから届いたもの
-const CONTACT_SHEET_NAME = 'お問い合わせ';
-const CONTACT_HEADER = ['受付日時', 'お名前', 'メールアドレス', 'お問い合わせの内容', '対応状況'];
-
-function handleContact_(o, to) {
-  const name = clean_(o.name, 60);
-  const email = clean_(o.email, 120);
-  // 内容は改行を残す（ほかの制御文字だけ取り除く）
-  const message = String(o.message == null ? '' : o.message).replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, ' ').trim().slice(0, 1500);
-  if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply_({ ok: false });
-
-  const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
-  try {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    let sheet = ss.getSheetByName(CONTACT_SHEET_NAME);
-    if (!sheet) {
-      sheet = ss.insertSheet(CONTACT_SHEET_NAME);
-      sheet.appendRow(CONTACT_HEADER);
-      sheet.setFrozenRows(1);
-    }
-    sheet.appendRow([
-      Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy/MM/dd HH:mm'),
-      sheetText_(name), sheetText_(email), sheetText_(message), '未対応'
-    ]);
-  } finally {
-    lock.releaseLock();
-  }
-
-  MailApp.sendEmail({
-    to: to,
-    subject: `【Cancer Gift】お問い合わせ（${name} さま）`,
-    body: [
-      'サイトのお問い合わせフォームから届きました。',
-      'このメールに返信すると、お問い合わせした方に届きます。',
-      '',
-      `お名前：${name}`,
-      `メールアドレス：${email}`,
-      '',
-      '【お問い合わせの内容】',
-      message,
-      '',
-      '一覧はスプレッドシートの「お問い合わせ」シートで確認できます。'
-    ].join('\n'),
-    replyTo: email,
-    name: 'Cancer Gift お問い合わせフォーム'
   });
 
   return reply_({ ok: true });
