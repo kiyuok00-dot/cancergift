@@ -24,7 +24,7 @@ create table if not exists public.cg_gift_items (
   updated_at     timestamptz not null default now(),
   constraint cg_gift_items_id_format check (id ~ '^[A-Za-z0-9_-]{1,40}$'),
   constraint cg_gift_items_urls check (
-    (image_url = '' or image_url ~* '^https://') and
+    (image_url = '' or image_url ~* '^https://' or image_url ~ '^assets/items/[A-Za-z0-9_.-]+$') and
     (page_url = '' or page_url ~* '^https://') and
     (sponsor_url = '' or sponsor_url ~* '^https://')
   )
@@ -55,3 +55,11 @@ drop policy if exists "admin delete cg gift item images" on storage.objects;
 create policy "admin upload cg gift item images" on storage.objects for insert to authenticated with check (bucket_id = 'cg-gift-items' and public.maaiq_is_admin());
 create policy "admin update cg gift item images" on storage.objects for update to authenticated using (bucket_id = 'cg-gift-items' and public.maaiq_is_admin());
 create policy "admin delete cg gift item images" on storage.objects for delete to authenticated using (bucket_id = 'cg-gift-items' and public.maaiq_is_admin());
+
+-- 写真には、サイトに置いたファイル（assets/items/〜）も使えるようにする（すでに表を作ってある場合のため）
+alter table public.cg_gift_items drop constraint if exists cg_gift_items_urls;
+alter table public.cg_gift_items add constraint cg_gift_items_urls check (
+  (image_url = '' or image_url ~* '^https://' or image_url ~ '^assets/items/[A-Za-z0-9_.-]+$') and
+  (page_url = '' or page_url ~* '^https://') and
+  (sponsor_url = '' or sponsor_url ~* '^https://')
+);

@@ -168,6 +168,13 @@
         return /^https:\/\/[^\s"'<>]+$/i.test(u) ? u : '';
       }
 
+      // 写真の URL（Supabase に送った写真か、サイトの assets/items/ のファイル）
+      function photoSrc(url) {
+        const u = String(url || '');
+        if (/^assets\/items\/[A-Za-z0-9_.\-]+$/.test(u)) return SITE_URL + u;
+        return safeUrl(u);
+      }
+
       function newId() {
         return 'item-' + Date.now().toString(36);
       }
@@ -189,7 +196,7 @@
         body.innerHTML = items.map((it, i) => `
           <tr class="${it.visible ? '' : 'hidden-row'}">
             <td class="nowrap">${i + 1}</td>
-            <td>${safeUrl(it.image_url) ? `<img class="item-thumb" src="${escapeHtml(it.image_url)}" alt="">` : '<span class="tag">なし</span>'}</td>
+            <td>${photoSrc(it.image_url) ? `<img class="item-thumb" src="${escapeHtml(photoSrc(it.image_url))}" alt="">` : '<span class="tag">なし</span>'}</td>
             <td>${escapeHtml(it.name)}</td>
             <td>${escapeHtml(it.sponsor)}</td>
             <td class="nowrap">${safeUrl(it.page_url) ? `<a href="${escapeHtml(it.page_url)}" target="_blank" rel="noopener noreferrer">別の場所</a>` : `<a href="${SITE_URL}#item-${escapeHtml(it.id)}" target="_blank" rel="noopener">サイト内</a>`}</td>
@@ -270,7 +277,7 @@
         $('fVisible').checked = it ? it.visible : true;
         $('fPhoto').value = '';
         pendingFile = null;
-        showPhoto(it && safeUrl(it.image_url));
+        showPhoto(it && photoSrc(it.image_url));
         renderPointRows(it && Array.isArray(it.points) ? it.points : []);
         $('itemMsg').textContent = '';
         $('itemFormPanel').hidden = false;

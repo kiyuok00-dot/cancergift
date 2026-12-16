@@ -209,6 +209,10 @@
     .feature-crumb a:hover { text-decoration: underline; }
     .feature-hero-photo { max-width: 880px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: linear-gradient(160deg, var(--sky-pale) 0%, #EAF6F8 55%, #FBF8E4 100%); display: flex; align-items: center; justify-content: center; }
     .feature-hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* 背景を透明に切り抜いた写真（PNG）は、切らずに全体を見せ、やわらかな背景の上に置く */
+    .item-photo:has(img.is-cutout) { background: linear-gradient(160deg, var(--sky-pale) 0%, #EAF6F8 55%, #FBF8E4 100%); }
+    .item-photo img.is-cutout { object-fit: contain; padding: 18px 18px 14px; filter: drop-shadow(0 8px 14px rgba(62, 74, 60, 0.16)); }
+    .feature-hero-photo img.is-cutout { object-fit: contain; padding: 32px 0 26px; filter: drop-shadow(0 14px 22px rgba(62, 74, 60, 0.18)); }
     .feature-hero-photo span { font-family: var(--font-en); font-style: italic; font-size: 34px; color: var(--gift-blue); letter-spacing: 0.08em; }
     .feature-head { text-align: center; margin: 40px auto 0; max-width: 40em; }
     .feature-no { font-family: var(--font-en); font-style: italic; font-size: 20px; color: var(--gift-blue); letter-spacing: 0.1em; }
@@ -228,6 +232,7 @@
     .feature-brand p { font-size: 13.5px; color: var(--text-sub); line-height: 2.1; white-space: pre-wrap; text-align: left; }
     .feature-brand .btn-pill { margin-top: 20px; }
     .feature-brand .feature-brand-note { font-size: 11.5px; color: var(--text-muted); margin-top: 10px; text-align: center; }
+    .feature-note { max-width: 36em; margin: 22px auto 0; font-size: 12px; color: var(--text-muted); line-height: 1.9; padding-top: 14px; border-top: 1px dashed var(--sky-border); }
     .feature-pending { max-width: 34em; margin: 0 auto; text-align: center; font-size: 14px; color: var(--text-sub); line-height: 2.1; }
     .feature-cta { margin: 72px auto 0; max-width: 880px; border-radius: 16px; padding: 44px 28px; text-align: center; background: linear-gradient(160deg, #F7FBEF 0%, #EEF8FA 60%, #FBF8E6 100%); }
     .feature-cta .feature-cta-en { font-family: var(--font-en); font-style: italic; font-size: 22px; color: var(--gift-blue); letter-spacing: 0.08em; }
@@ -4026,7 +4031,7 @@
       const external = !pending && safeUrl(it.pageUrl);
       return `<article class="item-card is-link" role="link" tabindex="0" aria-label="${escapeHtml(it.name)}の特設ページを開く"
           onclick="openGiftItem(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGiftItem(${i});}">
-          <div class="item-photo">${img ? `<img src="${escapeHtml(img)}" alt="" loading="lazy">` : '<span>Cancer Gift</span>'}</div>
+          <div class="item-photo">${img ? `<img src="${escapeHtml(img)}" alt="" loading="lazy"${/\.png$/i.test(img) ? ' class="is-cutout"' : ''}>` : '<span>Cancer Gift</span>'}</div>
           <div class="item-body">
             ${it.sponsor ? `<div class="item-sponsor">協賛：${escapeHtml(it.sponsor)}</div>` : ''}
             <h3>${escapeHtml(it.name)}${pending ? '<span class="care-badge">準備中</span>' : ''}</h3>
@@ -4076,7 +4081,7 @@
           <a onclick="navigateTo('top')">トップ</a> ／ <a onclick="navigateTo('items')">ギフトの中身</a> ／ ${escapeHtml(it.name)}
         </nav>
 
-        <div class="feature-hero-photo">${img ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(it.name)}">` : '<span>Cancer Gift</span>'}</div>
+        <div class="feature-hero-photo">${img ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(it.name)}"${/\.png$/i.test(img) ? ' class="is-cutout"' : ''}>` : '<span>Cancer Gift</span>'}</div>
 
         <div class="feature-head">
           <div class="feature-no">Gift Item ${String(i + 1).padStart(2, '0')}</div>
@@ -4088,6 +4093,7 @@
 
         ${featureSubhead('この品物について')}
         <p class="feature-story">${escapeHtml(it.description)}</p>
+        ${it.note ? `<p class="feature-note">${escapeHtml(it.note)}</p>` : ''}
         ${pending ? '<p class="feature-pending" style="margin-top: 18px;">くわしいご紹介は、ただいま準備中です。<br>もうしばらくお待ちください。</p>' : ''}
 
         ${points.length ? `${featureSubhead('おすすめのポイント')}
