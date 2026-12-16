@@ -264,6 +264,35 @@
       padding: 12% 16px 0;
     }
 
+    /* TOP のいちばん上の紹介動画（表紙はかぼすの写真） */
+    .hero-video {
+      margin: -48px -36px 48px;
+      width: calc(100% + 72px);
+    }
+
+    .hero-video video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #8DC63F;
+    }
+
+    .hero-video .intro-movie-note {
+      padding: 0 16px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     .hero-photo-logo {
       width: 58%;
       margin: 0;
@@ -397,10 +426,6 @@
       background: var(--sky-pale);
       border: 1px solid var(--sky-border);
       border-radius: 12px;
-    }
-
-    .intro-movie-head {
-      margin-top: 72px;
     }
 
     .intro-movie-note {
@@ -755,6 +780,7 @@
       .hero-photo { padding-top: 20%; }
       .hero-photo-logo { width: 88%; }
       .hero-photo-copy { margin-top: 12px; font-size: 19px; }
+      .hero-video { margin: -28px -18px 32px; width: calc(100% + 36px); }
       .hero-box { padding: 36px 18px; }
       .care-hero { padding: 16px 24px; height: 104px; }
       .care-tile .tile-en { font-size: 16px; }
@@ -1735,9 +1761,12 @@
     <main>
       <!-- ==================== 1. TOP PAGE ==================== -->
       <section id="page-top" class="page-view active">
-        <div class="hero-photo">
-          <h1 class="hero-photo-logo"><img src="assets/cancer-gift-logo.png" alt="Cancer Gift" width="760" height="240"></h1>
-          <p class="hero-photo-copy"><span style="display: inline-block;">「がんと向き合う期間」</span><span style="display: inline-block;">をもっとプラスに！</span></p>
+        <div class="hero-video">
+          <h1 class="visually-hidden">Cancer Gift（キャンサーギフト）「がんと向き合う期間」をもっとプラスに！</h1>
+          <video src="assets/cancergift-intro.mp4" poster="assets/cancergift-intro-poster.jpg" controls playsinline preload="none" aria-label="Cancer Gift の紹介動画（約1分）">
+            お使いのブラウザでは動画を再生できません。
+          </video>
+          <p class="intro-movie-note">紹介動画（約1分・音が出ます）。ご都合のよいときにご覧ください。</p>
         </div>
 
         <div class="hero-box">
@@ -2169,19 +2198,6 @@
         </div>
 
         <p class="article-note">※ここに書かれているのは一般的な情報です。病状や治療のことは担当医に、会社の制度や手続きのことは人事担当者にご相談ください。<br>気持ちがつらいときは、<a href="https://kokoro.mhlw.go.jp/agency" target="_blank" rel="noopener noreferrer">こころの耳の相談窓口（厚生労働省）</a>や「よくある質問」ページの相談窓口もご利用いただけます。</p>
-
-        <div class="section-head intro-movie-head">
-          <span class="section-en">MOVIE</span>
-          <span class="section-jp">1分でわかる Cancer Gift</span>
-          <div class="section-line"></div>
-        </div>
-
-        <div class="intro-movie">
-          <video src="assets/cancergift-intro.mp4" poster="assets/cancergift-intro-poster.jpg" controls playsinline preload="none">
-            お使いのブラウザでは動画を再生できません。
-          </video>
-          <p class="intro-movie-note">音が出ます。ご都合のよいときにご覧ください。</p>
-        </div>
 
       </section>
 
