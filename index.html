@@ -55,7 +55,7 @@
   <!-- Supabase JS SDK (CDN) -->
   <script src="assets/vendor/supabase-js-2.120.1.js"></script>
   <script src="config.js"></script>
-  <script src="gift-items.js"></script>
+  <script src="gift-items.js?v=20261216"></script>
   <script src="articles.js?v=20261216f"></script>
   <script src="article/pages.js"></script>
   <style>
@@ -2911,12 +2911,14 @@
       const statusEl = document.getElementById('dbStatusText');
       if (supabaseClient) {
         try {
-          const [faqRes, settingRes, itemRes, articleRes] = await Promise.all([
+          // スマホの回線などでデータベースの返事が遅いときは、8秒で待つのをやめて手元の内容を出す
+          const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 8000));
+          const [faqRes, settingRes, itemRes, articleRes] = await Promise.race([timeout, Promise.all([
             supabaseClient.from('cg_faqs').select('*').order('sort_order', { ascending: true }),
             supabaseClient.from('cg_settings').select('*').in('key', ['hr_contact', 'housework_services']),
             supabaseClient.from('cg_gift_items').select('*').eq('visible', true).order('sort_order', { ascending: true }),
             supabaseClient.from('cg_articles').select('*').eq('visible', true).order('sort_order', { ascending: true })
-          ]);
+          ])]);
 
           // 特集・コラム：運営サイトで登録した記事があれば、articles.js の代わりにそれを並べる
           if (!articleRes.error && Array.isArray(articleRes.data) && articleRes.data.length > 0) {
@@ -4852,6 +4854,8 @@
       // 品物の特設ページ（#item-〜）と記事のページ（#article-〜）は、一覧を読み込んでから開く
       const isItem = /^(item|article)-/.test(hash);
       if (hash && !isItem) navigateTo(hash);
+      // データベースの返事を待つあいだも、手元の内容（gift-items.js など）で先に画面を出しておく
+      renderAll();
       await initData();
       renderContactForm();
       if (isItem) navigateTo(hash);
