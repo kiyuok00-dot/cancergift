@@ -4108,7 +4108,7 @@
           <div class="feature-brand-en">Sponsor</div>
           <h3>${escapeHtml(it.sponsor)}</h3>
           ${it.sponsorAbout ? `<p>${escapeHtml(it.sponsorAbout)}</p>` : ''}
-          ${link && !pending ? `<a class="btn-pill" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(it.sponsor)}のサイトを見る</a>
+          ${link && !pending ? `<a class="btn-pill primary" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(it.sponsor)}のサイトを見る</a>
           <p class="feature-brand-note">新しいタブで、協賛会社さまのサイトが開きます。</p>` : ''}
         </div>` : ''}
 
@@ -4275,10 +4275,13 @@
     }
 
     // 起動処理
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
       const hash = window.location.hash.replace('#', '');
-      if (hash) navigateTo(hash);
-      initData();
+      // 品物の特設ページ（#item-〜）は、品物の一覧を読み込んでから開く
+      const isItem = /^item-/.test(hash);
+      if (hash && !isItem) navigateTo(hash);
+      await initData();
+      if (isItem) navigateTo(hash);
     });
   </script>
 </body>
