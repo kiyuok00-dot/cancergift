@@ -28,3 +28,4 @@ hero-lime.jpg（かぼす）・cancer-gift-logo.png（Cancer Gift のロゴ）�
 - utowa-counseling.jpg … 持ち主からもらった cancergift.co の記事の画面から切り抜いた写真です。
 - loop-stretch.jpg・loop-circle.jpg・loop-italy.jpg・loop-shoulder.jpg … 持ち主からもらった cancergift.co の記事の画面から切り抜いた写真です。
 - award-ws-room.jpg・award-ws-bath.jpg・award-ws-meal.jpg … 持ち主からもらったアワードのページ（Google サイト）に載っていた写真です。
+- award-p-*.jpg … 持ち主からもらったアワードのページ（Google サイト）に載っていた受賞商品の写真です（白い余白をつけて横長にしています）。
