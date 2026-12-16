@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>読みもの（記事）の管理｜Cancer Gift 運営サイト</title>
+  <title>特集・コラム（記事）の管理｜Cancer Gift 運営サイト</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -51,14 +51,14 @@
 
     <main>
       <div class="section-head">
-        <span class="section-en">JOURNAL</span>
-        <span class="section-jp">読みもの（記事）の管理</span>
+        <span class="section-en">MAGAZINE</span>
+        <span class="section-jp">特集・コラム（記事）の管理</span>
         <div class="section-line"></div>
       </div>
       <nav class="admin-nav" aria-label="運営サイトのページ">
         <a href="./">会社・キー・申込</a>
         <a href="./items.html">ギフトの中身</a>
-        <a href="./articles.html" class="current" aria-current="page">読みもの</a>
+        <a href="./articles.html" class="current" aria-current="page">特集・コラム</a>
         <a href="./contacts.html">お問い合わせ</a>
       </nav>
 
@@ -68,7 +68,7 @@
         <!-- 一覧 -->
         <div class="panel-box" id="articleListPanel">
           <h3>いま登録している記事</h3>
-          <p class="panel-note">利用者サイトの「読みもの」に、この順番で並びます。書きかけの記事や、時期が過ぎた記事は「表示しない」にしておくと、消さずにしまっておけます。<br>ここに1つも登録がないあいだは、サイトには「準備中」の記事が表示されます。</p>
+          <p class="panel-note">利用者サイトの「特集・コラム」に、この順番で並びます。書きかけの記事や、時期が過ぎた記事は「表示しない」にしておくと、消さずにしまっておけます。<br>ここに1つも登録がないあいだは、サイトには「準備中」の記事が表示されます。</p>
           <div style="overflow-x: auto;">
             <table style="min-width: 760px;">
               <thead><tr><th>順番</th><th>写真</th><th>タイトル</th><th>種類</th><th>日付</th><th>サイトに</th><th>操作</th></tr></thead>
@@ -91,7 +91,7 @@
           <div class="form-row">
             <div class="form-group" style="margin-bottom: 0;">
               <label for="fCategory">記事の種類</label>
-              <input type="text" id="fCategory" maxlength="20" list="categoryList" placeholder="例：アワード、からだを動かす" />
+              <input type="text" id="fCategory" maxlength="20" list="categoryList" placeholder="例：STORY、アワード、からだを動かす" />
               <datalist id="categoryList"></datalist>
             </div>
             <div class="form-group" style="margin-bottom: 0;">
@@ -201,7 +201,7 @@
 
       function renderArticles() {
         const body = $('articleTableBody');
-        const cats = [...new Set(['アワード', 'からだを動かす', 'お知らせ', ...articles.map(a => a.category).filter(Boolean)])];
+        const cats = [...new Set(['STORY', 'アワード', 'からだを動かす', 'お知らせ', ...articles.map(a => a.category).filter(Boolean)])];
         $('categoryList').innerHTML = cats.map(c => `<option value="${escapeHtml(c)}"></option>`).join('');
         if (!articles.length) {
           body.innerHTML = '<tr><td colspan="7" style="text-align: center; color: var(--text-muted);">まだ登録がありません。「記事を追加する」から登録してください。</td></tr>';

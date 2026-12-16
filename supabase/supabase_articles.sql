@@ -1,5 +1,5 @@
--- 「読みもの」（記事）の表と、記事の写真の置き場所
--- 運営サイト（admin/）の「読みもの」から、記事の追加・編集・並べかえ・非表示ができます。
+-- 「特集・コラム」（記事）の表と、記事の写真の置き場所
+-- 運営サイト（admin/）の「特集・コラム」から、記事の追加・編集・並べかえ・非表示ができます。
 -- Supabase の SQL Editor に貼り付けて「Run」を押してください（何度実行しても壊れません）。
 -- 先に supabase_lockdown.sql（maaiq_is_admin を作る）を実行しておいてください。
 --
@@ -11,7 +11,7 @@ create table if not exists public.cg_articles (
   id            text primary key,                 -- 記事のアドレスに使う名前（英数字。例：award-2027）
   sort_order    integer not null default 0,
   visible       boolean not null default true,    -- false にするとサイトに出さない
-  category      text not null default '',         -- 例：アワード、からだを動かす、お知らせ
+  category      text not null default '',         -- 例：STORY、アワード、からだを動かす、お知らせ
   title         text not null,
   lead          text not null default '',         -- 一覧のカードと記事の冒頭に出す、ひとことの紹介
   body          text not null default '',         -- 本文（「## 」で始まる行は小見出し。空行で段落を分ける）

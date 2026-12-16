@@ -253,7 +253,7 @@
       .feature-cta { padding: 36px 18px; margin-top: 56px; }
       .feature-cta .feature-cta-btns .btn-pill { width: 100%; }
     }
-    /* 読みもの（記事の一覧と記事ページ） */
+    /* 特集・コラム（記事の一覧と記事ページ） */
     .journal-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-top: 8px; }
     .journal-meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 11.5px; color: var(--text-muted); letter-spacing: 0.08em; margin-bottom: 6px; }
     .journal-cat { display: inline-block; font-size: 11px; color: var(--accent-dark); border: 1px solid var(--sky-light); border-radius: 999px; padding: 1px 10px; background: var(--white); }
@@ -2113,7 +2113,7 @@
         <button class="nav-btn active" data-page="top" onclick="navigateTo('top')">トップ</button>
         <button class="nav-btn" data-page="items" onclick="navigateTo('items')">ギフトの中身</button>
         <button class="nav-btn" data-page="gift" onclick="navigateTo('gift')">応援ギフト</button>
-        <button class="nav-btn" data-page="articles" onclick="navigateTo('articles')">読みもの</button>
+        <button class="nav-btn" data-page="articles" onclick="navigateTo('articles')">特集・コラム</button>
         <button class="nav-btn" data-page="chat" onclick="navigateTo('chat')">よくある質問</button>
       </nav>
     </header>
@@ -2649,15 +2649,15 @@
         <div class="panel-box" id="orderFormPanel"></div>
       </section>
 
-      <!-- ==================== 読みもの（記事の一覧） ==================== -->
+      <!-- ==================== 特集・コラム（記事の一覧） ==================== -->
       <section id="page-articles" class="page-view">
         <div class="section-head">
-          <span class="section-en">JOURNAL</span>
-          <span class="section-jp">読みもの</span>
+          <span class="section-en">MAGAZINE</span>
+          <span class="section-jp">特集・コラム</span>
           <div class="section-line"></div>
         </div>
 
-        <p class="article-intro">Cancer Gift からのお知らせや、毎日をすこし心地よくするヒントをお届けします。気になるものから、ゆっくりお読みください。</p>
+        <p class="article-intro">Cancer Gift の特集や、がんと向き合ってきた方々のストーリー、毎日をすこし心地よくするヒントをお届けします。気になるものから、ゆっくりお読みください。</p>
 
         <div class="journal-list" id="articleList"></div>
       </section>
@@ -2789,7 +2789,7 @@
         <a onclick="navigateTo('top')">トップ</a>
         <a onclick="navigateTo('items')">ギフトの中身</a>
         <a onclick="navigateTo('gift')">応援ギフト</a>
-        <a onclick="navigateTo('articles')">読みもの</a>
+        <a onclick="navigateTo('articles')">特集・コラム</a>
         <a onclick="navigateTo('chat')">よくある質問</a>
         <a onclick="navigateTo('about')">運営について・お問い合わせ</a>
       </div>
@@ -2870,7 +2870,7 @@
             supabaseClient.from('cg_articles').select('*').eq('visible', true).order('sort_order', { ascending: true })
           ]);
 
-          // 読みもの：運営サイトで登録した記事があれば、articles.js の代わりにそれを並べる
+          // 特集・コラム：運営サイトで登録した記事があれば、articles.js の代わりにそれを並べる
           if (!articleRes.error && Array.isArray(articleRes.data) && articleRes.data.length > 0) {
             window.CANCER_GIFT_ARTICLES = articleRes.data.map(r => ({
               id: r.id,
@@ -3011,7 +3011,7 @@
       // 品物の特設ページ（#item-1 や #item-ローマ字の名前）
       const itemMatch = /^item-([A-Za-z0-9_-]+)$/.exec(String(pageId || ''));
       const itemIndex = itemMatch ? findGiftItemIndex(itemMatch[1]) : -1;
-      // 読みものの記事ページ（#article-ローマ字の名前）
+      // 特集・コラムの記事ページ（#article-ローマ字の名前）
       const articleMatch = /^article-([A-Za-z0-9_-]+)$/.exec(String(pageId || ''));
       const articleIndex = articleMatch ? findArticleIndex(articleMatch[1]) : -1;
       const target = itemIndex >= 0 ? 'item' : articleIndex >= 0 ? 'article' : (validPages.includes(pageId) ? pageId : 'top');
@@ -4392,7 +4392,7 @@
       `;
     }
 
-    // ---- 読みもの（articles.js か、運営サイトで登録した記事を並べる）----
+    // ---- 特集・コラム（articles.js か、運営サイトで登録した記事を並べる）----
     function getArticles() {
       return Array.isArray(window.CANCER_GIFT_ARTICLES) ? window.CANCER_GIFT_ARTICLES : [];
     }
@@ -4496,7 +4496,7 @@
 
       box.innerHTML = `
         <nav class="feature-crumb" aria-label="現在の場所">
-          <a onclick="navigateTo('top')">トップ</a> ／ <a onclick="navigateTo('articles')">読みもの</a> ／ ${escapeHtml(a.title)}
+          <a onclick="navigateTo('top')">トップ</a> ／ <a onclick="navigateTo('articles')">特集・コラム</a> ／ ${escapeHtml(a.title)}
         </nav>
 
         ${img ? `<div class="feature-hero-photo"><img src="${escapeHtml(img)}" alt="${escapeHtml(a.title)}"></div>` : ''}
@@ -4524,7 +4524,7 @@
         <div class="feature-others">${others.map(j => articleCard(list[j], j, true)).join('')}</div>` : ''}
 
         <div class="item-cta">
-          <button class="btn-pill" onclick="navigateTo('articles')">読みものの一覧へ</button>
+          <button class="btn-pill" onclick="navigateTo('articles')">特集・コラムの一覧へ</button>
         </div>
       `;
     }
