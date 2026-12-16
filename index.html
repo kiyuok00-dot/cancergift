@@ -184,33 +184,65 @@
     }
 
     /* Hero Section (TOP) */
-    .hero-box {
-      text-align: center;
-      padding: 72px 24px;
-      border: 1px solid var(--sky-border);
+    /* TOP の写真（かぼす）。ロゴとキャッチコピーだけをのせる */
+    .hero-photo {
       position: relative;
+      margin: -48px -36px 48px;
+      aspect-ratio: 1958 / 1116;
+      max-height: 680px;
+      width: calc(100% + 72px);
       background: #8DC63F url('assets/hero-lime.jpg') center / cover no-repeat;
-      margin-bottom: 56px;
+      overflow: hidden;
+    }
+
+    .hero-photo-logo {
+      position: absolute;
+      left: 50%;
+      top: 15%;
+      width: 46%;
+      transform: translateX(-50%);
+      margin: 0;
+      line-height: 0;
+    }
+
+    .hero-photo-logo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 1px 6px rgba(30, 50, 20, 0.18));
+    }
+
+    .hero-photo-copy {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 64%;
+      padding: 0 16px;
+      font-family: var(--font-serif);
+      font-size: clamp(17px, 2.2vw, 30px);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      text-align: center;
+      text-shadow: 0 1px 10px rgba(20, 40, 10, 0.45);
     }
 
     .brand-logo-img { display: block; width: 152px; height: auto; margin-bottom: 4px; }
-    .hero-logo { display: block; width: min(380px, 78%); height: auto; margin: 0 auto 4px; }
 
-    /* 写真の上でも文字が読めるよう、白い半透明の板を敷く */
-    .hero-panel {
+    .hero-box {
+      text-align: center;
+      padding: 48px 24px;
+      border: 1px solid var(--sky-border);
       position: relative;
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 40px 28px 44px;
-      background: rgba(255, 255, 255, 0.9);
-      border-top: 3px solid var(--gift-blue);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAFDF4 100%);
+      margin-bottom: 56px;
     }
 
     .hero-box::before {
       content: "";
       position: absolute;
       inset: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--sky-border);
       pointer-events: none;
     }
 
@@ -655,8 +687,10 @@
     .care-hero .care-badge { display: none; }
 
     @media (max-width: 720px) {
-      .hero-box { padding: 28px 12px; }
-      .hero-panel { padding: 30px 16px 34px; }
+      .hero-photo { margin: -28px -18px 32px; width: calc(100% + 36px); aspect-ratio: auto; height: 420px; background-position: 40% center; }
+      .hero-photo-logo { top: 22%; width: 82%; }
+      .hero-photo-copy { top: 66%; }
+      .hero-box { padding: 36px 18px; }
       .care-hero { padding: 16px 24px; height: 104px; }
       .care-tile .tile-en { font-size: 16px; }
       .care-hero .tile-en { font-size: 22px; }
@@ -1636,10 +1670,12 @@
     <main>
       <!-- ==================== 1. TOP PAGE ==================== -->
       <section id="page-top" class="page-view active">
+        <div class="hero-photo">
+          <h1 class="hero-photo-logo"><img src="assets/cancer-gift-logo.png" alt="Cancer Gift" width="760" height="240"></h1>
+          <p class="hero-photo-copy"><span style="display: inline-block;">「がんと向き合う期間」</span><span style="display: inline-block;">をもっとプラスに！</span></p>
+        </div>
+
         <div class="hero-box">
-          <div class="hero-panel">
-          <div class="hero-concept"><span style="display: inline-block;">「がんと向き合う期間」</span><span style="display: inline-block;">をもっとプラスに</span></div>
-          <h1 class="hero-title"><img class="hero-logo" src="assets/cancer-gift-logo.png" alt="Cancer Gift" width="380" height="120"></h1>
           <div class="hero-subtitle">キャンサーギフト｜がんの治療と仕事の両立を支える福利厚生ポータル</div>
           <p class="hero-lead">
             治療を受けながら働く毎日も、治療に専念するための休職期間も。<br>
@@ -1648,7 +1684,6 @@
           <div class="hero-actions">
             <button class="btn-pill primary" onclick="navigateTo('gift')">ギフト交換を見る</button>
             <button class="btn-pill" onclick="navigateTo('chat')">よくある質問を見る</button>
-          </div>
           </div>
         </div>
 
