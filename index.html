@@ -1014,6 +1014,7 @@
     .tile-hwp-grocery { background-image: url('assets/care/hw-grocery.jpg'); background-color: #B59A76; }
     .tile-hwp-baby { background-image: url('assets/care/hw-baby.jpg'); background-color: #E8D6CF; }
     .tile-hwp-laundry { background-image: url('assets/care/hw-laundry.jpg'); background-color: #E9E6E1; }
+    .tile-hwp-yoga { background-image: url('assets/care/hw-yoga.jpg'); background-color: #6F7F72; }
     .tile-hwp-hats { background-image: url('assets/care/hw-hats.jpg'); background-color: #8E8C8A; }
 
     /* 専門窓口・相談支援（落ち着いた色） */
@@ -3176,7 +3177,7 @@
     }
 
     // 家事サービス：カテゴリから英語の名前を決め、並び順で色を決める
-    const HOUSEWORK_EN = { '家事代行': 'Cleaning', '食事': 'Meals', '買い物': 'Shopping', '外見のケア': 'Appearance', '洗濯': 'Laundry' };
+    const HOUSEWORK_EN = { '家事代行': 'Cleaning', '食事': 'Meals', '買い物': 'Shopping', '外見のケア': 'Appearance', '洗濯': 'Laundry', 'ヨガ・スポーツ': 'Yoga' };
 
     // 写真のないカテゴリは、並び順が変わっても同じ色にする（外見のケアはピンク）
     const HOUSEWORK_LOOK = { '外見のケア': 'hw5' };
@@ -3196,6 +3197,7 @@
       if (h.category === '買い物') return 'grocery';
       if (h.category === '洗濯') return 'laundry';
       if (h.category === '外見のケア') return 'hats';
+      if (h.category === 'ヨガ・スポーツ') return 'yoga';
       return '';
     }
 
@@ -3238,7 +3240,8 @@
       { id: 'hw-3', category: '食事', title: '食事・お弁当の宅配', description: '温めるだけで食べられる食事を、ご自宅まで届けてもらえるサービスです。', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: true },
       { id: 'hw-4', category: '買い物', title: 'ネットスーパー・買い物代行', description: '重い食料品や日用品を、ご自宅まで届けてもらえるサービスです。', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: true },
       { id: 'hw-5', category: '外見のケア', title: 'ウィッグ・帽子のサービス', description: '治療による髪の変化に備えるウィッグや帽子を扱うサービスです。購入の前に、病院の医療者やがん相談支援センターに相談してみるのもおすすめです。', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: true },
-      { id: 'hw-6', category: '洗濯', title: '衣類のクリーニング宅配', description: '集荷から仕上げ・お届けまで、家にいながら頼めるクリーニングです。', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: true }
+      { id: 'hw-6', category: '洗濯', title: '衣類のクリーニング宅配', description: '集荷から仕上げ・お届けまで、家にいながら頼めるクリーニングです。', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: true },
+      { id: 'hw-7', category: 'ヨガ・スポーツ', title: 'ヨガ・スポーツ', description: 'オンラインや近くの教室で、自分のペースで体を動かせるサービスです。始める前に、主治医や病院の医療者に相談しておくと安心です。', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: true }
     ];
 
     function parseHousework(value) {

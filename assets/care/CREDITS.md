@@ -11,6 +11,7 @@
 | hw-grocery.jpg | [Woman in white coat holding green shopping cart](https://unsplash.com/photos/Gk8LG7dsHWA) | Tara Clark |
 | hw-baby.jpg | [Baby clothes hanging on a rack](https://unsplash.com/photos/5juo633uIEc) | jackson kondili |
 | hw-laundry.jpg | [Stack of clean white towels on a surface](https://unsplash.com/photos/qPNgpYUCW0c) | Mads Leif Hansen |
+| hw-yoga.jpg | [A yoga mat with two blocks on top of it](https://unsplash.com/photos/b8Q5fHBsyik) | Samantha Sheppard |
 | hw-hats.jpg | [Gray baseball cap on white surface](https://unsplash.com/photos/2loKxdi6Hmo) | Yang Deng |
 
 ## 回復・休養サポートのタイル
