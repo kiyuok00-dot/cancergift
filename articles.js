@@ -416,7 +416,7 @@ window.CANCER_GIFT_ARTICLES = [
       '参考：国立がん研究センター がん情報サービス「アピアランスケア」 https://ganjoho.jp/public/support/appearance/index.html',
       '「脱毛」 https://ganjoho.jp/public/support/condition/alopecia/index.html'
     ].join('\n'),
-    image: 'assets/articles/appearance-hair.jpg',
+    image: 'assets/articles/appearance-hair-mimosa.jpg',
     link: '',
     linkLabel: '',
     sponsor: '',
@@ -459,7 +459,7 @@ window.CANCER_GIFT_ARTICLES = [
       '参考：国立がん研究センター がん情報サービス「皮膚のトラブル」 https://ganjoho.jp/public/support/condition/skin/index.html',
       '「爪のトラブル」 https://ganjoho.jp/public/support/condition/nail/index.html'
     ].join('\n'),
-    image: 'assets/articles/appearance-skin.jpg',
+    image: 'assets/articles/appearance-skin-flower.jpg',
     link: '',
     linkLabel: '',
     sponsor: '',
@@ -495,7 +495,7 @@ window.CANCER_GIFT_ARTICLES = [
       '参考：国立がん研究センター がん情報サービス「アピアランスケア」 https://ganjoho.jp/public/support/appearance/index.html',
       '「脱毛」 https://ganjoho.jp/public/support/condition/alopecia/index.html'
     ].join('\n'),
-    image: 'assets/articles/appearance-makeup.jpg',
+    image: 'assets/articles/appearance-makeup-fig.jpg',
     link: '',
     linkLabel: '',
     sponsor: '',

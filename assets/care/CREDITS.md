@@ -26,8 +26,9 @@ hero-lime.jpg（かぼす）・cancer-gift-logo.png（Cancer Gift のロゴ）�
 - work-tell-lavender.jpg … 持ち主から受け取ったラベンダーの写真（16:9 に切り抜き）。
 - work-schedule-lavender.jpg … Unsplash https://unsplash.com/photos/purple-lavender-flowers-on-stems-pFs-AhIEBlw （Unsplash License）。
 - work-rest-lavender.jpg … Unsplash https://unsplash.com/photos/lavender-flower-field-blooms-at-daytime-NrflUuJJK0I （Unsplash License）。
-- appearance-hair.jpg（帽子の候補の写真）… 家事サービスのタイルの写真選びで集めた Unsplash の写真です（Unsplash License）。
-- appearance-skin.jpg（lavender.jpg）・appearance-makeup.jpg（mimosa.jpg）… 持ち主からもらった画像の複製です。
+- appearance-hair-mimosa.jpg … 持ち主から受け取ったミモザの写真（16:9 に切り抜き）。
+- appearance-skin-flower.jpg … 持ち主から受け取ったピンクの花の写真（16:9 に切り抜き）。
+- appearance-makeup-fig.jpg … Unsplash https://unsplash.com/photos/green-and-red-fruit-in-close-up-photography-VZjLSmCO938 （Unsplash License）。
 - utowa-counseling.jpg … 持ち主からもらった cancergift.co の記事の画面から切り抜いた写真です。
 - loop-stretch.jpg・loop-circle.jpg・loop-italy.jpg・loop-shoulder.jpg … 持ち主からもらった cancergift.co の記事の画面から切り抜いた写真です。
 - award-ws-terrace.jpg・award-ws-room.jpg・award-ws-bath.jpg・award-ws-meal.jpg … 持ち主からもらったアワードのページ（Google サイト）に載っていた写真です。
