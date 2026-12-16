@@ -21,7 +21,7 @@
       --text-sub: #687563;
       --text-muted: #8E9888;
       --accent-dark: #557F28;
-      --gift-blue: #8FCFDF;
+      --gift-blue: #90D4DF;
       --danger: #D96B6B;
       --font-en: 'Cormorant Garamond', serif;
       --font-sans: 'Noto Sans JP', sans-serif;
@@ -188,8 +188,7 @@
     .hero-photo {
       position: relative;
       margin: -48px -36px 48px;
-      aspect-ratio: 1958 / 1116;
-      max-height: 680px;
+      height: clamp(560px, 82vh, 820px);
       width: calc(100% + 72px);
       background: #8DC63F url('assets/hero-lime.jpg') center / cover no-repeat;
       overflow: hidden;
@@ -198,8 +197,8 @@
     .hero-photo-logo {
       position: absolute;
       left: 50%;
-      top: 15%;
-      width: 46%;
+      top: 20%;
+      width: 58%;
       transform: translateX(-50%);
       margin: 0;
       line-height: 0;
@@ -209,22 +208,21 @@
       display: block;
       width: 100%;
       height: auto;
-      filter: drop-shadow(0 1px 6px rgba(30, 50, 20, 0.18));
     }
 
     .hero-photo-copy {
       position: absolute;
       left: 0;
       right: 0;
-      top: 64%;
+      top: 66%;
       padding: 0 16px;
       font-family: var(--font-serif);
-      font-size: clamp(17px, 2.2vw, 30px);
-      font-weight: 500;
+      font-size: clamp(20px, 3vw, 38px);
+      font-weight: 600;
       letter-spacing: 0.08em;
-      color: #FFFFFF;
+      color: var(--gift-blue);
       text-align: center;
-      text-shadow: 0 1px 10px rgba(20, 40, 10, 0.45);
+      text-shadow: 0 1px 2px rgba(20, 50, 30, 0.45), 0 0 14px rgba(20, 50, 30, 0.35);
     }
 
     .brand-logo-img { display: block; width: 152px; height: auto; margin-bottom: 4px; }
@@ -687,9 +685,9 @@
     .care-hero .care-badge { display: none; }
 
     @media (max-width: 720px) {
-      .hero-photo { margin: -28px -18px 32px; width: calc(100% + 36px); aspect-ratio: auto; height: 420px; background-position: 40% center; }
-      .hero-photo-logo { top: 22%; width: 82%; }
-      .hero-photo-copy { top: 66%; }
+      .hero-photo { margin: -28px -18px 32px; width: calc(100% + 36px); height: 560px; background-position: 40% center; }
+      .hero-photo-logo { top: 24%; width: 88%; }
+      .hero-photo-copy { top: 64%; font-size: 21px; }
       .hero-box { padding: 36px 18px; }
       .care-hero { padding: 16px 24px; height: 104px; }
       .care-tile .tile-en { font-size: 16px; }
