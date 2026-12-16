@@ -20,3 +20,8 @@ lavender.jpg・mimosa.jpg は、持ち主からもらった参考資料の画像
 
 ## TOP 画面の写真
 hero-lime.jpg（かぼす）・cancer-gift-logo.png（Cancer Gift のロゴ）・gift-mimosa.jpg（ミモザ）・gift-bag.jpg（ギフトの袋）は、持ち主からもらった画像です。ロゴは白い背景を透明にして使っています。
+
+## 特集・コラムの記事の写真（assets/articles/）
+- award-wellness-stay.jpg・award-products-logo.png・loop-exercise.jpg … 持ち主からもらった画像です（ロゴは白い背景を透明にしています）。
+- work-tell.jpg（wellness 候補の写真）・work-schedule.jpg（hw-cleaning 候補の写真）・work-rest.jpg（wellness 候補の写真）・appearance-hair.jpg（帽子の候補の写真）… 家事サービスのタイルの写真選びで集めた Unsplash の写真です（Unsplash License）。
+- appearance-skin.jpg（lavender.jpg）・appearance-makeup.jpg（mimosa.jpg）… 持ち主からもらった画像の複製です。
