@@ -43,4 +43,3 @@ hero-lime.jpg（かぼす）・cancer-gift-logo.png（Cancer Gift のロゴ）�
 - littlewins-mimosa-pale.jpg … 持ち主から受け取ったミモザの写真（縦長に切り抜き）。トップの「Little Wins」の丸に使用。
 - checklist-flower-pale.jpg … 持ち主から受け取ったピンクの花の写真（縦長に切り抜き）。トップの「Check List」の丸に使用。
 - breathe-lavender-soft.jpg … 持ち主から受け取ったラベンダーの写真（縦長に切り抜き）。トップの「Breathe」の丸に使用。
-- calendar-grass-pale.jpg … 持ち主から受け取ったピンクの草の写真（縦長に切り抜き）。トップの「Calendar」の丸に使用。
