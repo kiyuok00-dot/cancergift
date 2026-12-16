@@ -310,7 +310,7 @@ window.CANCER_GIFT_ARTICLES = [
       '参考：厚生労働省「治療と仕事の両立支援ナビ」 https://chiryoutoshigoto.mhlw.go.jp/guideline',
       '厚生労働省「仕事と治療の両立支援」 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/gan/gan_byoin_00008.html'
     ].join('\n'),
-    image: 'assets/articles/work-tell.jpg',
+    image: 'assets/articles/work-tell-lavender.jpg',
     link: '',
     linkLabel: '',
     sponsor: '',
@@ -344,7 +344,7 @@ window.CANCER_GIFT_ARTICLES = [
       '参考：国立がん研究センター中央病院「サポーティブケアカード 仕事と治療の両立」 https://www.ncc.go.jp/jp/ncch/division/nursing/division/support_card/32.pdf',
       '国立がん研究センター がん情報サービス「倦怠感」 https://ganjoho.jp/public/support/condition/fatigue/index.html'
     ].join('\n'),
-    image: 'assets/articles/work-schedule.jpg',
+    image: 'assets/articles/work-schedule-lavender.jpg',
     link: '',
     linkLabel: '',
     sponsor: '',
@@ -380,7 +380,7 @@ window.CANCER_GIFT_ARTICLES = [
       '',
       '参考：国立がん研究センター がん情報サービス「倦怠感」 https://ganjoho.jp/public/support/condition/fatigue/index.html'
     ].join('\n'),
-    image: 'assets/articles/work-rest.jpg',
+    image: 'assets/articles/work-rest-lavender.jpg',
     link: '',
     linkLabel: '',
     sponsor: '',
