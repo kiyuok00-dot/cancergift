@@ -10,6 +10,7 @@
   <!-- Supabase JS SDK (CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
+  <script src="gift-items.js"></script>
   <style>
     :root {
       --sky: #84BB3F;
@@ -183,6 +184,19 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* ギフトの中身 */
+    .item-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; margin-top: 8px; }
+    .item-card { border: 1px solid var(--sky-border); background: var(--white); display: flex; flex-direction: column; }
+    .item-photo { aspect-ratio: 4 / 3; background: var(--sky-pale); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .item-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .item-photo span { font-family: var(--font-en); font-style: italic; font-size: 22px; color: var(--gift-blue); letter-spacing: 0.06em; }
+    .item-body { padding: 18px 20px 22px; }
+    .item-sponsor { font-size: 11.5px; color: var(--accent-dark); letter-spacing: 0.08em; margin-bottom: 4px; }
+    .item-body h3 { font-family: var(--font-serif); font-size: 16px; font-weight: 500; margin-bottom: 8px; }
+    .item-body p { font-size: 13px; color: var(--text-sub); line-height: 1.9; white-space: pre-wrap; }
+    .item-body .item-note { font-size: 11.5px; color: var(--text-muted); margin-top: 8px; }
+    .item-body a { display: inline-block; margin-top: 10px; font-size: 12.5px; color: var(--accent-dark); }
+    .item-cta { text-align: center; margin-top: 36px; }
     /* 応援ギフトの申込 */
     .gift-mimosa {
       height: 240px;
@@ -1696,6 +1710,7 @@
       </a>
       <nav class="nav-links" aria-label="メインナビゲーション">
         <button class="nav-btn active" data-page="top" onclick="navigateTo('top')">トップ</button>
+        <button class="nav-btn" data-page="items" onclick="navigateTo('items')">ギフトの中身</button>
         <button class="nav-btn" data-page="gift" onclick="navigateTo('gift')">応援ギフト</button>
         <button class="nav-btn" data-page="chat" onclick="navigateTo('chat')">よくある質問</button>
       </nav>
@@ -2152,6 +2167,22 @@
       </section>
 
       <!-- ==================== 2. GIFT PAGE ==================== -->
+      <section id="page-items" class="page-view">
+        <div class="section-head">
+          <span class="section-en">IN THE GIFT</span>
+          <span class="section-jp">応援ギフトの中身のご紹介</span>
+          <div class="section-line"></div>
+        </div>
+
+        <p class="article-intro">応援ギフトには、協賛会社さまからお預かりした品物を詰めてお届けしています。ここでは、その品物をひとつずつご紹介します。<br>中身はお届けする時期によって変わるため、ここに並んでいるものがすべて入っているとはかぎりません。</p>
+
+        <div class="item-list" id="giftItemList"></div>
+
+        <div class="item-cta">
+          <button class="btn-pill primary" onclick="navigateTo('gift')">応援ギフトを申し込む</button>
+        </div>
+      </section>
+
       <section id="page-gift" class="page-view">
         <div class="section-head">
           <span class="section-en">SUPPORT GIFT</span>
@@ -2171,6 +2202,7 @@
             <li><span>2</span>お名前とお届け先を入力</li>
             <li><span>3</span>Cancer Gift から発送のご案内をします</li>
           </ol>
+          <p style="margin-top: 14px;"><a class="btn-pill" style="text-decoration: none; display: inline-block;" onclick="navigateTo('items')">ギフトの中身を見る</a></p>
           </div>
         </div>
 
@@ -2290,6 +2322,7 @@
     <footer>
       <div class="footer-links">
         <a onclick="navigateTo('top')">トップ</a>
+        <a onclick="navigateTo('items')">ギフトの中身</a>
         <a onclick="navigateTo('gift')">応援ギフト</a>
         <a onclick="navigateTo('chat')">よくある質問</a>
         <a onclick="navigateTo('admin')">Cancer Gift運営</a>
@@ -2454,7 +2487,7 @@
     // 3. ページ切り替え（全4ページ連動）
     // =========================================================
     function navigateTo(pageId) {
-      const validPages = ['top', 'gift', 'chat', 'admin'];
+      const validPages = ['top', 'items', 'gift', 'chat', 'admin'];
       const target = validPages.includes(pageId) ? pageId : 'top';
 
       document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
@@ -2484,6 +2517,7 @@
 
       renderCodeArea();
       renderOrderForm();
+      renderGiftItems();
     }
 
     // =========================================================
@@ -3564,6 +3598,31 @@
       lastOrder = null;
       pendingOrder = null;
       renderAll();
+    }
+
+    // ---- ギフトの中身（gift-items.js の内容を並べる）----
+    function renderGiftItems() {
+      const box = document.getElementById('giftItemList');
+      if (!box) return;
+      const items = Array.isArray(window.CANCER_GIFT_ITEMS) ? window.CANCER_GIFT_ITEMS : [];
+      if (!items.length) {
+        box.innerHTML = '<p class="care-empty">ただいま準備中です。</p>';
+        return;
+      }
+      box.innerHTML = items.map(it => {
+        const img = /^assets\/items\/[A-Za-z0-9_.\-]+$/.test(it.image || '') ? it.image : '';
+        const link = safeUrl(it.link);
+        return `<article class="item-card">
+          <div class="item-photo">${img ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(it.name)}" loading="lazy">` : '<span>Cancer Gift</span>'}</div>
+          <div class="item-body">
+            ${it.sponsor ? `<div class="item-sponsor">協賛：${escapeHtml(it.sponsor)}</div>` : ''}
+            <h3>${escapeHtml(it.name)}${it.ready === false ? '<span class="care-badge">準備中</span>' : ''}</h3>
+            <p>${escapeHtml(it.description)}</p>
+            ${it.note ? `<p class="item-note">${escapeHtml(it.note)}</p>` : ''}
+            ${link && it.ready !== false ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">くわしく見る</a>` : ''}
+          </div>
+        </article>`;
+      }).join('');
     }
 
     // ---- 応援ギフト：お届け先の入力と申し込み ----
