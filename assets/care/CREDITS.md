@@ -37,3 +37,5 @@ hero-lime.jpg（かぼす）・cancer-gift-logo.png（Cancer Gift のロゴ）�
 
 - `assets/articles/award-products-cover.jpg` … Cancer Gift アワード（商品部門）のロゴを、白地と紺の二重の枠で囲んだ表紙画像（持ち主から受け取ったロゴを使用）。
 - utowa-lecture-drapes.jpg・utowa-room-model.jpg・utowa-makeup-lesson.jpg・utowa-joint-project.jpg … 持ち主からもらった cancergift.co の UTOWA 記事の画面から切り抜いて並べた写真です。
+- mimc-logo.jpg … 持ち主から受け取った MiMC のロゴをもとに、線をなめらかに描き直した表紙です。
+- mimc-soap.jpg・mimc-event.jpg・mimc-lavender-book.jpg・mimc-base.jpg・mimc-cheek.jpg・mimc-rouge.jpg・mimc-field.jpg … 持ち主からもらった cancergift.co の MiMC 記事の画面から切り抜いた写真です（書籍の表紙は、持ち主が掲載の許可を得ています）。
