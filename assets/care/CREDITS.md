@@ -26,7 +26,7 @@ hero-lime.jpg（かぼす）・cancer-gift-logo.png（Cancer Gift のロゴ）�
 - work-tell-lavender.jpg … 持ち主から受け取ったラベンダーの写真（16:9 に切り抜き）。
 - work-schedule-lavender.jpg … Unsplash https://unsplash.com/photos/purple-lavender-flowers-on-stems-pFs-AhIEBlw （Unsplash License）。
 - work-rest-lavender.jpg … Unsplash https://unsplash.com/photos/lavender-flower-field-blooms-at-daytime-NrflUuJJK0I （Unsplash License）。
-- appearance-hair-fig.jpg … Unsplash https://unsplash.com/photos/JXqMjodZ0uM （Unsplash License）。
+- appearance-hair-mimosa.jpg … 持ち主から受け取ったミモザの写真（16:9 に切り抜き）。
 - appearance-skin-flower.jpg … 持ち主から受け取ったピンクの花の写真（16:9 に切り抜き）。
 - appearance-makeup-fig.jpg … Unsplash https://unsplash.com/photos/green-and-red-fruit-in-close-up-photography-VZjLSmCO938 （Unsplash License）。
 - utowa-counseling.jpg … 持ち主からもらった cancergift.co の記事の画面から切り抜いた写真です。

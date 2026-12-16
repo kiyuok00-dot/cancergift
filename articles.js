@@ -416,7 +416,7 @@ window.CANCER_GIFT_ARTICLES = [
       '参考：国立がん研究センター がん情報サービス「アピアランスケア」 https://ganjoho.jp/public/support/appearance/index.html',
       '「脱毛」 https://ganjoho.jp/public/support/condition/alopecia/index.html'
     ].join('\n'),
-    image: 'assets/articles/appearance-hair-fig.jpg',
+    image: 'assets/articles/appearance-hair-mimosa.jpg',
     link: '',
     linkLabel: '',
     sponsor: '',
