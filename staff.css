@@ -45,7 +45,8 @@ header {
   font-family: var(--font-en);
   font-size: 26px;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  font-style: italic;
+  letter-spacing: 0.06em;
   color: var(--sky);
   line-height: 1.1;
 }
