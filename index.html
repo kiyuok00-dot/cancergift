@@ -184,6 +184,19 @@
     }
 
     /* 応援ギフトの申込 */
+    .gift-mimosa {
+      height: 240px;
+      margin-bottom: 28px;
+      background: #E9EFC8 url('assets/gift-mimosa.jpg') center 40% / cover no-repeat;
+    }
+    .support-gift-intro { display: flex; gap: 28px; align-items: center; }
+    .support-gift-intro .gift-bag { flex: 0 0 200px; width: 200px; height: auto; display: block; }
+    .support-gift-text { flex: 1; }
+    @media (max-width: 720px) {
+      .gift-mimosa { height: 160px; margin-bottom: 20px; }
+      .support-gift-intro { flex-direction: column; gap: 16px; }
+      .support-gift-intro .gift-bag { flex: none; width: 170px; }
+    }
     .support-gift-intro h3 { font-size: 16px; font-weight: 500; color: var(--accent-dark); margin-bottom: 10px; }
     .support-gift-intro p { font-size: 13.5px; color: var(--text-sub); line-height: 2; }
     .order-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 16px; font-size: 13px; }
@@ -2146,7 +2159,11 @@
           <div class="section-line"></div>
         </div>
 
+        <div class="gift-mimosa" role="img" aria-label="やわらかな光の中で咲くミモザ"></div>
+
         <div class="panel-box support-gift-intro">
+          <img class="gift-bag" src="assets/gift-bag.jpg" alt="Cancer Gift のロゴが入った、うすむらさきのギフトの袋" width="614" height="690" />
+          <div class="support-gift-text">
           <h3>がんと向き合うあなたへ、応援ギフトをお届けします</h3>
           <p>Cancer Gift の応援ギフトは、その時々の季節や状況に合わせて選んだ品物を、1つお届けするものです。中身はお届けする時期によって変わるため、あらかじめお選びいただくことはできません。どんなものが届くかは、開けてからのお楽しみにしていただけたらうれしいです。</p>
           <ol class="order-steps">
@@ -2154,6 +2171,7 @@
             <li><span>2</span>お名前とお届け先を入力</li>
             <li><span>3</span>Cancer Gift から発送のご案内をします</li>
           </ol>
+          </div>
         </div>
 
         <aside class="gift-notice" aria-label="お申し込みの条件">
