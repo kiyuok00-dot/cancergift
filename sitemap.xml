@@ -1,8 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 検索エンジンに知らせるページの一覧。サイトの住所を変えるときは https://cancergift.co/ を置きかえる（docs/SEO.md） -->
+<!-- このファイルは tools/build-articles.mjs が作ります。サイトの住所を変えるときは、スクリプトの SITE_URL を置きかえて作り直す（docs/SEO.md） -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://cancergift.co/</loc>
-    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://cancergift.co/article/award-wellness-stay/</loc>
+  </url>
+  <url>
+    <loc>https://cancergift.co/article/award-products/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://cancergift.co/article/loop-exercise/</loc>
+  </url>
+  <url>
+    <loc>https://cancergift.co/article/utowa-color/</loc>
+  </url>
+  <url>
+    <loc>https://cancergift.co/article/work-tell/</loc>
+  </url>
+  <url>
+    <loc>https://cancergift.co/article/work-schedule/</loc>
+  </url>
+  <url>
+    <loc>https://cancergift.co/article/work-rest/</loc>
+  </url>
+  <url>
+    <loc>https://cancergift.co/article/appearance-hair/</loc>
+  </url>
+  <url>
+    <loc>https://cancergift.co/article/appearance-skin-nail/</loc>
+  </url>
+  <url>
+    <loc>https://cancergift.co/article/appearance-makeup/</loc>
   </url>
 </urlset>

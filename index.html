@@ -216,6 +216,8 @@
       padding: 48px 36px 72px;
     }
 
+    a.journal-card-link { display: block; color: inherit; text-decoration: none; }
+
     .page-view {
       display: none;
       animation: fadeIn 0.3s ease;
@@ -2933,7 +2935,8 @@
               linkLabel: r.link_label,
               sponsor: r.sponsor || '',
               date: r.published_on || '',
-              ready: true
+              ready: true,
+              fromDb: true
             }));
           }
 
@@ -3064,6 +3067,9 @@
       // 特集・コラムの記事ページ（#article-ローマ字の名前）
       const articleMatch = /^article-([A-Za-z0-9_-]+)$/.exec(String(pageId || ''));
       const articleIndex = articleMatch ? findArticleIndex(articleMatch[1]) : -1;
+      // 記事ごとのページ（article/〜/）がある記事は、そちらを開く（前の #article-〜 の住所から来たときも）
+      const articlePage = articleIndex >= 0 ? articlePageUrl(getArticles()[articleIndex]) : '';
+      if (articlePage) { window.location.replace(articlePage); return; }
       const target = itemIndex >= 0 ? 'item' : articleIndex >= 0 ? 'article' : (validPages.includes(pageId) ? pageId : 'top');
       if (itemIndex >= 0) renderItemFeature(itemIndex);
       if (articleIndex >= 0) renderArticle(articleIndex);
@@ -4539,12 +4545,24 @@
       return blocks.join('');
     }
 
+    // articles.js の記事には、検索に出るよう記事ごとのページ（article/〜/）がある（tools/build-articles.mjs で作る）
+    // 運営サイトで登録した記事は、まだ記事ごとのページがないので、これまでどおり #article-〜 で開く
+    function articlePageUrl(a) {
+      if (!a || a.fromDb || a.ready === false) return '';
+      const id = String(a.id || '');
+      return /^[A-Za-z0-9_-]+$/.test(id) ? 'article/' + id + '/' : '';
+    }
+
     function articleCard(a, i, compact) {
       const img = articleImage(a.image);
       const pending = a.ready === false;
       const slug = articleSlug(a, i);
-      return `<article class="item-card is-link" role="link" tabindex="0" aria-label="${escapeHtml(a.title)}を読む"
-          onclick="navigateTo('article-${slug}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('article-${slug}');}">
+      const page = articlePageUrl(a);
+      const open = page
+        ? `<a class="item-card is-link journal-card-link" href="${escapeHtml(page)}">`
+        : `<article class="item-card is-link" role="link" tabindex="0" aria-label="${escapeHtml(a.title)}を読む"
+          onclick="navigateTo('article-${slug}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('article-${slug}');}">`;
+      return `${open}
           <div class="item-photo journal-photo">${img ? `<img src="${escapeHtml(img)}" alt="" loading="lazy"${/\.png$/i.test(img) ? ' class="is-cutout"' : ''}>` : '<span>Cancer Gift</span>'}</div>
           <div class="item-body">
             ${articleMeta(a)}
@@ -4552,7 +4570,7 @@
             ${compact ? '' : `${a.lead ? `<p>${escapeHtml(a.lead)}</p>` : ''}
             <span class="item-more">記事を読む</span>`}
           </div>
-        </article>`;
+        ${page ? '</a>' : '</article>'}`;
     }
 
     function renderArticles() {

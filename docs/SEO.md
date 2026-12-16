@@ -8,16 +8,31 @@
 | SNS カード（OGP / X） | `index.html` の `og:` `twitter:` | LINE や X に貼ったときの写真と文 |
 | 正式な住所（canonical） | `index.html` の `link rel="canonical"` | 「このサイトの本当の住所は cancergift.co」と伝える |
 | 構造化データ | `index.html` の `application/ld+json` | 「Cancer Gift という団体のサイト」と伝える |
-| ページ一覧 | `sitemap.xml` | 検索エンジンに知らせるページ |
+| 記事ごとのページ | `article/<記事のid>/index.html` | 特集・コラムの記事を、1 本ずつ検索に出す（Article の構造化データつき） |
+| ページ一覧 | `sitemap.xml` | 検索エンジンに知らせるページ（記事のページも入る） |
 | 見てよい範囲 | `robots.txt` | 検索エンジンへのお願い |
 | 検索に出さない | `admin/*.html` の `noindex` | 運営サイトは検索に出さない（消さないこと） |
 
 ページを切りかえると、ブラウザのタブの題名も「特集・コラム｜Cancer Gift（キャンサーギフト）」のように変わります。
 
+## 特集・コラムの記事を足したり直したりしたとき
+
+記事ごとのページと `sitemap.xml` は、`articles.js` から自動で作ります。`articles.js` を書きかえたら、次を実行して、できたファイルも一緒に PR に入れてください。
+
+```
+node tools/build-articles.mjs
+```
+
+作り直しを忘れると、PR の自動チェック（CI）が「記事のページが articles.js と合っていません」と知らせます。
+
+- 記事の住所は `https://cancergift.co/article/<記事のid>/` です（例：`/article/award-wellness-stay/`）。id を変えると住所も変わるので、公開後はなるべく変えないでください。
+- 以前の `#article-〜` の住所から来た人は、記事のページに自動で移ります。
+- 運営サイト（admin）から登録した記事には、まだ記事ごとのページがありません（これまでどおり `#article-〜` で開きます）。
+
 ## サイトの住所を変えるとき
 
 設定はすべて `https://cancergift.co/` を前提に書いています。別の住所にするときは、
-`index.html`・`sitemap.xml`・`robots.txt` の中の `https://cancergift.co/` をまとめて置きかえてください。
+`index.html`・`robots.txt` の中の `https://cancergift.co/` と、`tools/build-articles.mjs` の `SITE_URL` を置きかえて、`node tools/build-articles.mjs` を実行してください。
 
 `robots.txt` と `sitemap.xml` は、サイトが cancergift.co のような独自の住所で公開されてから働きます
 （今の `kiyuok00-dot.github.io/cancergift/` の住所では、検索エンジンは読みにいきません）。
@@ -39,6 +54,3 @@ cancergift.co への切りかえが終わったら、次の順に進めてくだ
 - どんな設定をしても「必ず検索の上位に出る」ことはありません。設定は「見つけてもらいやすくする土台」です。
 - 順位にいちばん効くのは、読む人の役に立つ記事が増えることと、ほかのサイトから紹介（リンク）されることです。
   特集・コラムを少しずつ増やす、協賛会社さまや関係団体のサイトからリンクしてもらう、SNS で紹介する、などが効果的です。
-- 今は特集・コラムの記事も、すべて 1 つのページ（`#article-〜` の住所）の中にあります。
-  Google は `#` から後ろを別のページとして扱わないため、記事ごとに検索結果に出ることはまだありません。
-  記事ごとに検索に出したいときは、「記事ごとに独立した住所をつくる」作業を別に行います。
