@@ -264,6 +264,9 @@
     .journal-body h2 { font-family: var(--font-serif); font-size: 18px; font-weight: 500; color: var(--accent-dark); letter-spacing: 0.1em; margin: 44px 0 16px; padding-left: 14px; border-left: 3px solid var(--sky); line-height: 1.6; }
     .journal-body p { font-size: 14px; color: var(--text-sub); line-height: 2.2; white-space: pre-wrap; margin-bottom: 1.4em; }
     .journal-body a { color: var(--accent-dark); word-break: break-all; }
+    .journal-figure { margin: 28px 0 32px; }
+    .journal-figure img { width: 100%; height: auto; display: block; border-radius: 10px; }
+    .journal-figure figcaption { font-size: 11.5px; color: var(--text-muted); margin-top: 8px; letter-spacing: 0.04em; }
     .journal-link { text-align: center; margin-top: 36px; }
     .journal-link p { font-size: 11.5px; color: var(--text-muted); margin-top: 10px; }
     .journal-sponsor { max-width: 504px; margin: 36px auto 0; text-align: right; font-size: 11.5px; color: var(--text-muted); letter-spacing: 0.08em; }
@@ -4447,6 +4450,13 @@
         para = [];
       };
       String(body || '').replace(/\r\n?/g, '\n').split('\n').forEach(line => {
+        // 「[写真] assets/articles/ファイル名.jpg 説明」の行は、本文の中の写真にする
+        const ph = /^\s*\[写真\]\s*(\S+)\s*(.*)$/.exec(line);
+        if (ph && articleImage(ph[1])) {
+          flush();
+          blocks.push(`<figure class="journal-figure"><img src="${escapeHtml(articleImage(ph[1]))}" alt="${escapeHtml(ph[2])}" loading="lazy">${ph[2] ? `<figcaption>${escapeHtml(ph[2])}</figcaption>` : ''}</figure>`);
+          return;
+        }
         const h = /^\s*(?:##|＃＃)\s*(.+)$/.exec(line);
         if (h) { flush(); blocks.push(`<h2>${escapeHtml(h[1].trim())}</h2>`); return; }
         if (!line.trim()) { flush(); return; }
