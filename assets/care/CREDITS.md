@@ -30,3 +30,5 @@ hero-lime.jpg（かぼす）・cancer-gift-logo.png（Cancer Gift のロゴ）�
 - award-ws-terrace.jpg・award-ws-room.jpg・award-ws-bath.jpg・award-ws-meal.jpg … 持ち主からもらったアワードのページ（Google サイト）に載っていた写真です。
 - award-p-*.jpg … 持ち主からもらったアワードのページ（Google サイト）に載っていた受賞商品の写真です（白い余白をつけて横長にしています）。
 - utowa-logo.jpg … 持ち主からもらった UTOWA のロゴ画像を、ぼやけないように輪郭を整えて作り直したものです。
+
+- `assets/articles/award-products-cover.jpg` … Cancer Gift アワード（商品部門）のロゴを、白地と紺の二重の枠で囲んだ表紙画像（持ち主から受け取ったロゴを使用）。

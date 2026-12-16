@@ -226,7 +226,7 @@ window.CANCER_GIFT_ARTICLES = [
       '',
       '2026年12月1日　CANCERGIFT AWARD 実行委員会'
     ].join('\n'),
-    image: 'assets/articles/award-products-logo.png',
+    image: 'assets/articles/award-products-cover.jpg',
     link: '',
     linkLabel: '',
     sponsor: '',
