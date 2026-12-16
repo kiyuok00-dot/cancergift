@@ -17,17 +17,15 @@
 
 ## 特集・コラムの記事を足したり直したりしたとき
 
-記事ごとのページと `sitemap.xml` は、`articles.js` から自動で作ります。`articles.js` を書きかえたら、次を実行して、できたファイルも一緒に PR に入れてください。
+記事ごとのページ（`article/<記事のid>/`）と `sitemap.xml` は、GitHub Actions の「記事ページの自動更新」（`.github/workflows/article-pages.yml`）が自動で作ります。手で作業する必要はありません。
 
-```
-node tools/build-articles.mjs
-```
-
-作り直しを忘れると、PR の自動チェック（CI）が「記事のページが articles.js と合っていません」と知らせます。
-
-- 記事の住所は `https://cancergift.co/article/<記事のid>/` です（例：`/article/award-wellness-stay/`）。id を変えると住所も変わるので、公開後はなるべく変えないでください。
-- 以前の `#article-〜` の住所から来た人は、記事のページに自動で移ります。
-- 運営サイト（admin）から登録した記事には、まだ記事ごとのページがありません（これまでどおり `#article-〜` で開きます）。
+- 運営サイト（admin）で記事を足したり直したりすると、1 時間以内に記事ごとのページができ、サイトマップにも載ります。
+- すぐに反映したいときは、GitHub の「Actions」→「記事ページの自動更新」→「Run workflow」を押します。
+- ページができるまでのあいだ、新しい記事はこれまでどおりサイトの中（`#article-〜`）で開きます。
+- `articles.js` を直したときも、main に入ったあとで自動で作り直されます。
+- 記事の出どころはサイトと同じです。運営サイトで登録した記事が 1 つでもあればそちら、なければ `articles.js` を使います。
+- 記事の住所は `https://cancergift.co/article/<記事のid>/` です。id を変えると住所も変わるので、公開後はなるべく変えないでください。
+- 手で作り直すときは `node tools/build-articles.mjs`（ネットにつながらない場所では `--local` をつけると `articles.js` だけで作ります）。
 
 ## サイトの住所を変えるとき
 

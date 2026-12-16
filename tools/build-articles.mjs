@@ -1,10 +1,14 @@
 // 特集・コラムの記事ごとのページ（article/<id>/index.html）と sitemap.xml を作るスクリプト
 //
 // 記事は 1 つのページ（index.html の #article-〜）の中にあると、検索エンジンに別のページとして扱われません。
-// そこで articles.js の記事から、記事ごとに独立した住所のページを作ります。
+// そこで記事から、記事ごとに独立した住所のページを作ります。
 //
-//   使い方（articles.js を書きかえたら実行）：node tools/build-articles.mjs
-//   確かめるだけ（CI 用。作り直しが必要なら失敗）：node tools/build-articles.mjs --check
+// 記事の出どころはサイトと同じ決まりです：運営サイト（admin）で登録した記事が Supabase に 1 つでもあればそれを、
+// なければ articles.js を使います。
+//
+// ふだんは GitHub Actions（.github/workflows/article-pages.yml）が 1 時間ごとに自動で実行するので、手で動かす必要はありません。
+//   手で作り直す：node tools/build-articles.mjs
+//   確かめるだけ（作り直しが必要なら失敗）：node tools/build-articles.mjs --check
 //
 // サイトの住所を変えるときは、下の SITE_URL と index.html などの https://cancergift.co/ を置きかえる（docs/SEO.md）。
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
@@ -20,8 +24,46 @@ const CHECK = process.argv.includes("--check");
 // ---- 材料を読む ----
 const sandbox = { window: {} };
 vm.runInNewContext(readFileSync(join(ROOT, "articles.js"), "utf8"), sandbox);
-const articles = (sandbox.window.CANCER_GIFT_ARTICLES || []).filter(
-  (a) => a && /^[A-Za-z0-9_-]+$/.test(String(a.id || "")) && a.ready !== false
+vm.runInNewContext(readFileSync(join(ROOT, "config.js"), "utf8"), sandbox);
+const CONFIG = sandbox.window.MAAIQ_CONFIG || {};
+const SUPABASE_URL = String(CONFIG.SUPABASE_URL || "").replace(/\/+$/, "");
+const SUPABASE_KEY = String(CONFIG.SUPABASE_ANON_KEY || "");
+
+// 運営サイトで登録した、公開中の記事を読む（公開用のキーで読めるものだけ。秘密のキーは使わない）
+// 返り値：記事の配列（0 件なら []）。通信できなかったときは null
+async function fetchDbArticles() {
+  if (!SUPABASE_URL || !SUPABASE_KEY) return [];
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/cg_articles?select=*&visible=eq.true&order=sort_order.asc`, {
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+      signal: AbortSignal.timeout(20000),
+    });
+    if (res.status === 404) return []; // 記事の表がまだない
+    if (!res.ok) return null;
+    const rows = await res.json();
+    if (!Array.isArray(rows)) return null;
+    return rows.map((r) => ({
+      id: r.id, category: r.category || "", title: r.title || "", lead: r.lead || "", body: r.body || "",
+      image: r.image_url || "", link: r.link_url || "", linkLabel: r.link_label || "",
+      sponsor: r.sponsor || "", date: r.published_on || "", ready: true,
+    }));
+  } catch {
+    return null;
+  }
+}
+
+// --local のときは Supabase を見ずに articles.js だけで作る（ネットにつながらない場所で試すとき）
+const dbArticles = process.argv.includes("--local") ? [] : await fetchDbArticles();
+if (dbArticles === null) {
+  console.warn("Supabase から記事を読めませんでした（通信の問題）。");
+  if (CHECK) { console.log("確かめるのをやめます（失敗にはしません）"); process.exit(0); }
+  console.warn("いまのページはそのまま残して、終わります。");
+  process.exit(0);
+}
+const source = dbArticles.length ? dbArticles : sandbox.window.CANCER_GIFT_ARTICLES || [];
+console.log(`記事の出どころ：${dbArticles.length ? "運営サイト（Supabase）" : "articles.js"}`);
+const articles = source.filter(
+  (a) => a && /^[A-Za-z0-9_-]+$/.test(String(a.id || "")) && a.ready !== false && String(a.title || "").trim()
 );
 const indexHtml = readFileSync(join(ROOT, "index.html"), "utf8");
 
@@ -29,7 +71,16 @@ const indexHtml = readFileSync(join(ROOT, "index.html"), "utf8");
 const escapeHtml = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const safeUrl = (u) => (/^https:\/\/[^\s"'<>]+$/i.test(String(u || "").trim()) ? String(u).trim() : "");
-const articleImage = (p) => (/^assets\/articles\/[A-Za-z0-9_.\-]+$/.test(String(p || "")) ? String(p) : "");
+// 写真は assets/articles/ のファイルか、運営サイトから Supabase に入れたものだけ使う（index.html と同じ）
+const articleImage = (p) => {
+  const s = String(p || "");
+  if (/^assets\/articles\/[A-Za-z0-9_.\-]+$/.test(s)) return s;
+  if (SUPABASE_URL && s.startsWith(SUPABASE_URL + "/storage/v1/object/public/cg-articles/") && /^[A-Za-z0-9_.:\/\-]+$/.test(s)) return s;
+  return "";
+};
+const isAbs = (p) => /^https:\/\//.test(p);
+const imgSrc = (p, up) => escapeHtml(isAbs(p) ? p : up + p);
+const absUrl = (p) => (isAbs(p) ? p : SITE_URL + p);
 const articleDate = (d) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || ""));
   return m ? `${m[1]}.${m[2]}.${m[3]}` : "";
@@ -61,7 +112,7 @@ function articleBodyHtml(body, up) {
     const ph = /^\s*\[写真\]\s*(\S+)\s*(.*)$/.exec(line);
     if (ph && articleImage(ph[1])) {
       flush();
-      blocks.push(`<figure class="journal-figure"><img src="${up}${escapeHtml(articleImage(ph[1]))}" alt="${escapeHtml(ph[2])}" loading="lazy">${ph[2] ? `<figcaption>${escapeHtml(ph[2])}</figcaption>` : ""}</figure>`);
+      blocks.push(`<figure class="journal-figure"><img src="${imgSrc(articleImage(ph[1]), up)}" alt="${escapeHtml(ph[2])}" loading="lazy">${ph[2] ? `<figcaption>${escapeHtml(ph[2])}</figcaption>` : ""}</figure>`);
       return;
     }
     const h = /^\s*(?:##|＃＃)\s*(.+)$/.exec(line);
@@ -82,7 +133,7 @@ function articleMeta(a) {
 function articleCard(a, up) {
   const img = articleImage(a.image);
   return `<a class="item-card is-link journal-card-link" href="${up}article/${a.id}/">
-          <div class="item-photo journal-photo">${img ? `<img src="${up}${escapeHtml(img)}" alt="" loading="lazy"${/\.png$/i.test(img) ? ' class="is-cutout"' : ""}>` : "<span>Cancer Gift</span>"}</div>
+          <div class="item-photo journal-photo">${img ? `<img src="${imgSrc(img, up)}" alt="" loading="lazy"${/\.png$/i.test(img) ? ' class="is-cutout"' : ""}>` : "<span>Cancer Gift</span>"}</div>
           <div class="item-body">
             ${articleMeta(a)}
             <h3>${escapeHtml(a.title)}</h3>
@@ -120,7 +171,7 @@ function articlePage(a) {
   const up = "../../";
   const url = `${SITE_URL}article/${a.id}/`;
   const img = articleImage(a.image);
-  const imgUrl = img ? SITE_URL + img : SITE_URL + "assets/cancergift-intro-poster.jpg";
+  const imgUrl = img ? absUrl(img) : SITE_URL + "assets/cancergift-intro-poster.jpg";
   const link = safeUrl(a.link);
   const title = `${a.title}｜${SITE_NAME}`;
   const desc = shorten(a.lead || bodyLines(a).replace(/\[写真\][^\n]*|##/g, ""), 120);
@@ -191,7 +242,7 @@ ${JSON.stringify(ld, null, 2).replace(/</g, "\\u003c")}
           <a href="${up}">トップ</a> ／ <a href="${up}#articles">特集・コラム</a> ／ ${escapeHtml(a.title)}
         </nav>
 
-        ${img ? `<div class="feature-hero-photo"><img src="${up}${escapeHtml(img)}" alt="${escapeHtml(a.title)}"${/\.png$/i.test(img) ? ' class="is-cutout"' : ""}></div>` : ""}
+        ${img ? `<div class="feature-hero-photo"><img src="${imgSrc(img, up)}" alt="${escapeHtml(a.title)}"${/\.png$/i.test(img) ? ' class="is-cutout"' : ""}></div>` : ""}
 
         <div class="feature-head journal-head">
           ${articleMeta(a)}
@@ -252,6 +303,13 @@ const outputs = new Map();
 outputs.set("article/site.css", styleCss);
 for (const a of articles) outputs.set(`article/${a.id}/index.html`, articlePage(a));
 outputs.set("sitemap.xml", sitemap());
+// サイトの一覧から、記事ごとのページがある記事だけをリンクにするための一覧
+outputs.set(
+  "article/pages.js",
+  `// このファイルは tools/build-articles.mjs が作ります。直接書きかえないでください。\n` +
+    `// 記事ごとのページ（article/<id>/）ができている記事の id。ここにない記事は、サイトの中（#article-〜）で開きます。\n` +
+    `window.CANCER_GIFT_ARTICLE_PAGES = ${JSON.stringify(articles.map((a) => a.id))};\n`
+);
 
 const stale = [];
 for (const [rel, content] of outputs) {
@@ -279,7 +337,7 @@ if (existsSync(articleDir)) {
 
 if (CHECK) {
   if (stale.length) {
-    console.error("記事のページが articles.js や index.html と合っていません。node tools/build-articles.mjs を実行してください:");
+    console.error("記事のページが記事の内容と合っていません。node tools/build-articles.mjs を実行してください:");
     for (const s of stale) console.error("  - " + s);
     process.exit(1);
   }

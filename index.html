@@ -57,6 +57,7 @@
   <script src="config.js"></script>
   <script src="gift-items.js"></script>
   <script src="articles.js?v=20261216c"></script>
+  <script src="article/pages.js"></script>
   <style>
     :root {
       --sky: #84BB3F;
@@ -2935,8 +2936,7 @@
               linkLabel: r.link_label,
               sponsor: r.sponsor || '',
               date: r.published_on || '',
-              ready: true,
-              fromDb: true
+              ready: true
             }));
           }
 
@@ -4545,12 +4545,13 @@
       return blocks.join('');
     }
 
-    // articles.js の記事には、検索に出るよう記事ごとのページ（article/〜/）がある（tools/build-articles.mjs で作る）
-    // 運営サイトで登録した記事は、まだ記事ごとのページがないので、これまでどおり #article-〜 で開く
+    // 検索に出るよう、記事ごとのページ（article/〜/）がある（GitHub Actions が tools/build-articles.mjs で自動で作る）
+    // 運営サイトで記事を足した直後など、まだページができていない記事は、これまでどおり #article-〜 で開く
     function articlePageUrl(a) {
-      if (!a || a.fromDb || a.ready === false) return '';
+      if (!a || a.ready === false) return '';
       const id = String(a.id || '');
-      return /^[A-Za-z0-9_-]+$/.test(id) ? 'article/' + id + '/' : '';
+      const pages = Array.isArray(window.CANCER_GIFT_ARTICLE_PAGES) ? window.CANCER_GIFT_ARTICLE_PAGES : [];
+      return /^[A-Za-z0-9_-]+$/.test(id) && pages.includes(id) ? 'article/' + id + '/' : '';
     }
 
     function articleCard(a, i, compact) {
