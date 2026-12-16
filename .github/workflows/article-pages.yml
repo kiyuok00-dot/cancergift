@@ -1,0 +1,60 @@
+# 特集・コラムの記事ごとのページ（article/）と sitemap.xml を、自動で作り直す
+#   - 1 時間ごと：運営サイト（admin）で記事を足したり直したりしたら、次の実行でページができる
+#   - main が変わったとき：articles.js やサイトの見た目（index.html）の変更を、記事のページにも反映する
+#   - 手動：GitHub の「Actions」→「記事ページの自動更新」→「Run workflow」ですぐ実行できる
+# 使うのは公開用の Supabase キー（config.js にあるもの）だけ。秘密のキーは使わない。
+# 変わったのが記事のページとサイトマップだけのときに、main に直接コミットします。
+
+name: 記事ページの自動更新
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - articles.js
+      - index.html
+      - config.js
+      - tools/build-articles.mjs
+
+concurrency:
+  group: article-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 記事のページを作り直す
+        run: node tools/build-articles.mjs
+
+      - name: 変わっていればコミットする
+        run: |
+          git add -A article sitemap.xml
+          if git diff --cached --quiet; then
+            echo "変更はありません"
+            exit 0
+          fi
+          # 記事のページとサイトマップ以外が変わっていたら、念のため止める
+          if git status --porcelain | grep -vE '^(A |M |D |R ) ?"?(article/|sitemap\.xml)' ; then
+            echo "記事のページ以外のファイルが変わっています。コミットしません。"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git commit -m "記事ページを自動で更新"
+          git push origin HEAD:main
