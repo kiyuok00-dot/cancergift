@@ -36,6 +36,7 @@ jobs:
         run: |
           node .github/scripts/check-html.mjs index.html
           node .github/scripts/check-html.mjs admin/index.html
+          node .github/scripts/check-html.mjs admin/items.html
           node --check staff.js
           node --check config.js
           node --check gift-items.js

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ギフトの中身の管理｜Cancer Gift 運営サイト</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../staff.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../config.js"></script>
+  <script src="../staff.js"></script>
+  <style>
+    .admin-nav { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: -12px 0 32px; }
+    .admin-nav a { font-size: 12.5px; color: var(--accent-dark); text-decoration: none; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--sky-border); background: var(--white); }
+    .admin-nav a.current { background: var(--sky); border-color: var(--sky); color: var(--white); }
+    .form-group textarea {
+      width: 100%; padding: 10px 14px; border: 1px solid var(--sky-border); background: var(--white);
+      color: var(--text-main); font-family: var(--font-sans); font-size: 13px; line-height: 1.8; outline: none; resize: vertical;
+    }
+    .form-group textarea:focus { border-color: var(--sky); }
+    .form-hint { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; }
+    .form-section { font-size: 13px; color: var(--accent-dark); font-weight: 500; margin: 22px 0 10px; padding-top: 16px; border-top: 1px dashed var(--sky-border); }
+    .point-row { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; margin-bottom: 10px; }
+    @media (max-width: 640px) { .point-row { grid-template-columns: 1fr; } }
+    .photo-box { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .photo-preview { width: 160px; aspect-ratio: 4 / 3; background: var(--white); border: 1px solid var(--sky-border); display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 11.5px; color: var(--text-muted); }
+    .photo-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 6px 0 18px; }
+    .item-thumb { width: 64px; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--sky-pale); }
+    .ops { display: flex; gap: 6px; flex-wrap: wrap; }
+    .hidden-row td { color: var(--text-muted); }
+    .tag { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--sky-border); background: var(--white); white-space: nowrap; }
+    .tag.on { background: var(--sky); border-color: var(--sky); color: var(--white); }
+    .form-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="page-frame">
+    <header>
+      <div class="brand-logo">
+        <img class="brand-logo-img" src="../assets/cancer-gift-logo.png" alt="Cancer Gift" width="140" height="44">
+        <span class="brand-logo-sub">運営専用</span>
+      </div>
+      <div class="who" id="whoBox" hidden>
+        <span id="whoName"></span>
+        <button class="btn-pill small" type="button" id="logoutBtn">ログアウト</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="section-head">
+        <span class="section-en">GIFT ITEMS</span>
+        <span class="section-jp">ギフトの中身（品物）の管理</span>
+        <div class="section-line"></div>
+      </div>
+      <nav class="admin-nav" aria-label="運営サイトのページ">
+        <a href="./">会社・キー・申込</a>
+        <a href="./items.html" class="current" aria-current="page">ギフトの中身</a>
+      </nav>
+
+      <div id="authView"></div>
+
+      <div id="appView" hidden>
+        <!-- 一覧 -->
+        <div class="panel-box" id="itemListPanel">
+          <h3>いま登録している品物</h3>
+          <p class="panel-note">利用者サイトの「ギフトの中身」に、この順番で並びます。時期によって入れかえるときは、「表示しない」にしておくと、消さずにしまっておけます。<br>ここに1つも登録がないあいだは、サイトには「準備中」の枠が表示されます。</p>
+          <div style="overflow-x: auto;">
+            <table style="min-width: 760px;">
+              <thead><tr><th>順番</th><th>写真</th><th>品物の名前</th><th>協賛会社</th><th>特設ページ</th><th>サイトに</th><th>操作</th></tr></thead>
+              <tbody id="itemTableBody"></tbody>
+            </table>
+          </div>
+          <p style="margin-top: 14px;"><button class="btn-pill primary" type="button" id="newItemBtn">品物を追加する</button></p>
+        </div>
+
+        <!-- 入力 -->
+        <div class="panel-box" id="itemFormPanel" hidden>
+          <h3 id="itemFormTitle">品物を追加する</h3>
+          <p class="panel-note">ここに入れた文字は、そのまま利用者サイトに表示されます。病気や利用者に関することは書かないでください。</p>
+          <input type="hidden" id="itemEditId" />
+
+          <div class="form-group">
+            <label for="fName">品物の名前（必須）</label>
+            <input type="text" id="fName" maxlength="80" placeholder="例：ミモザのハンドクリーム" />
+          </div>
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="fSponsor">協賛会社・ブランドの名前</label>
+              <input type="text" id="fSponsor" maxlength="80" placeholder="例：〇〇株式会社" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="fSponsorUrl">協賛会社・ブランドのサイト（URL）</label>
+              <input type="url" id="fSponsorUrl" maxlength="500" placeholder="https://" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="fCatch">ひとことの紹介（一覧のカードにも出ます）</label>
+            <input type="text" id="fCatch" maxlength="120" placeholder="例：治療中の乾きやすい手を、やさしい香りで包みます" />
+          </div>
+          <div class="form-group">
+            <label for="fDesc">紹介文</label>
+            <textarea id="fDesc" rows="6" maxlength="2000"></textarea>
+          </div>
+
+          <div class="form-section">写真</div>
+          <div class="photo-box">
+            <div class="photo-preview" id="photoPreview">写真なし</div>
+            <div>
+              <input type="file" id="fPhoto" accept="image/jpeg,image/png,image/webp" />
+              <p class="form-hint">JPEG・PNG・WebP、3MB まで。横長（4:3 くらい）の写真がきれいに見えます。</p>
+              <button class="link-btn" type="button" id="photoClearBtn">写真を外す</button>
+            </div>
+          </div>
+          <input type="hidden" id="fImageUrl" />
+
+          <div class="form-section">特設ページ</div>
+          <div class="form-group">
+            <label for="fPageUrl">別の場所で作った特設ページの URL（あれば）</label>
+            <input type="url" id="fPageUrl" maxlength="500" placeholder="https://" />
+            <p class="form-hint">入れると、一覧のカードを押したときに、この URL が新しいタブで開きます。空のときは、サイトの中に自動で作る特設ページが開きます。</p>
+          </div>
+
+          <div class="form-section">サイトの中の特設ページに出す内容（特設ページの URL がないときに使います）</div>
+          <p class="form-hint" style="margin-bottom: 10px;">おすすめのポイント（3つまで。使わない欄は空のままで大丈夫です）</p>
+          <div id="pointRows"></div>
+          <div class="form-group">
+            <label for="fSponsorAbout">協賛会社・ブランドの紹介</label>
+            <textarea id="fSponsorAbout" rows="3" maxlength="1000"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="fNote">小さく出す補足（あれば）</label>
+            <input type="text" id="fNote" maxlength="120" placeholder="例：2027年春のギフトに入っています" />
+          </div>
+
+          <label class="check-row"><input type="checkbox" id="fVisible" checked /> サイトに表示する</label>
+
+          <div class="form-actions">
+            <button class="btn-pill primary" type="button" id="itemSaveBtn">保存する</button>
+            <button class="btn-pill" type="button" id="itemCancelBtn">やめる</button>
+          </div>
+          <p class="msg" id="itemMsg" role="status"></p>
+        </div>
+      </div>
+    </main>
+
+    <footer>Cancer Gift（キャンサーギフト）運営サイト ・ このページの内容は社外に出さないでください</footer>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      const S = window.MaaiqStaff;
+      const { escapeHtml, showToast } = S;
+      const BUCKET = 'cg-gift-items';
+      const SITE_URL = '../';
+      let items = [];
+      let pendingFile = null;
+
+      const $ = id => document.getElementById(id);
+
+      function safeUrl(url) {
+        const u = String(url || '').trim();
+        return /^https:\/\/[^\s"'<>]+$/i.test(u) ? u : '';
+      }
+
+      function newId() {
+        return 'item-' + Date.now().toString(36);
+      }
+
+      // ───── 一覧 ─────
+      async function loadItems() {
+        const { data, error } = await S.client.from('cg_gift_items').select('*').order('sort_order', { ascending: true });
+        if (error) { showToast('品物の一覧を読み込めませんでした。'); return; }
+        items = data || [];
+        renderItems();
+      }
+
+      function renderItems() {
+        const body = $('itemTableBody');
+        if (!items.length) {
+          body.innerHTML = '<tr><td colspan="7" style="text-align: center; color: var(--text-muted);">まだ登録がありません。「品物を追加する」から登録してください。</td></tr>';
+          return;
+        }
+        body.innerHTML = items.map((it, i) => `
+          <tr class="${it.visible ? '' : 'hidden-row'}">
+            <td class="nowrap">${i + 1}</td>
+            <td>${safeUrl(it.image_url) ? `<img class="item-thumb" src="${escapeHtml(it.image_url)}" alt="">` : '<span class="tag">なし</span>'}</td>
+            <td>${escapeHtml(it.name)}</td>
+            <td>${escapeHtml(it.sponsor)}</td>
+            <td class="nowrap">${safeUrl(it.page_url) ? `<a href="${escapeHtml(it.page_url)}" target="_blank" rel="noopener noreferrer">別の場所</a>` : `<a href="${SITE_URL}#item-${escapeHtml(it.id)}" target="_blank" rel="noopener">サイト内</a>`}</td>
+            <td><span class="tag ${it.visible ? 'on' : ''}">${it.visible ? '表示中' : '表示しない'}</span></td>
+            <td><div class="ops">
+              <button class="btn-pill small" type="button" data-act="edit" data-i="${i}">編集</button>
+              <button class="btn-pill small" type="button" data-act="up" data-i="${i}" ${i === 0 ? 'disabled' : ''} aria-label="上へ">↑</button>
+              <button class="btn-pill small" type="button" data-act="down" data-i="${i}" ${i === items.length - 1 ? 'disabled' : ''} aria-label="下へ">↓</button>
+              <button class="btn-pill small" type="button" data-act="toggle" data-i="${i}">${it.visible ? '表示しない' : '表示する'}</button>
+              <button class="link-btn" type="button" data-act="delete" data-i="${i}">消す</button>
+            </div></td>
+          </tr>`).join('');
+      }
+
+      async function move(i, dir) {
+        const j = i + dir;
+        if (j < 0 || j >= items.length) return;
+        const reordered = items.slice();
+        [reordered[i], reordered[j]] = [reordered[j], reordered[i]];
+        const results = await Promise.all(reordered.map((it, n) =>
+          S.client.from('cg_gift_items').update({ sort_order: (n + 1) * 10 }).eq('id', it.id)));
+        if (results.some(r => r.error)) showToast('順番を変えられませんでした。');
+        loadItems();
+      }
+
+      async function toggle(i) {
+        const it = items[i];
+        const { error } = await S.client.from('cg_gift_items').update({ visible: !it.visible, updated_at: new Date().toISOString() }).eq('id', it.id);
+        if (error) { showToast('変えられませんでした。'); return; }
+        showToast(it.visible ? 'サイトに表示しないようにしました。' : 'サイトに表示するようにしました。');
+        loadItems();
+      }
+
+      async function remove(i) {
+        const it = items[i];
+        if (!confirm(`「${it.name}」を消します。元に戻せません。\n時期が終わっただけなら「表示しない」にするのがおすすめです。消してよいですか？`)) return;
+        const { error } = await S.client.from('cg_gift_items').delete().eq('id', it.id);
+        if (error) { showToast('消せませんでした。'); return; }
+        showToast('消しました。');
+        if ($('itemEditId').value === it.id) closeForm();
+        loadItems();
+      }
+
+      // ───── 入力 ─────
+      function renderPointRows(points) {
+        const rows = [0, 1, 2].map(n => {
+          const p = (points && points[n]) || {};
+          return `<div class="point-row">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="fPointTitle${n}">ポイント${n + 1}の見出し</label>
+              <input type="text" id="fPointTitle${n}" maxlength="40" value="${escapeHtml(p.title || '')}" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="fPointText${n}">ポイント${n + 1}の説明</label>
+              <textarea id="fPointText${n}" rows="2" maxlength="300">${escapeHtml(p.text || '')}</textarea>
+            </div>
+          </div>`;
+        });
+        $('pointRows').innerHTML = rows.join('');
+      }
+
+      function showPhoto(src) {
+        $('photoPreview').innerHTML = src ? `<img src="${escapeHtml(src)}" alt="">` : '写真なし';
+      }
+
+      function openForm(it) {
+        $('itemFormTitle').textContent = it ? `「${it.name}」を編集する` : '品物を追加する';
+        $('itemEditId').value = it ? it.id : '';
+        $('fName').value = it ? it.name : '';
+        $('fSponsor').value = it ? it.sponsor : '';
+        $('fSponsorUrl').value = it ? it.sponsor_url : '';
+        $('fCatch').value = it ? it.catch_copy : '';
+        $('fDesc').value = it ? it.description : '';
+        $('fImageUrl').value = it ? it.image_url : '';
+        $('fPageUrl').value = it ? it.page_url : '';
+        $('fSponsorAbout').value = it ? it.sponsor_about : '';
+        $('fNote').value = it ? it.note : '';
+        $('fVisible').checked = it ? it.visible : true;
+        $('fPhoto').value = '';
+        pendingFile = null;
+        showPhoto(it && safeUrl(it.image_url));
+        renderPointRows(it && Array.isArray(it.points) ? it.points : []);
+        $('itemMsg').textContent = '';
+        $('itemFormPanel').hidden = false;
+        $('itemFormPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        $('fName').focus({ preventScroll: true });
+      }
+
+      function closeForm() {
+        $('itemFormPanel').hidden = true;
+        pendingFile = null;
+      }
+
+      function setFormMsg(text, isError) {
+        $('itemMsg').textContent = text || '';
+        $('itemMsg').className = 'msg' + (isError ? ' error' : '');
+      }
+
+      async function uploadPhoto(id) {
+        const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[pendingFile.type];
+        const path = `${id}-${Date.now().toString(36)}.${ext}`;
+        const { error } = await S.client.storage.from(BUCKET).upload(path, pendingFile, { contentType: pendingFile.type, upsert: false });
+        if (error) return null;
+        return S.client.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+      }
+
+      async function save() {
+        const name = $('fName').value.trim();
+        if (!name) { setFormMsg('品物の名前を入れてください。', true); return; }
+        const urls = { sponsor_url: $('fSponsorUrl').value.trim(), page_url: $('fPageUrl').value.trim() };
+        for (const [key, label] of [['page_url', '特設ページの URL'], ['sponsor_url', '協賛会社のサイトの URL']]) {
+          if (urls[key] && !safeUrl(urls[key])) { setFormMsg(`${label}は https:// から始まる形で入れてください。`, true); return; }
+        }
+        const editId = $('itemEditId').value;
+        const id = editId || newId();
+        $('itemSaveBtn').disabled = true;
+        setFormMsg('保存しています…');
+
+        let imageUrl = $('fImageUrl').value;
+        if (pendingFile) {
+          const uploaded = await uploadPhoto(id);
+          if (!uploaded) {
+            $('itemSaveBtn').disabled = false;
+            setFormMsg('写真を送れませんでした。3MB より小さい JPEG・PNG・WebP か確かめてください。', true);
+            return;
+          }
+          imageUrl = uploaded;
+        }
+
+        const points = [0, 1, 2].map(n => ({
+          title: $('fPointTitle' + n).value.trim(),
+          text: $('fPointText' + n).value.trim()
+        })).filter(p => p.title || p.text);
+
+        const row = {
+          name,
+          sponsor: $('fSponsor').value.trim(),
+          catch_copy: $('fCatch').value.trim(),
+          description: $('fDesc').value.trim(),
+          points,
+          image_url: imageUrl,
+          page_url: urls.page_url,
+          sponsor_url: urls.sponsor_url,
+          sponsor_about: $('fSponsorAbout').value.trim(),
+          note: $('fNote').value.trim(),
+          visible: $('fVisible').checked,
+          updated_at: new Date().toISOString()
+        };
+
+        let error;
+        if (editId) {
+          ({ error } = await S.client.from('cg_gift_items').update(row).eq('id', editId));
+        } else {
+          const last = items.length ? items[items.length - 1].sort_order : 0;
+          ({ error } = await S.client.from('cg_gift_items').insert({ id, sort_order: last + 10, ...row }));
+        }
+        $('itemSaveBtn').disabled = false;
+        if (error) { setFormMsg('保存できませんでした。時間をおいてもう一度お試しください。', true); return; }
+        showToast('保存しました。サイトにもすぐ反映されます。');
+        closeForm();
+        loadItems();
+      }
+
+      $('itemTableBody').addEventListener('click', e => {
+        const b = e.target.closest('[data-act]');
+        if (!b) return;
+        const i = parseInt(b.dataset.i, 10);
+        ({ edit: () => openForm(items[i]), up: () => move(i, -1), down: () => move(i, 1), toggle: () => toggle(i), delete: () => remove(i) })[b.dataset.act]();
+      });
+      $('newItemBtn').addEventListener('click', () => openForm(null));
+      $('itemCancelBtn').addEventListener('click', closeForm);
+      $('itemSaveBtn').addEventListener('click', save);
+      $('fPhoto').addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type) || f.size > 3 * 1024 * 1024) {
+          setFormMsg('写真は 3MB までの JPEG・PNG・WebP にしてください。', true);
+          e.target.value = '';
+          return;
+        }
+        pendingFile = f;
+        setFormMsg('');
+        showPhoto(URL.createObjectURL(f));
+      });
+      $('photoClearBtn').addEventListener('click', () => {
+        pendingFile = null;
+        $('fPhoto').value = '';
+        $('fImageUrl').value = '';
+        showPhoto('');
+      });
+
+      S.init({
+        role: 'admin',
+        wrongRoleText: 'このアカウントは運営サイト用ではありません。運営のアカウントでログインしてください。',
+        onReady: loadItems
+      });
+    })();
+  </script>
+</body>
+</html>
