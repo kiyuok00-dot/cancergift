@@ -2401,8 +2401,8 @@
       if (supabaseClient) {
         try {
           const [faqRes, settingRes] = await Promise.all([
-            supabaseClient.from('maaiq_faqs').select('*').order('sort_order', { ascending: true }),
-            supabaseClient.from('maaiq_settings').select('*').in('key', ['hr_contact', 'housework_services'])
+            supabaseClient.from('cg_faqs').select('*').order('sort_order', { ascending: true }),
+            supabaseClient.from('cg_settings').select('*').in('key', ['hr_contact', 'housework_services'])
           ]);
 
           if (!faqRes.error && faqRes.data) {
@@ -2681,7 +2681,7 @@
         if (!f) return;
         Object.assign(f, { category, question, answer, keywords });
         if (isSupabaseConnected && supabaseClient) {
-          await supabaseClient.from('maaiq_faqs').update({ category, question, answer, keywords }).eq('id', id);
+          await supabaseClient.from('cg_faqs').update({ category, question, answer, keywords }).eq('id', id);
         }
         showToast('質問を更新しました。');
       } else {
@@ -2689,7 +2689,7 @@
         const newFaq = { id: 'faq-' + Date.now(), category, question, answer, keywords, sort_order: maxOrder + 1 };
         faqs.push(newFaq);
         if (isSupabaseConnected && supabaseClient) {
-          await supabaseClient.from('maaiq_faqs').insert(newFaq);
+          await supabaseClient.from('cg_faqs').insert(newFaq);
         }
         showToast('質問を追加しました。');
       }
@@ -2704,7 +2704,7 @@
       if (!f || !confirm(`「${f.question}」を削除しますか？`)) return;
       faqs = faqs.filter(x => x.id !== id);
       if (isSupabaseConnected && supabaseClient) {
-        await supabaseClient.from('maaiq_faqs').delete().eq('id', id);
+        await supabaseClient.from('cg_faqs').delete().eq('id', id);
       }
       saveLocalFallback();
       renderAll();
@@ -2714,7 +2714,7 @@
     async function saveHrContact() {
       hrContact = document.getElementById('hrContactInput').value.trim() || hrContact;
       if (isSupabaseConnected && supabaseClient) {
-        await supabaseClient.from('maaiq_settings').upsert({ key: 'hr_contact', value: hrContact });
+        await supabaseClient.from('cg_settings').upsert({ key: 'hr_contact', value: hrContact });
       }
       saveLocalFallback();
       renderAll();
@@ -3486,7 +3486,7 @@
       if (bad) { showToast(`「${bad.title}」のリンクは https:// から始まるURLにしてください。`); return; }
       if (housework.some(h => !h.title)) { showToast('サービス名が空のものがあります。'); return; }
       if (isSupabaseConnected && supabaseClient) {
-        const { error } = await supabaseClient.from('maaiq_settings').upsert({ key: 'housework_services', value: JSON.stringify(housework) });
+        const { error } = await supabaseClient.from('cg_settings').upsert({ key: 'housework_services', value: JSON.stringify(housework) });
         if (error) { showToast('保存できませんでした。時間をおいてもう一度お試しください。'); return; }
       }
       saveLocalFallback();
