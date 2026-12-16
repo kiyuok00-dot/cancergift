@@ -12,7 +12,7 @@
 | hw-baby.jpg | [Baby clothes hanging on a rack](https://unsplash.com/photos/5juo633uIEc) | jackson kondili |
 | hw-laundry.jpg | [Stack of clean white towels on a surface](https://unsplash.com/photos/qPNgpYUCW0c) | Mads Leif Hansen |
 | hw-yoga.jpg | [Woman doing cobra pose on yoga mat](https://unsplash.com/photos/pi_RiEK2J1Q) | Margaret Young |
-| hw-wellness.jpg | [Two chairs and table on patio overlooking green hills](https://unsplash.com/photos/xmLIQR7qNRo) | Caroline Badran |
+| hw-wellness.jpg | [A black tub sitting on top of a wooden deck](https://unsplash.com/photos/ITdHSBGUWo4) | Mounish Raja |
 | hw-hats.jpg | [Gray baseball cap on white surface](https://unsplash.com/photos/2loKxdi6Hmo) | Yang Deng |
 
 ## 回復・休養サポートのタイル
