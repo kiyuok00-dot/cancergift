@@ -222,6 +222,7 @@
     .order-form .consent input { width: auto; margin-top: 5px; }
     .order-form .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     .order-locked { font-size: 13px; color: var(--text-muted); }
+    .order-form button:disabled { opacity: 0.45; cursor: not-allowed; }
     .gift-notice {
       position: relative;
       margin: 0 0 28px;
@@ -3654,7 +3655,9 @@
           <div class="code-form"><button class="btn-pill primary" onclick="sendPendingOrder()">もう一度送る</button></div>` : ''}`;
         return;
       }
-      const ready = !REQUIRE_CODE || !!currentCode;
+      // 受け取り先（Google Apps Script）が未設定のあいだは、入力しても届かないので受付を止めておく
+      const open = !!ORDER_ENDPOINT;
+      const ready = open && (!REQUIRE_CODE || !!currentCode);
       const fields = ORDER_FIELDS.map(f => {
         const attrs = `id="order_${f.id}" name="${f.id}" maxlength="${f.max}" ${f.required ? 'required' : ''} ${f.autocomplete ? `autocomplete="${f.autocomplete}"` : ''} ${f.placeholder ? `placeholder="${escapeHtml(f.placeholder)}"` : ''} ${f.inputmode ? `inputmode="${f.inputmode}"` : ''} ${ready ? '' : 'disabled'}`;
         const input = f.type === 'textarea' ? `<textarea ${attrs} rows="3"></textarea>` : `<input type="${f.type}" ${attrs} />`;
@@ -3666,7 +3669,7 @@
       }).join('');
       box.innerHTML = `
         <h3 style="font-size: 16px; font-weight: 500; color: var(--accent-dark); margin-bottom: 12px;">${REQUIRE_CODE ? '2. ' : ''}お名前とお届け先を入力してください</h3>
-        ${ready ? '' : '<p class="order-locked">先に、上の欄で引き換えコードを確認してください。</p>'}
+        ${!open ? '<p class="order-locked">ただいま、お届けの受付を準備しています。受付を始めたら、このページでお知らせします。</p>' : ready ? '' : '<p class="order-locked">先に、上の欄で引き換えコードを確認してください。</p>'}
         <form class="order-form" onsubmit="event.preventDefault(); submitOrder();" novalidate>
           ${fields}
           <div class="hp-field" aria-hidden="true"><label>この欄は空のままにしてください<input type="text" id="order_website" tabindex="-1" autocomplete="off" /></label></div>
@@ -3713,6 +3716,7 @@
     }
 
     async function submitOrder() {
+      if (!ORDER_ENDPOINT) return;
       if (REQUIRE_CODE && !currentCode) { showOrderMessage('先に引き換えコードを確認してください。'); return; }
       if (document.getElementById('order_website').value) return; // 自動送信（いたずら）を防ぐ
       const form = readOrderForm();
