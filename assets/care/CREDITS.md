@@ -26,9 +26,9 @@ hero-lime.jpg（かぼす）・cancer-gift-logo.png（Cancer Gift のロゴ）�
 - work-tell-lavender.jpg … 持ち主から受け取ったラベンダーの写真（16:9 に切り抜き）。
 - work-schedule-lavender.jpg … Unsplash https://unsplash.com/photos/purple-lavender-flowers-on-stems-pFs-AhIEBlw （Unsplash License）。
 - work-rest-lavender.jpg … Unsplash https://unsplash.com/photos/lavender-flower-field-blooms-at-daytime-NrflUuJJK0I （Unsplash License）。
-- appearance-hair-kochia.jpg … Unsplash https://unsplash.com/photos/mount-fuji-seen-over-red-kochia-bushes-qSHMHyjL0Fc （Unsplash License）。
-- appearance-skin-kochia.jpg … Unsplash https://unsplash.com/photos/a-red-bush-with-a-bird-sitting-on-top-of-it-hSaUpz3F3C0 （Unsplash License）。
-- appearance-makeup-kochia.jpg … Unsplash https://unsplash.com/photos/a-close-up-of-a-field-of-grass-with-pink-flowers-k5q-V6aYmnU （Unsplash License）。
+- appearance-hair-fig.jpg … Unsplash https://unsplash.com/photos/JXqMjodZ0uM （Unsplash License）。
+- appearance-skin-fig.jpg … Unsplash https://unsplash.com/photos/a-pile-of-fresh-green-figs-on-a-white-plate-qzBNe2SLV0g （Unsplash License）。
+- appearance-makeup-fig.jpg … Unsplash https://unsplash.com/photos/green-and-red-fruit-in-close-up-photography-VZjLSmCO938 （Unsplash License）。
 - utowa-counseling.jpg … 持ち主からもらった cancergift.co の記事の画面から切り抜いた写真です。
 - loop-stretch.jpg・loop-circle.jpg・loop-italy.jpg・loop-shoulder.jpg … 持ち主からもらった cancergift.co の記事の画面から切り抜いた写真です。
 - award-ws-terrace.jpg・award-ws-room.jpg・award-ws-bath.jpg・award-ws-meal.jpg … 持ち主からもらったアワードのページ（Google サイト）に載っていた写真です。
