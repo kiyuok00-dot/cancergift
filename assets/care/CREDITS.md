@@ -28,7 +28,7 @@ hero-lime.jpg（かぼす）・cancer-gift-logo.png（Cancer Gift のロゴ）�
 - work-rest-lavender.jpg … Unsplash https://unsplash.com/photos/lavender-flower-field-blooms-at-daytime-NrflUuJJK0I （Unsplash License）。
 - appearance-hair-mimosa.jpg … 持ち主から受け取ったミモザの写真（16:9 に切り抜き）。
 - appearance-skin-flower.jpg … 持ち主から受け取ったピンクの花の写真（16:9 に切り抜き）。
-- appearance-makeup-fig.jpg … Unsplash https://unsplash.com/photos/green-and-red-fruit-in-close-up-photography-VZjLSmCO938 （Unsplash License）。
+- appearance-makeup-kochia-pink.jpg … 持ち主から受け取ったピンクのコキアの写真（上の黒い物が入らないよう 16:9 に切り抜き）。
 - utowa-counseling.jpg … 持ち主からもらった cancergift.co の記事の画面から切り抜いた写真です。
 - loop-stretch.jpg・loop-circle.jpg・loop-italy.jpg・loop-shoulder.jpg … 持ち主からもらった cancergift.co の記事の画面から切り抜いた写真です。
 - award-ws-terrace.jpg・award-ws-room.jpg・award-ws-bath.jpg・award-ws-meal.jpg … 持ち主からもらったアワードのページ（Google サイト）に載っていた写真です。
