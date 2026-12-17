@@ -572,6 +572,16 @@
 
     .section-subhead-lead > span { display: inline-block; }
 
+    /* 「整える」の説明のすぐ下に添える、記録の保存先のお知らせ */
+    .section-subhead-note {
+      margin-top: 10px;
+      font-size: max(var(--fs-min), calc(12px * var(--fs)));
+      line-height: 1.8;
+      color: var(--text-sub);
+    }
+
+    .section-subhead-note > span { display: inline-block; }
+
     /* Grid & Cards */
     .grid-3 {
       display: grid;
