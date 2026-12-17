@@ -56,6 +56,7 @@
   <script src="assets/vendor/supabase-js-2.120.1.js"></script>
   <script src="config.js"></script>
   <script src="gift-items.js?v=20261217b"></script>
+  <script src="services.js?v=20261217a"></script>
   <script src="articles.js?v=20261216f"></script>
   <script src="article/pages.js"></script>
   <style>
@@ -311,6 +312,17 @@
       .feature-brand { padding: 28px 20px; }
       .feature-cta { padding: 36px 18px; margin-top: 56px; }
       .feature-cta .feature-cta-btns .btn-pill { width: 100%; }
+    }
+    /* 会員さま向けサービスの特設ページ */
+    .service-proposal { max-width: 880px; margin: 0 auto 22px; padding: 14px 18px; border: 1px dashed var(--sky-light); border-radius: 10px; background: #FBFDF7; font-size: max(var(--fs-min), calc(12.5px * var(--fs))); color: var(--text-sub); line-height: 1.9; text-align: center; }
+    .service-perk { max-width: 720px; margin: 0 auto; border-radius: 14px; padding: 32px 30px; text-align: center; background: var(--sky-pale); }
+    .service-perk .feature-brand-en { font-family: var(--font-en); font-style: italic; font-size: max(var(--fs-min), calc(20px * var(--fs))); color: var(--gift-blue); letter-spacing: 0.08em; margin-bottom: 12px; }
+    .service-perk-how { font-family: var(--font-serif); font-size: max(var(--fs-min), calc(15.5px * var(--fs))); color: var(--text-main); line-height: 2.1; text-align: left; }
+    .service-perk-detail { display: flex; justify-content: center; gap: 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--sky-border); font-size: max(var(--fs-min), calc(13.5px * var(--fs))); }
+    .service-perk-detail dt { color: var(--accent-dark); font-weight: 500; }
+    .service-perk-detail dd { color: var(--text-sub); }
+    @media (max-width: 720px) {
+      .service-perk { padding: 26px 18px; }
     }
     /* 特集・コラム（記事の一覧と記事ページ） */
     .journal-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-top: 8px; }
@@ -2883,6 +2895,11 @@
         <div id="itemFeature"></div>
       </section>
 
+      <!-- 会員さま向けサービスの特設ページ（#service-名前 で開く。中身は services.js から作る） -->
+      <section id="page-service" class="page-view">
+        <div id="serviceFeature"></div>
+      </section>
+
       <section id="page-gift" class="page-view">
         <div class="section-head">
           <span class="section-en">SUPPORT GIFT</span>
@@ -3286,8 +3303,12 @@
       // 記事ごとのページ（article/〜/）がある記事は、そちらを開く（前の #article-〜 の住所から来たときも）
       const articlePage = articleIndex >= 0 ? articlePageUrl(getArticles()[articleIndex]) : '';
       if (articlePage) { window.location.replace(articlePage); return; }
-      const target = itemIndex >= 0 ? 'item' : articleIndex >= 0 ? 'article' : (validPages.includes(pageId) ? pageId : 'top');
+      // 会員さま向けサービスの特設ページ（#service-ローマ字の名前。中身は services.js から作る）
+      const serviceMatch = /^service-([A-Za-z0-9_-]+)$/.exec(String(pageId || ''));
+      const serviceIndex = serviceMatch ? findServiceIndex(serviceMatch[1]) : -1;
+      const target = itemIndex >= 0 ? 'item' : articleIndex >= 0 ? 'article' : serviceIndex >= 0 ? 'service' : (validPages.includes(pageId) ? pageId : 'top');
       if (itemIndex >= 0) renderItemFeature(itemIndex);
+      if (serviceIndex >= 0) renderServiceFeature(serviceIndex);
       if (articleIndex >= 0) renderArticle(articleIndex);
 
       document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
@@ -3299,8 +3320,8 @@
         btn.classList.toggle('active', btn.dataset.page === navPage);
       });
 
-      window.location.hash = (itemIndex >= 0 || articleIndex >= 0) ? pageId : target;
-      updatePageMeta(target, itemIndex >= 0 ? getGiftItems()[itemIndex] : articleIndex >= 0 ? getArticles()[articleIndex] : null);
+      window.location.hash = (itemIndex >= 0 || articleIndex >= 0 || serviceIndex >= 0) ? pageId : target;
+      updatePageMeta(target, itemIndex >= 0 ? getGiftItems()[itemIndex] : articleIndex >= 0 ? getArticles()[articleIndex] : serviceIndex >= 0 ? getServices()[serviceIndex] : null);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -3318,7 +3339,7 @@
     function updatePageMeta(target, entry) {
       let title = DEFAULT_TITLE;
       let desc = DEFAULT_DESCRIPTION;
-      if (entry && (target === 'item' || target === 'article')) {
+      if (entry && (target === 'item' || target === 'article' || target === 'service')) {
         const name = String(entry.name || entry.title || '').trim();
         if (name) title = name + '｜' + SITE_NAME;
         const lead = String(entry.lead || entry.catch || entry.description || '').trim();
@@ -4691,6 +4712,101 @@
 
         ${others.length ? `${featureSubhead('ほかの品物も見る')}
         <div class="feature-others">${others.map(j => giftItemCard(items[j], j, true)).join('')}</div>` : ''}
+      `;
+    }
+
+    // ---- 会員さま向けサービスの特設ページ（services.js）----
+    function getServices() {
+      return Array.isArray(window.CANCER_GIFT_SERVICES) ? window.CANCER_GIFT_SERVICES : [];
+    }
+
+    function findServiceIndex(slug) {
+      return getServices().findIndex(sv => sv && /^[A-Za-z0-9_-]+$/.test(String(sv.id || '')) && String(sv.id) === slug);
+    }
+
+    // 写真は assets/ の中のファイルだけ使う
+    function serviceImage(path) {
+      const p = String(path || '');
+      return /^assets\/(care|items|articles)\/[A-Za-z0-9_.\-]+$/.test(p) ? p : '';
+    }
+
+    function serviceCard(sv) {
+      const img = serviceImage(sv.image);
+      return `<article class="item-card is-link" role="link" tabindex="0" aria-label="${escapeHtml(sv.name)}の特設ページを開く"
+          onclick="navigateTo('service-${escapeHtml(sv.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('service-${escapeHtml(sv.id)}');}">
+          <div class="item-photo">${img ? `<img src="${escapeHtml(img)}" alt="" loading="lazy">` : '<span>Cancer Gift</span>'}</div>
+          <div class="item-body">
+            ${sv.category ? `<div class="item-sponsor">${escapeHtml(sv.category)}</div>` : ''}
+            <h3>${escapeHtml(sv.name)}</h3>
+          </div>
+        </article>`;
+    }
+
+    function renderServiceFeature(i) {
+      const box = document.getElementById('serviceFeature');
+      const list = getServices();
+      const sv = list[i];
+      if (!box || !sv) return;
+      const proposal = sv.status !== 'ready';
+      const img = serviceImage(sv.image);
+      const points = (Array.isArray(sv.points) ? sv.points : []).filter(p => p && (p.title || p.text));
+      const link = safeUrl(sv.link);
+      const others = list.filter((o, j) => j !== i && o && /^[A-Za-z0-9_-]+$/.test(String(o.id || '')));
+
+      box.innerHTML = `
+        <nav class="feature-crumb" aria-label="現在の場所">
+          <a onclick="navigateTo('top')">トップ</a> ／ 会員さま向けサービス ／ ${escapeHtml(sv.name)}
+        </nav>
+
+        ${proposal ? `<p class="service-proposal">こちらは、${escapeHtml(sv.company || sv.name)}さまに掲載のご相談をするための、ページのイメージです。<br>割引の内容は、ご相談のうえで決めさせていただきます。</p>` : ''}
+
+        <div class="feature-hero-photo">${img ? `<img src="${escapeHtml(img)}" alt="">` : '<span>Cancer Gift</span>'}</div>
+
+        <div class="feature-head">
+          <div class="feature-no">Member Service</div>
+          ${sv.category ? `<div class="feature-sponsor">${escapeHtml(sv.category)}</div>` : ''}
+          <h1>${escapeHtml(sv.name)}</h1>
+          <div class="section-line"></div>
+          ${sv.catch ? `<p class="feature-catch">${escapeHtml(sv.catch)}</p>` : ''}
+        </div>
+
+        ${featureSubhead('このサービスについて')}
+        <p class="feature-story">${escapeHtml(sv.description)}</p>
+
+        ${points.length ? `${featureSubhead('おすすめのポイント')}
+        <ol class="feature-points">${points.map((p, n) => `<li>
+            <div class="point-no">${String(n + 1).padStart(2, '0')}</div>
+            ${p.title ? `<h3>${escapeHtml(p.title)}</h3>` : ''}
+            ${p.text ? `<p>${escapeHtml(p.text)}</p>` : ''}
+          </li>`).join('')}</ol>` : ''}
+
+        ${sv.perk ? `${featureSubhead('会員さまの優待')}
+        <div class="service-perk">
+          <div class="feature-brand-en">Member Benefit</div>
+          <p class="service-perk-how">${escapeHtml(sv.perk)}</p>
+          ${sv.perkDetail ? `<dl class="service-perk-detail"><dt>割引の内容</dt><dd>${escapeHtml(sv.perkDetail)}</dd></dl>` : ''}
+        </div>` : ''}
+        ${sv.note ? `<p class="feature-note">${escapeHtml(sv.note)}</p>` : ''}
+
+        ${sv.company ? `${featureSubhead('運営している会社')}
+        <div class="feature-brand">
+          <div class="feature-brand-en">Partner</div>
+          <h3>${escapeHtml(sv.company)}</h3>
+          ${link ? `<a class="btn-pill primary" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">公式サイトを見る</a>
+          <p class="feature-brand-note">新しいタブで、${escapeHtml(sv.company)}のサイトが開きます。</p>` : ''}
+        </div>` : ''}
+
+        <div class="feature-cta">
+          <div class="feature-cta-en">Cancer Gift</div>
+          <h3>無理をせず、頼れるところは頼ってください</h3>
+          <p>体調のよくない日は、予定を変えたり、お休みしたりして大丈夫です。<br>予約の変更やキャンセルの決まりは、先に確かめておくと安心です。</p>
+          <div class="feature-cta-btns">
+            <button class="btn-pill" onclick="navigateTo('top')">Cancer Gift のトップへ</button>
+          </div>
+        </div>
+
+        ${others.length ? `${featureSubhead('ほかのサービスも見る')}
+        <div class="feature-others">${others.map(serviceCard).join('')}</div>` : ''}
       `;
     }
 
