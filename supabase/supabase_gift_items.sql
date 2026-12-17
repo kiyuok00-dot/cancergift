@@ -63,3 +63,6 @@ alter table public.cg_gift_items add constraint cg_gift_items_urls check (
   (page_url = '' or page_url ~* '^https://') and
   (sponsor_url = '' or sponsor_url ~* '^https://')
 );
+
+-- 準備中の品物：false にすると、サイトでは白い幕と「準備中」を重ねて表示し、特設ページへは進まない
+alter table public.cg_gift_items add column if not exists ready boolean not null default true;

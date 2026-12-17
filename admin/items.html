@@ -139,6 +139,7 @@
           </div>
 
           <label class="check-row"><input type="checkbox" id="fVisible" checked /> サイトに表示する</label>
+          <label class="check-row"><input type="checkbox" id="fPending" /> 準備中にする（サイトでは、うっすら白い幕と「準備中」を重ねて表示します）</label>
 
           <div class="form-actions">
             <button class="btn-pill primary" type="button" id="itemSaveBtn">保存する</button>
@@ -202,7 +203,7 @@
             <td>${escapeHtml(it.name)}</td>
             <td>${escapeHtml(it.sponsor)}</td>
             <td class="nowrap">${safeUrl(it.page_url) ? `<a href="${escapeHtml(it.page_url)}" target="_blank" rel="noopener noreferrer">別の場所</a>` : `<a href="${SITE_URL}#item-${escapeHtml(it.id)}" target="_blank" rel="noopener">サイト内</a>`}</td>
-            <td><span class="tag ${it.visible ? 'on' : ''}">${it.visible ? '表示中' : '表示しない'}</span></td>
+            <td><span class="tag ${it.visible ? 'on' : ''}">${it.visible ? '表示中' : '表示しない'}</span>${it.ready === false ? ' <span class="tag">準備中</span>' : ''}</td>
             <td><div class="ops">
               <button class="btn-pill small" type="button" data-act="edit" data-i="${i}">編集</button>
               <button class="btn-pill small" type="button" data-act="up" data-i="${i}" ${i === 0 ? 'disabled' : ''} aria-label="上へ">↑</button>
@@ -277,6 +278,7 @@
         $('fSponsorAbout').value = it ? it.sponsor_about : '';
         $('fNote').value = it ? it.note : '';
         $('fVisible').checked = it ? it.visible : true;
+        $('fPending').checked = it ? it.ready === false : false;
         $('fPhoto').value = '';
         pendingFile = null;
         showPhoto(it && photoSrc(it.image_url));
@@ -345,6 +347,7 @@
           sponsor_about: $('fSponsorAbout').value.trim(),
           note: $('fNote').value.trim(),
           visible: $('fVisible').checked,
+          ready: !$('fPending').checked,
           updated_at: new Date().toISOString()
         };
 

@@ -55,7 +55,7 @@
   <!-- Supabase JS SDK (CDN) -->
   <script src="assets/vendor/supabase-js-2.120.1.js"></script>
   <script src="config.js"></script>
-  <script src="gift-items.js?v=20261217"></script>
+  <script src="gift-items.js?v=20261217b"></script>
   <script src="articles.js?v=20261216f"></script>
   <script src="article/pages.js"></script>
   <style>
@@ -257,6 +257,10 @@
     .item-card.is-link { cursor: pointer; transition: border-color 0.25s ease, box-shadow 0.25s ease; }
     .item-card.is-link:hover { border-color: var(--sky-light); box-shadow: 0 6px 22px rgba(132, 187, 63, 0.12); }
     .item-card.is-link:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+    /* 準備中の品物：うっすら白い幕をかけて「準備中」を重ねる（申込欄の「2027年2月1日スタート」と同じ見た目） */
+    .item-card.is-pending { position: relative; }
+    .item-veil { position: absolute; inset: 0; background: rgba(255, 255, 255, 0.62); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 2; }
+    .item-veil span { background: #fff; border: 1px solid var(--sky-border); padding: 12px 34px; font-size: max(var(--fs-min), calc(16px * var(--fs))); font-weight: 500; color: var(--accent-dark); letter-spacing: 0.12em; }
     .item-body .item-more { display: inline-block; margin-top: 12px; font-size: max(var(--fs-min), calc(12.5px * var(--fs))); color: var(--accent-dark); letter-spacing: 0.08em; border-bottom: 1px solid var(--sky-light); padding-bottom: 1px; }
 
     /* 品物ごとの特設ページ */
@@ -3164,7 +3168,7 @@
               link: r.sponsor_url,
               sponsorAbout: r.sponsor_about,
               note: r.note,
-              ready: true
+              ready: r.ready !== false
             }));
           }
 
@@ -4583,15 +4587,18 @@
       const img = giftItemImage(it.image);
       const pending = it.ready === false;
       const external = !pending && safeUrl(it.pageUrl);
-      return `<article class="item-card is-link" role="link" tabindex="0" aria-label="${escapeHtml(it.name)}の特設ページを開く"
-          onclick="openGiftItem(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGiftItem(${i});}">
+      // 準備中の品物は、白い幕と「準備中」を重ねて、特設ページへは進まないようにする
+      const open = pending ? 'aria-disabled="true"' : `role="link" tabindex="0" aria-label="${escapeHtml(it.name)}の特設ページを開く"
+          onclick="openGiftItem(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGiftItem(${i});}"`;
+      return `<article class="item-card ${pending ? 'is-pending' : 'is-link'}" ${open}>
+          ${pending ? '<div class="item-veil"><span>準備中</span></div>' : ''}
           <div class="item-photo">${img ? `<img src="${escapeHtml(img)}" alt="" loading="lazy"${/\.png$/i.test(img) ? ' class="is-cutout"' : ''}>` : '<span>Cancer Gift</span>'}</div>
           <div class="item-body">
             ${it.sponsor ? `<div class="item-sponsor">協賛：${escapeHtml(it.sponsor)}</div>` : ''}
-            <h3>${escapeHtml(it.name)}${pending ? '<span class="care-badge">準備中</span>' : ''}</h3>
+            <h3>${escapeHtml(it.name)}</h3>
             ${compact ? '' : `<p>${escapeHtml(it.catch || it.description)}</p>
             ${it.note ? `<p class="item-note">${escapeHtml(it.note)}</p>` : ''}
-            <span class="item-more">特設ページを見る${external ? '<span class="visually-hidden">（新しいタブで開きます）</span> ↗' : ''}</span>`}
+            ${pending ? '' : `<span class="item-more">特設ページを見る${external ? '<span class="visually-hidden">（新しいタブで開きます）</span> ↗' : ''}</span>`}`}
           </div>
         </article>`;
     }
