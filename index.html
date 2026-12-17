@@ -352,9 +352,11 @@
     .order-form .consent input { width: auto; margin-top: 5px; }
     .order-form .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     .order-locked { font-size: max(var(--fs-min), calc(13px * var(--fs))); color: var(--text-muted); }
-    /* 受付を始める日のお知らせ（「会員の方専用のサービスです」と同じ見た目） */
-    .order-start { border: 1px solid var(--sky-border); padding: 18px 18px 16px; text-align: center; line-height: 1.9; margin-bottom: 18px; }
-    .order-start .order-start-title { font-size: max(var(--fs-min), calc(15px * var(--fs))); font-weight: 500; color: var(--accent-dark); margin-bottom: 4px; }
+    /* 受付を始める日まで、申込欄にうっすら白い幕をかけてお知らせを重ねる（「会員の方専用のサービスです」と同じ見た目の枠） */
+    #orderFormPanel { position: relative; }
+    .order-veil { position: absolute; inset: 0; background: rgba(255, 255, 255, 0.62); display: flex; justify-content: center; align-items: flex-start; padding: 72px 16px 16px; z-index: 2; }
+    .order-start { background: #fff; border: 1px solid var(--sky-border); padding: 20px 22px 18px; text-align: center; line-height: 1.9; max-width: 440px; width: 100%; }
+    .order-start .order-start-title { font-size: max(var(--fs-min), calc(16px * var(--fs))); font-weight: 500; color: var(--accent-dark); margin-bottom: 4px; }
     .order-start p { font-size: max(var(--fs-min), calc(13px * var(--fs))); color: var(--text-sub); }
     .order-form button:disabled { opacity: 0.45; cursor: not-allowed; }
     .gift-notice {
@@ -4765,11 +4767,16 @@
             ${f.hint ? `<p class="hint">${escapeHtml(f.hint)}</p>` : ''}
           </div>`;
       }).join('');
+      // 2027年2月1日（日本時間）になったら、白い幕は自動で外れる
+      const beforeStart = Date.now() < Date.parse('2027-02-01T00:00:00+09:00');
       box.innerHTML = `
-        <div class="order-start">
-          <p class="order-start-title">2月1日よりスタートします</p>
-          <p><span style="display: inline-block;">応援ギフトのお申し込みは、</span><span style="display: inline-block;">2027年2月1日（月）から受け付けます。</span></p>
-        </div>
+        <div>
+        ${beforeStart ? `<div class="order-veil">
+          <div class="order-start" role="note">
+            <p class="order-start-title">2027年2月1日スタート</p>
+            <p><span style="display: inline-block;">応援ギフトのお申し込みは、</span><span style="display: inline-block;">2027年2月1日（月）から</span><span style="display: inline-block;">受け付けます。</span></p>
+          </div>
+        </div>` : ''}
         <h3 style="font-size: 16px; font-weight: 500; color: var(--accent-dark); margin-bottom: 12px;">${REQUIRE_CODE ? '2. ' : ''}お名前とお届け先を入力してください</h3>
         ${!open ? '<p class="order-locked">ただいま、お届けの受付を準備しています。受付を始めたら、このページでお知らせします。</p>' : ready ? '' : '<p class="order-locked">先に、上の欄で引き換えコードを確認してください。</p>'}
         <form class="order-form" onsubmit="event.preventDefault(); submitOrder();" novalidate>
@@ -4779,7 +4786,8 @@
           <label class="consent"><input type="checkbox" id="order_consent" ${ready ? '' : 'disabled'} />入力した内容は、応援ギフトのお届けと、そのためのご連絡にだけ使われることに同意します。</label>
           <div class="code-msg" id="orderMessage"></div>
           <button class="btn-pill primary" type="submit" id="orderSubmitButton" ${ready ? '' : 'disabled'}>この内容でお届けをお願いする</button>
-        </form>`;
+        </form>
+        </div>`;
     }
 
     function showOrderMessage(text) {
