@@ -149,7 +149,7 @@ window.CANCER_GIFT_ITEMS = [
       }
     ],
     "image": "assets/items/mogans-hakuju.png",
-    "pageUrl": "https://claude.ai/artifact/1TyFoULacqBgLBV5QF8LmB",
+    "pageUrl": "https://cancergift.co/features/mogans-hakuju/",
     "link": "https://mogans.jp/Page/concept.aspx",
     "sponsorAbout": "「人にも自然にも安心で安全な製品を提供したい」という思いから生まれたブランドです。\n\n「10年後も安心して使える。そして 100年後の世界を生きる人と自然が、今よりももっと美しくあるために。」を掲げ、天然の香料を使った製品をつくっています。",
     "note": "一日の終わりのバスタイムに、ほっとひと息つける時間をお届けします。",
