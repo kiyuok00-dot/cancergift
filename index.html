@@ -2154,6 +2154,8 @@
     }
     /* PC だけ、ヘッダーの文字（ロゴの下の説明・メニュー・その下の帯）を大きく・濃くする。ロゴはそのまま */
     @media (min-width: 721px) {
+      /* ロゴはデザインはそのまま、少し大きく・色を濃くしてくっきり見せる */
+      .brand-logo-img { width: 196px; filter: saturate(1.5) brightness(0.82) contrast(1.15); }
       .brand-logo-sub { font-size: 13px; color: var(--text-sub); letter-spacing: 0.08em; margin-top: 4px; }
       .nav-btn { font-size: 16px; color: var(--text-main); padding: 9px 18px; white-space: nowrap; }
       .nav-btn.active { color: var(--accent-dark); }
