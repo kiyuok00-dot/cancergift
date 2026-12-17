@@ -198,6 +198,10 @@
     .item-card.is-link { cursor: pointer; transition: border-color 0.25s ease, box-shadow 0.25s ease; }
     .item-card.is-link:hover { border-color: var(--sky-light); box-shadow: 0 6px 22px rgba(132, 187, 63, 0.12); }
     .item-card.is-link:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+    /* 準備中の品物：うっすら白い幕をかけて「準備中」を重ねる（申込欄の「2027年2月1日スタート」と同じ見た目） */
+    .item-card.is-pending { position: relative; }
+    .item-veil { position: absolute; inset: 0; background: rgba(255, 255, 255, 0.62); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 2; }
+    .item-veil span { background: #fff; border: 1px solid var(--sky-border); padding: 12px 34px; font-size: max(var(--fs-min), calc(16px * var(--fs))); font-weight: 500; color: var(--accent-dark); letter-spacing: 0.12em; }
     .item-body .item-more { display: inline-block; margin-top: 12px; font-size: max(var(--fs-min), calc(12.5px * var(--fs))); color: var(--accent-dark); letter-spacing: 0.08em; border-bottom: 1px solid var(--sky-light); padding-bottom: 1px; }
 
     /* 品物ごとの特設ページ */
