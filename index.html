@@ -349,6 +349,10 @@
     .order-form .consent input { width: auto; margin-top: 5px; }
     .order-form .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     .order-locked { font-size: 13px; color: var(--text-muted); }
+    /* 受付を始める日のお知らせ（「会員の方専用のサービスです」と同じ見た目） */
+    .order-start { border: 1px solid var(--sky-border); padding: 18px 18px 16px; text-align: center; line-height: 1.9; margin-bottom: 18px; }
+    .order-start .order-start-title { font-size: 15px; font-weight: 500; color: var(--accent-dark); margin-bottom: 4px; }
+    .order-start p { font-size: 13px; color: var(--text-sub); }
     .order-form button:disabled { opacity: 0.45; cursor: not-allowed; }
     .gift-notice {
       position: relative;
@@ -4721,6 +4725,10 @@
           </div>`;
       }).join('');
       box.innerHTML = `
+        <div class="order-start">
+          <p class="order-start-title">2月1日よりスタートします</p>
+          <p><span style="display: inline-block;">応援ギフトのお申し込みは、</span><span style="display: inline-block;">2027年2月1日（月）から受け付けます。</span></p>
+        </div>
         <h3 style="font-size: 16px; font-weight: 500; color: var(--accent-dark); margin-bottom: 12px;">${REQUIRE_CODE ? '2. ' : ''}お名前とお届け先を入力してください</h3>
         ${!open ? '<p class="order-locked">ただいま、お届けの受付を準備しています。受付を始めたら、このページでお知らせします。</p>' : ready ? '' : '<p class="order-locked">先に、上の欄で引き換えコードを確認してください。</p>'}
         <form class="order-form" onsubmit="event.preventDefault(); submitOrder();" novalidate>
