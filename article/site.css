@@ -6,7 +6,7 @@
       --sky-pale: #F5FAEC;
       --sky-border: #DCEBC3;
       --white: #FFFFFF;
-      --text-main: #3E4A3C;
+      --text-main: #4C5848;
       --text-sub: #687563;
       --text-muted: #8E9888;
       --accent-dark: #557F28;
@@ -2108,24 +2108,25 @@
         padding: 10px 18px;
       }
     }
-    /* PC だけ、サイト全体の文字をひとまわり大きく・濃く・はっきりさせる（携帯はそのまま） */
+    /* PC だけ、サイト全体の文字をひとまわり大きく・はっきりさせる（携帯はそのまま）。
+       色は MOGANS 特設ページと同じグリーングレーにして、黒々しくならないようにする */
     @media (min-width: 721px) {
       :root {
         --fs: 1.35;
         --fs-min: 15px;
         /* PC 用に個別に決めた大きさも、さらにひとまわり大きく */
         --fs-pc: 1.12;
-        --text-main: #2F3A2D;
-        --text-sub: #4C5848;
-        --text-muted: #6A7465;
+        --text-main: #4C5848;
+        --text-sub: #687563;
+        --text-muted: #7F8A79;
       }
-      body { font-weight: 500; }
-      h1, h2, h3, h4 { font-weight: 700 !important; }
-      strong, b { font-weight: 700; color: var(--text-main); }
-      .nav-btn, .btn-pill, .card-tag, .article-more { font-weight: 600; }
+      body { font-weight: 400; }
+      h1, h2, h3, h4 { font-weight: 600 !important; }
+      strong, b { font-weight: 600; color: var(--text-main); }
+      .nav-btn, .btn-pill, .card-tag, .article-more { font-weight: 500; }
     }
 
-    /* PC だけ、ヘッダーの文字（ロゴの下の説明・メニュー・その下の帯）を大きく・濃くする。ロゴはそのまま */
+    /* PC だけ、ヘッダーの文字（ロゴの下の説明・メニュー・その下の帯）を大きくする。色はグリーングレー。ロゴはそのまま */
     @media (min-width: 721px) {
       /* ロゴはデザインはそのまま、少し大きく・色を濃くしてくっきり見せる */
       .brand-logo-img { width: 196px; filter: saturate(1.5) brightness(0.82) contrast(1.15); }
