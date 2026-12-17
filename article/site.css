@@ -2147,6 +2147,11 @@
       #page-top .benefit-stack > .card > .care-blobs { max-width: 700px; }
     }
 
+    /* 携帯だけ、フッターの背景をうすい緑にする（PC は下で濃い緑） */
+    @media (max-width: 720px) {
+      footer { background: #EEF6E1; }
+    }
+
     /* PC だけ、フッターの背景を緑にして文字を白にする（携帯はそのまま） */
     @media (min-width: 721px) {
       footer { background: #64922F; border-top-color: #64922F; font-size: calc(14px * var(--fs-pc)); color: #FFFFFF; padding: 56px 36px 52px; }
