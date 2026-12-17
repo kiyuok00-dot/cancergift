@@ -290,6 +290,10 @@
     .order-form .consent input { width: auto; margin-top: 5px; }
     .order-form .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     .order-locked { font-size: 13px; color: var(--text-muted); }
+    /* 受付を始める日のお知らせ（「会員の方専用のサービスです」と同じ見た目） */
+    .order-start { border: 1px solid var(--sky-border); padding: 18px 18px 16px; text-align: center; line-height: 1.9; margin-bottom: 18px; }
+    .order-start .order-start-title { font-size: 15px; font-weight: 500; color: var(--accent-dark); margin-bottom: 4px; }
+    .order-start p { font-size: 13px; color: var(--text-sub); }
     .order-form button:disabled { opacity: 0.45; cursor: not-allowed; }
     .gift-notice {
       position: relative;
