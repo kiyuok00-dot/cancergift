@@ -51,7 +51,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- Supabase JS SDK (CDN) -->
   <script src="assets/vendor/supabase-js-2.120.1.js"></script>
   <script src="config.js"></script>
@@ -77,6 +77,7 @@
       /* 文字の大きさの倍率（PC だけ大きくする。携帯は 1 倍のまま） */
       --fs: 1;
       --fs-min: 0px;
+      --fs-pc: 1;
     }
 
     * {
@@ -84,6 +85,9 @@
       margin: 0;
       padding: 0;
     }
+
+    /* 太字は 600（携帯の見た目を今までどおりに保つ。PC は下で 700 にする） */
+    strong, b { font-weight: 600; }
 
     body {
       font-family: var(--font-sans);
@@ -2170,32 +2174,35 @@
     /* PC だけ、サイト全体の文字をひとまわり大きく・濃く・はっきりさせる（携帯はそのまま） */
     @media (min-width: 721px) {
       :root {
-        --fs: 1.2;
-        --fs-min: 14px;
+        --fs: 1.35;
+        --fs-min: 15px;
+        /* PC 用に個別に決めた大きさも、さらにひとまわり大きく */
+        --fs-pc: 1.12;
         --text-main: #2F3A2D;
         --text-sub: #4C5848;
         --text-muted: #6A7465;
       }
       body { font-weight: 500; }
-      h1, h2, h3, h4 { font-weight: 600 !important; }
-      strong, b { font-weight: 600; color: var(--text-main); }
+      h1, h2, h3, h4 { font-weight: 700 !important; }
+      strong, b { font-weight: 700; color: var(--text-main); }
+      .nav-btn, .btn-pill, .card-tag, .article-more { font-weight: 600; }
     }
 
     /* PC だけ、ヘッダーの文字（ロゴの下の説明・メニュー・その下の帯）を大きく・濃くする。ロゴはそのまま */
     @media (min-width: 721px) {
       /* ロゴはデザインはそのまま、少し大きく・色を濃くしてくっきり見せる */
       .brand-logo-img { width: 196px; filter: saturate(1.5) brightness(0.82) contrast(1.15); }
-      .brand-logo-sub { font-size: 13px; color: var(--text-sub); letter-spacing: 0.08em; margin-top: 4px; }
-      .nav-btn { font-size: 16px; color: var(--text-main); padding: 9px 18px; white-space: nowrap; }
+      .brand-logo-sub { font-size: calc(13px * var(--fs-pc)); color: var(--text-sub); letter-spacing: 0.08em; margin-top: 4px; }
+      .nav-btn { font-size: calc(16px * var(--fs-pc)); color: var(--text-main); padding: 9px 18px; white-space: nowrap; }
       .nav-btn.active { color: var(--accent-dark); }
-      .status-badge-bar { font-size: 14px; color: var(--text-main); }
-      .status-badge-bar .point-pill { font-size: 14px; }
+      .status-badge-bar { font-size: calc(14px * var(--fs-pc)); color: var(--text-main); }
+      .status-badge-bar .point-pill { font-size: calc(14px * var(--fs-pc)); }
     }
     /* 画面が少しせまい PC では、メニューが折り返さないよう少し詰め、入らなければロゴの下に並べる */
     @media (min-width: 721px) and (max-width: 1199px) {
       header { flex-wrap: wrap; row-gap: 10px; }
       .nav-links { gap: 2px; flex-wrap: wrap; }
-      .nav-btn { font-size: 15px; padding: 8px 12px; }
+      .nav-btn { font-size: calc(15px * var(--fs-pc)); padding: 8px 12px; }
     }
 
     /* PC のトップ：6つの丸を並べる場所を広げて、丸を大きくする */
@@ -2205,57 +2212,57 @@
 
     /* PC だけ、フッターの背景を緑にして文字を白にする（携帯はそのまま） */
     @media (min-width: 721px) {
-      footer { background: #64922F; border-top-color: #64922F; font-size: 14px; color: #FFFFFF; padding: 56px 36px 52px; }
-      .footer-links a { font-size: 15.5px; color: #FFFFFF; font-weight: 500; }
+      footer { background: #64922F; border-top-color: #64922F; font-size: calc(14px * var(--fs-pc)); color: #FFFFFF; padding: 56px 36px 52px; }
+      .footer-links a { font-size: calc(15.5px * var(--fs-pc)); color: #FFFFFF; font-weight: 500; }
       .footer-links a:hover { color: #FFFFFF; text-decoration: underline; }
       /* 3段に並べる：1段目 メニュー、2段目 Cancer Gift のひとこと、3段目 個人情報のお知らせ */
       .footer-links { margin-bottom: 26px; gap: 14px 32px; }
       .footer-copy > span { display: block; }
       .footer-copy .footer-sep { display: none; }
-      .footer-brand { font-size: 15px; color: #FFFFFF; margin-bottom: 10px; }
-      .footer-privacy { font-size: 13.5px; color: rgba(255, 255, 255, 0.92); }
+      .footer-brand { font-size: calc(15px * var(--fs-pc)); color: #FFFFFF; margin-bottom: 10px; }
+      .footer-privacy { font-size: calc(13.5px * var(--fs-pc)); color: rgba(255, 255, 255, 0.92); }
     }
 
     /* PC のトップページだけ、文字を大きく・濃くして読みやすくする（携帯・ほかのページはそのまま） */
     @media (min-width: 721px) {
       #page-top .hero-box { padding: 56px 32px; background: #EEF6E1; }
-      #page-top .hero-subtitle { font-size: 19px; color: var(--text-main); letter-spacing: 0.1em; }
-      #page-top .hero-lead { max-width: 920px; font-size: 21px; line-height: 2; color: var(--text-main); }
-      #page-top .hero-actions .btn-pill { padding: 16px 44px; font-size: 17.5px; }
-      #page-top .intro-movie-note { font-size: 14px; color: var(--text-sub); }
+      #page-top .hero-subtitle { font-size: calc(19px * var(--fs-pc)); color: var(--text-main); letter-spacing: 0.1em; }
+      #page-top .hero-lead { max-width: 920px; font-size: calc(21px * var(--fs-pc)); line-height: 2; color: var(--text-main); }
+      #page-top .hero-actions .btn-pill { padding: 16px 44px; font-size: calc(17.5px * var(--fs-pc)); }
+      #page-top .intro-movie-note { font-size: calc(14px * var(--fs-pc)); color: var(--text-sub); }
 
-      #page-top .section-en { font-size: 34px; }
-      #page-top .section-jp { font-size: 18px; color: var(--text-main); }
-      #page-top .section-subhead-jp { font-size: 24px; }
-      #page-top .section-subhead-lead { font-size: 16.5px; color: var(--text-main); }
+      #page-top .section-en { font-size: calc(34px * var(--fs-pc)); }
+      #page-top .section-jp { font-size: calc(18px * var(--fs-pc)); color: var(--text-main); }
+      #page-top .section-subhead-jp { font-size: calc(24px * var(--fs-pc)); }
+      #page-top .section-subhead-lead { font-size: calc(16.5px * var(--fs-pc)); color: var(--text-main); }
 
-      #page-top .card-tag { font-size: 13px; }
-      #page-top .card h3 { font-size: 20px; }
-      #page-top .card p { font-size: 17px; color: var(--text-main); }
-      #page-top .card p.care-blobs-note { font-size: 13.5px; color: var(--text-sub); }
+      #page-top .card-tag { font-size: calc(13px * var(--fs-pc)); }
+      #page-top .card h3 { font-size: calc(20px * var(--fs-pc)); }
+      #page-top .card p { font-size: calc(17px * var(--fs-pc)); color: var(--text-main); }
+      #page-top .card p.care-blobs-note { font-size: calc(13.5px * var(--fs-pc)); color: var(--text-sub); }
 
       /* 6つの丸：丸を大きくして、中の文字も大きく・濃く（写真の丸は文字の下を明るくする） */
       #page-top .care-blob { padding: 12% 9%; gap: 6px; color: #2E2A40; }
-      #page-top .care-blob .tile-en { font-size: 30px; }
-      #page-top .care-blob .tile-jp { font-size: 16px; font-weight: 500; line-height: 1.5; text-wrap: balance; }
-      #page-top .care-blob .tile-sub { font-size: 13.5px; line-height: 1.6; opacity: 1; text-wrap: balance; }
+      #page-top .care-blob .tile-en { font-size: calc(30px * var(--fs-pc)); }
+      #page-top .care-blob .tile-jp { font-size: calc(16px * var(--fs-pc)); font-weight: 500; line-height: 1.5; text-wrap: balance; }
+      #page-top .care-blob .tile-sub { font-size: calc(13.5px * var(--fs-pc)); line-height: 1.6; opacity: 1; text-wrap: balance; }
       #page-top .care-blob.on-photo { text-shadow: 0 0 12px #fff, 0 0 4px #fff, 0 0 2px #fff; }
       #page-top .care-blob.on-photo .blob-shape { box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.45), 0 10px 26px rgba(62, 74, 60, 0.10); }
 
       /* 相談窓口のタイル：文字を大きく・濃く */
       #page-top .care-tile { gap: 6px; }
-      #page-top .care-tile .tile-en { font-size: 23px; }
-      #page-top .care-tile .tile-jp { font-size: 15px; font-weight: 500; opacity: 1; }
-      #page-top .care-tile .tile-note { font-size: 17px; font-weight: 700; margin-top: 6px; }
+      #page-top .care-tile .tile-en { font-size: calc(23px * var(--fs-pc)); }
+      #page-top .care-tile .tile-jp { font-size: calc(15px * var(--fs-pc)); font-weight: 500; opacity: 1; }
+      #page-top .care-tile .tile-note { font-size: calc(17px * var(--fs-pc)); font-weight: 700; margin-top: 6px; }
 
 
-      #page-top .article-intro { font-size: 16px; color: var(--text-main); }
-      #page-top .article-card summary h3 { font-size: 18px; }
-      #page-top .article-card summary p { font-size: 15px; color: var(--text-main); }
-      #page-top .article-more { font-size: 14px; }
-      #page-top .article-body { font-size: 16px; }
-      #page-top .article-source { font-size: 13.5px; }
-      #page-top .article-note { font-size: 14.5px; color: var(--text-main); }
+      #page-top .article-intro { font-size: calc(16px * var(--fs-pc)); color: var(--text-main); }
+      #page-top .article-card summary h3 { font-size: calc(18px * var(--fs-pc)); }
+      #page-top .article-card summary p { font-size: calc(15px * var(--fs-pc)); color: var(--text-main); }
+      #page-top .article-more { font-size: calc(14px * var(--fs-pc)); }
+      #page-top .article-body { font-size: calc(16px * var(--fs-pc)); }
+      #page-top .article-source { font-size: calc(13.5px * var(--fs-pc)); }
+      #page-top .article-note { font-size: calc(14.5px * var(--fs-pc)); color: var(--text-main); }
     }
   </style>
 </head>
