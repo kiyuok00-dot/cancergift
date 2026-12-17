@@ -2264,11 +2264,8 @@
       </nav>
     </header>
 
-    <!-- Active Employee & Sync Bar -->
+    <!-- 応援ギフトの状態を出す帯（データベースの接続状態は利用者には関係ないので出さない） -->
     <div class="status-badge-bar">
-      <div>
-        <span id="dbStatusText" style="color: var(--accent-dark);">● 接続確認中...</span>
-      </div>
       <div>
         応援ギフト：<span class="point-pill" id="codeStatusText">お届け前</span>
       </div>
@@ -3005,7 +3002,6 @@
     // 2. データ同期（Supabase優先 / 未設定時は自動ローカル保存）
     // =========================================================
     async function initData() {
-      const statusEl = document.getElementById('dbStatusText');
       if (supabaseClient) {
         try {
           // スマホの回線などでデータベースの返事が遅いときは、8秒で待つのをやめて手元の内容を出す
@@ -3068,16 +3064,13 @@
         }
       }
 
-      if (isSupabaseConnected) {
-        statusEl.textContent = '● Supabase DB 同期中';
-      } else {
+      if (!isSupabaseConnected) {
         const parsed = await loadLocalState();
         if (parsed) {
           faqs = parsed.faqs || faqs;
           hrContact = parsed.hrContact || hrContact;
           if (Array.isArray(parsed.housework)) housework = parsed.housework;
         }
-        statusEl.textContent = '● スタンドアロン稼働中（ANON_KEY設定でDB永続化）';
       }
 
       renderAll();
