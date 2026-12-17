@@ -293,9 +293,11 @@
     .order-form .consent input { width: auto; margin-top: 5px; }
     .order-form .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     .order-locked { font-size: max(var(--fs-min), calc(13px * var(--fs))); color: var(--text-muted); }
-    /* 受付を始める日のお知らせ（「会員の方専用のサービスです」と同じ見た目） */
-    .order-start { border: 1px solid var(--sky-border); padding: 18px 18px 16px; text-align: center; line-height: 1.9; margin-bottom: 18px; }
-    .order-start .order-start-title { font-size: max(var(--fs-min), calc(15px * var(--fs))); font-weight: 500; color: var(--accent-dark); margin-bottom: 4px; }
+    /* 受付を始める日まで、申込欄にうっすら白い幕をかけてお知らせを重ねる（「会員の方専用のサービスです」と同じ見た目の枠） */
+    #orderFormPanel { position: relative; }
+    .order-veil { position: absolute; inset: 0; background: rgba(255, 255, 255, 0.62); display: flex; justify-content: center; align-items: flex-start; padding: 72px 16px 16px; z-index: 2; }
+    .order-start { background: #fff; border: 1px solid var(--sky-border); padding: 20px 22px 18px; text-align: center; line-height: 1.9; max-width: 440px; width: 100%; }
+    .order-start .order-start-title { font-size: max(var(--fs-min), calc(16px * var(--fs))); font-weight: 500; color: var(--accent-dark); margin-bottom: 4px; }
     .order-start p { font-size: max(var(--fs-min), calc(13px * var(--fs))); color: var(--text-sub); }
     .order-form button:disabled { opacity: 0.45; cursor: not-allowed; }
     .gift-notice {
