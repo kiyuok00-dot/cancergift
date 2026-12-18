@@ -114,7 +114,7 @@
     .side-rail { display: none; }
     @media (min-width: 1200px) {
       body { padding: 0 96px; }
-      .side-rail { display: block; position: fixed; top: 0; bottom: 0; width: 96px; z-index: 150; background: #F5F6F1; }
+      .side-rail { display: block; position: fixed; top: 0; bottom: 0; width: 96px; z-index: 150; background: #F9FAF6; }
       .side-rail.left { left: 0; }
       .side-rail.right { right: 0; }
     }
@@ -1138,12 +1138,12 @@
     .tile-hl-ganjoho { background: linear-gradient(160deg, #F7F0E4 0%, #ECDFCB 100%); color: #54473A; }
     /* PC だけ：相談窓口のタイル：植物や石を思わせる、くすんだやさしい色（アイボリー・セージ・ミスト・クレイ・ライラック・ストーン） */
     @media (min-width: 721px) {
-      .tile-hl-ganjoho { background: linear-gradient(160deg, #F7F5EF 0%, #ECE8DE 100%); color: #4A4740; }
-      .tile-hl-cisc { background: linear-gradient(160deg, #F1F4EC 0%, #E2E9D9 100%); color: #434A3D; }
-      .tile-hl-kokoro { background: linear-gradient(160deg, #F0F4F3 0%, #DFE8E7 100%); color: #3F4A4A; }
-      .tile-hl-yorisoi { background: linear-gradient(160deg, #F6F0EC 0%, #EBDFD8 100%); color: #4D4340; }
-      .tile-hl-inochi { background: linear-gradient(160deg, #F3F1F5 0%, #E5E1EA 100%); color: #46434E; }
-      .tile-hl-roudou { background: linear-gradient(160deg, #F4F2EE 0%, #E6E2DA 100%); color: #48453F; }
+      .tile-hl-ganjoho { background: linear-gradient(160deg, #FBFAF4 0%, #F6F2E9 100%); color: #4A4740; }
+      .tile-hl-cisc { background: linear-gradient(160deg, #F7FAF2 0%, #EEF4E6 100%); color: #434A3D; }
+      .tile-hl-kokoro { background: linear-gradient(160deg, #F5F9F8 0%, #EAF3F2 100%); color: #3F4A4A; }
+      .tile-hl-yorisoi { background: linear-gradient(160deg, #FBF6F2 0%, #F6EBE5 100%); color: #4D4340; }
+      .tile-hl-inochi { background: linear-gradient(160deg, #F8F6FA 0%, #EFECF4 100%); color: #46434E; }
+      .tile-hl-roudou { background: linear-gradient(160deg, #F9F7F4 0%, #F2EEE7 100%); color: #48453F; }
       [class*="tile-hl-"] { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7); }
     }
 
@@ -2236,34 +2236,34 @@
     @media (min-width: 721px) {
       /* PC の色合い：THREE のような、くすみのある落ち着いたセージ・アイボリー・ストーン系にそろえる */
       :root {
-        --sky: #8CA27A;
-        --sky-light: #C2CEB4;
-        --sky-pale: #F3F5EE;
-        --sky-border: #DCE2D2;
-        --accent-dark: #5E7150;
-        --gift-blue: #9DBFC2;
+        --sky: #93B67A;
+        --sky-light: #CCDDBB;
+        --sky-pale: #F8FAF4;
+        --sky-border: #EBF0E2;
+        --accent-dark: #5C7A45;
+        --gift-blue: #A6D0D4;
       }
       /* フッター：濃い緑をやめ、上の薄いグリーンから続く、落ち着いたセージ色にする */
-      footer { background: linear-gradient(180deg, #E9EDE3 0%, #DEE4D6 100%); border-top: none; font-size: calc(14px * var(--fs-pc)); color: #4E5A47; padding: 56px 36px 52px; }
-      .footer-links a { font-size: calc(15.5px * var(--fs-pc)); color: #4E5A47; font-weight: 500; letter-spacing: 0.1em; }
+      footer { background: linear-gradient(180deg, #F2F6ED 0%, #ECF1E4 100%); border-top: none; font-size: calc(14px * var(--fs-pc)); color: #4F6146; padding: 56px 36px 52px; }
+      .footer-links a { font-size: calc(15.5px * var(--fs-pc)); color: #4F6146; font-weight: 500; letter-spacing: 0.1em; }
       .footer-links a:hover { color: var(--accent-dark); text-decoration: underline; }
       /* 3段に並べる：1段目 メニュー、2段目 Cancer Gift のひとこと、3段目 個人情報のお知らせ */
       .footer-links { margin-bottom: 26px; gap: 14px 32px; }
       .footer-copy > span { display: block; }
       .footer-copy .footer-sep { display: none; }
-      .footer-brand { font-size: calc(15px * var(--fs-pc)); color: #4E5A47; margin-bottom: 10px; font-family: var(--font-serif); letter-spacing: 0.12em; }
+      .footer-brand { font-size: calc(15px * var(--fs-pc)); color: #4F6146; margin-bottom: 10px; font-family: var(--font-serif); letter-spacing: 0.12em; }
       .footer-privacy { font-size: calc(13.5px * var(--fs-pc)); color: #6C7765; }
     }
 
     /* PC のトップページだけ、文字を大きく・濃くして読みやすくする（携帯・ほかのページはそのまま） */
     @media (min-width: 721px) {
       /* 動画の下から紹介の枠までを、端から端まで続く薄緑の帯にする（上の「応援ギフト」の帯とそろえる） */
-      #page-top .hero-video { margin-bottom: 0; background: #ECEFE5; }
+      #page-top .hero-video { margin-bottom: 0; background: #F4F7EE; }
       #page-top .hero-video .intro-movie-note { margin-top: 0; padding: 18px 16px 0; }
-      #page-top .hero-box { margin: 0 -36px; width: calc(100% + 72px); padding: 44px 32px 64px; background: #ECEFE5; border: none; }
+      #page-top .hero-box { margin: 0 -36px; width: calc(100% + 72px); padding: 44px 32px 64px; background: #F4F7EE; border: none; }
       #page-top .hero-box::before { display: none; }
       /* そのすぐ下の「ご利用の流れ」は、薄緑から白へゆっくり変わる帯にして、急に白くならないようにする */
-      #page-top .how-band { margin: 0 -36px 24px; padding: 8px 36px 88px; background: linear-gradient(180deg, #ECEFE5 0%, #F1F3EC 60%, #F5F6F1 100%); }
+      #page-top .how-band { margin: 0 -36px 24px; padding: 8px 36px 88px; background: linear-gradient(180deg, #F4F7EE 0%, #F7F9F3 60%, #F9FAF6 100%); }
       #page-top .how-band .section-head { padding-top: 40px; }
       #page-top .how-band .step-grid { margin-bottom: 0; }
       #page-top .how-band .step-grid .card { background: #FFFFFF; box-shadow: 0 8px 26px rgba(132, 187, 63, 0.10); }
@@ -2285,15 +2285,15 @@
       /* 帯：白と淡い色をかわりばんこに。色は平らに塗り、境目に細い線 */
       #page-top .top-band { margin: 0 -36px; padding: 40px max(36px, calc((100% - 1240px) / 2)) 104px; }
       /* 全体を薄いグリーンでまとめ、帯ごとに色味を少しずつ変えてグラデーションでつなぐ */
-      main { background: #F5F6F1; }
-      .page-frame { background-color: #F5F6F1; }
+      main { background: #F9FAF6; }
+      .page-frame { background-color: #F9FAF6; }
       /* 上の部分は線を入れず、左右の帯・ロゴとメニュー・「応援ギフト」の帯をすべて同じ色でつなげる */
-      body { background-color: #F5F6F1; }
-      header { background: #F5F6F1; border-bottom: none; }
-      .status-badge-bar { background-color: #F5F6F1; border-bottom: none; }
-      #page-top .band-sky { background: linear-gradient(180deg, #F5F6F1 0%, #E8ECE1 30%, #E4E9DD 70%, #F5F6F1 100%); }
-      #page-top .band-white { background: linear-gradient(180deg, #F5F6F1 0%, #EEF1EB 50%, #F5F6F1 100%); }
-      #page-top .band-cream { background: linear-gradient(180deg, #F5F6F1 0%, #F0EEE6 30%, #ECE9E0 70%, #F5F6F1 100%); }
+      body { background-color: #F9FAF6; }
+      header { background: #F9FAF6; border-bottom: none; }
+      .status-badge-bar { background-color: #F9FAF6; border-bottom: none; }
+      #page-top .band-sky { background: linear-gradient(180deg, #F9FAF6 0%, #F2F5EB 30%, #EFF4E9 70%, #F9FAF6 100%); }
+      #page-top .band-white { background: linear-gradient(180deg, #F9FAF6 0%, #F5F8F2 50%, #F9FAF6 100%); }
+      #page-top .band-cream { background: linear-gradient(180deg, #F9FAF6 0%, #F7F6EF 30%, #F5F3EB 70%, #F9FAF6 100%); }
       /* 「整える」「日常・家事の補助」「相談できる窓口」の大きな枠は、周りと同じ色にして境目をなくす */
       #page-top .benefit-stack > .card { background: transparent; border: none; box-shadow: none; }
       #page-top .care-blobs { background: transparent; border-top: none; }
@@ -2306,7 +2306,7 @@
       #page-top .is-editorial > .article-intro { grid-column: 2; padding-top: 72px; margin-bottom: 28px; line-height: 2.1; }
       #page-top .is-editorial > .article-list { grid-column: 2; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 0; }
       /* いちばん下の「相談できる窓口」は薄緑にして、そのまま緑のフッターへつなげる */
-      #page-top .band-green { margin-bottom: -72px; padding-bottom: 96px; background: linear-gradient(180deg, #F5F6F1 0%, #F0F2EC 40%, #E9EDE3 100%); }
+      #page-top .band-green { margin-bottom: -72px; padding-bottom: 96px; background: linear-gradient(180deg, #F9FAF6 0%, #F6F8F3 40%, #F2F6ED 100%); }
       #page-top .hero-subtitle { font-size: calc(19px * var(--fs-pc)); color: var(--text-main); letter-spacing: 0.1em; }
       #page-top .hero-lead { max-width: 920px; font-size: calc(21px * var(--fs-pc)); line-height: 2; color: var(--text-main); }
       #page-top .hero-actions .btn-pill { padding: 16px 44px; font-size: calc(17.5px * var(--fs-pc)); }
