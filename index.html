@@ -114,9 +114,9 @@
     .side-rail { display: none; }
     @media (min-width: 1200px) {
       body { padding: 0 56px; }
-      .side-rail { display: block; position: fixed; top: 0; bottom: 0; width: 56px; z-index: 150; background: #F8F8F7; }
-      .side-rail.left { left: 0; border-right: 1px solid #EFEFED; }
-      .side-rail.right { right: 0; border-left: 1px solid #EFEFED; }
+      .side-rail { display: block; position: fixed; top: 0; bottom: 0; width: 56px; z-index: 150; background: #F1F7E7; }
+      .side-rail.left { left: 0; border-right: 1px solid #E2EDD2; }
+      .side-rail.right { right: 0; border-left: 1px solid #E2EDD2; }
     }
 
     /* Header */
@@ -2243,7 +2243,7 @@
       #page-top .hero-box { margin: 0 -36px; width: calc(100% + 72px); padding: 44px 32px 64px; background: #EEF6E1; border: none; }
       #page-top .hero-box::before { display: none; }
       /* そのすぐ下の「ご利用の流れ」は、薄緑から白へゆっくり変わる帯にして、急に白くならないようにする */
-      #page-top .how-band { margin: 0 -36px 24px; padding: 8px 36px 88px; background: linear-gradient(180deg, #EEF6E1 0%, #F5FAEC 45%, #FFFFFF 100%); }
+      #page-top .how-band { margin: 0 -36px 24px; padding: 8px 36px 88px; background: linear-gradient(180deg, #EEF6E1 0%, #F4F9EC 60%, #F7FAF1 100%); }
       #page-top .how-band .section-head { padding-top: 40px; }
       #page-top .how-band .step-grid { margin-bottom: 0; }
       #page-top .how-band .step-grid .card { background: #FFFFFF; box-shadow: 0 8px 26px rgba(132, 187, 63, 0.10); }
@@ -2264,9 +2264,12 @@
       #page-top .article-card summary h3 { font-family: var(--font-serif); font-weight: 500; letter-spacing: 0.06em; line-height: 1.7; }
       /* 帯：白と淡い色をかわりばんこに。色は平らに塗り、境目に細い線 */
       #page-top .top-band { margin: 0 -36px; padding: 40px max(36px, calc((100% - 1240px) / 2)) 104px; }
-      #page-top .band-white { background: #FFFFFF; }
-      #page-top .band-sky { background: #F1F7F7; border-top: 1px solid #E1EDEE; border-bottom: 1px solid #E1EDEE; }
-      #page-top .band-cream { background: #FAF7EC; border-top: 1px solid #EFE9D2; border-bottom: 1px solid #EFE9D2; }
+      /* 全体を薄いグリーンでまとめ、帯ごとに色味を少しずつ変えてグラデーションでつなぐ */
+      main { background: #F7FAF1; }
+      #page-top .band-sky { background: linear-gradient(180deg, #F7FAF1 0%, #E9F3DD 30%, #E6F1DA 70%, #F7FAF1 100%); }
+      #page-top .band-white { background: linear-gradient(180deg, #F7FAF1 0%, #F1F7EA 50%, #F7FAF1 100%); }
+      #page-top .band-cream { background: linear-gradient(180deg, #F7FAF1 0%, #F2F6E0 30%, #EFF4DB 70%, #F7FAF1 100%); }
+      #page-top .benefit-stack > .card, #page-top .care-blobs { background: #FFFFFF; }
       /* コラムの帯は、左に見出し・右に本文の2段組みにする（見出しはスクロールしても残る） */
       #page-top .top-band.is-editorial { display: grid; grid-template-columns: 300px 1fr; column-gap: 72px; align-items: start; }
       #page-top .is-editorial > .section-head { grid-column: 1; grid-row: 1 / span 2; text-align: left; position: sticky; top: 140px; margin-bottom: 0; }
@@ -2276,7 +2279,7 @@
       #page-top .is-editorial > .article-intro { grid-column: 2; padding-top: 72px; margin-bottom: 28px; line-height: 2.1; }
       #page-top .is-editorial > .article-list { grid-column: 2; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 0; }
       /* いちばん下の「相談できる窓口」は薄緑にして、そのまま緑のフッターへつなげる */
-      #page-top .band-green { margin-bottom: -72px; padding-bottom: 96px; background: #EEF6E1; border-top: 1px solid #DDEBC8; }
+      #page-top .band-green { margin-bottom: -72px; padding-bottom: 96px; background: linear-gradient(180deg, #F7FAF1 0%, #EAF4DC 35%, #E2EFD0 100%); }
       #page-top .hero-subtitle { font-size: calc(19px * var(--fs-pc)); color: var(--text-main); letter-spacing: 0.1em; }
       #page-top .hero-lead { max-width: 920px; font-size: calc(21px * var(--fs-pc)); line-height: 2; color: var(--text-main); }
       #page-top .hero-actions .btn-pill { padding: 16px 44px; font-size: calc(17.5px * var(--fs-pc)); }
