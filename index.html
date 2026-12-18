@@ -114,9 +114,9 @@
     .side-rail { display: none; }
     @media (min-width: 1200px) {
       body { padding: 0 96px; }
-      .side-rail { display: block; position: fixed; top: 0; bottom: 0; width: 96px; z-index: 150; background: #F1F7E7; }
-      .side-rail.left { left: 0; border-right: 1px solid #E2EDD2; }
-      .side-rail.right { right: 0; border-left: 1px solid #E2EDD2; }
+      .side-rail { display: block; position: fixed; top: 0; bottom: 0; width: 96px; z-index: 150; background: #F7FAF1; }
+      .side-rail.left { left: 0; }
+      .side-rail.right { right: 0; }
     }
 
     /* Header */
@@ -2267,7 +2267,10 @@
       /* 全体を薄いグリーンでまとめ、帯ごとに色味を少しずつ変えてグラデーションでつなぐ */
       main { background: #F7FAF1; }
       .page-frame { background-color: #F7FAF1; }
-      header { background: rgba(247, 250, 241, 0.96); }
+      /* 上の部分は線を入れず、左右の帯・ロゴとメニュー・「応援ギフト」の帯をすべて同じ色でつなげる */
+      body { background-color: #F7FAF1; }
+      header { background: #F7FAF1; border-bottom: none; }
+      .status-badge-bar { background-color: #F7FAF1; border-bottom: none; }
       #page-top .band-sky { background: linear-gradient(180deg, #F7FAF1 0%, #E9F3DD 30%, #E6F1DA 70%, #F7FAF1 100%); }
       #page-top .band-white { background: linear-gradient(180deg, #F7FAF1 0%, #F1F7EA 50%, #F7FAF1 100%); }
       #page-top .band-cream { background: linear-gradient(180deg, #F7FAF1 0%, #F2F6E0 30%, #EFF4DB 70%, #F7FAF1 100%); }
