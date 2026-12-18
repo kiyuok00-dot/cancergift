@@ -2246,6 +2246,20 @@
         --accent-dark: #5C7A45;
         --gift-blue: #A6D0D4;
       }
+      /* 文字と枠の色は、フッターと同じグレー（#999999）にそろえる（PC だけ） */
+      :root {
+        --text-main: #999999;
+        --text-sub: #999999;
+        --text-muted: #999999;
+        --accent-dark: #999999;
+      }
+      :root { --sky-border: #D6D6D6; }
+      /* 緑の枠線をグレーにする（ボタン・タグ・選んだ項目・入力欄など） */
+      .nav-btn.active, .point-pill, .item-card.is-link:hover, .item-body .item-more, .journal-cat, .journal-body h2, .btn-pill, .card:hover, .care-item-btn:focus-visible, .care-mini-btn:hover, .care-scale label:has(input:checked), .code-form input:focus, .confirm-box, .opt-card.selected, .form-group textarea:focus, .faq-search input:focus, .chip-btn.active, .article-card[open] { border-color: #999999; }
+      .btn-pill.primary, .btn-pill.primary:hover { border-color: transparent; }
+      /* 緑の文字（英語の見出しなど）と見出しの下の細い線もグレーにする */
+      body .section-en, body #page-top .section-en, body .brand-logo-en, body .faq-item summary::before, body .feature-points .point-no, body .hero-title { color: #999999; }
+      body .section-line, body #page-top .section-head:not(.section-subhead) .section-line { background: #999999; }
       /* フッター：プロのテンプレートのような 4 列のフッター。背景はグレー（#999999）、文字とロゴは白 */
       footer { background: #999999; border-top: none; padding: 0; text-align: left; color: #FFFFFF; font-size: calc(14px * var(--fs-pc)); }
       footer > .footer-links, footer > .footer-copy { display: none; }
