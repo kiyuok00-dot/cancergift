@@ -110,20 +110,13 @@
     }
 
 
-    /* PCの左右の端に、細い縦の帯（左：ロゴと一言、右：ページのどこまで見たかを示す細い線） */
+    /* PCの左右の端に、ほとんど見えないくらい薄い明るいグレーの縦の帯を入れる（文字は入れない） */
     .side-rail { display: none; }
     @media (min-width: 1200px) {
-      body { padding: 0 64px; }
-      .side-rail { display: flex; position: fixed; top: 0; bottom: 0; width: 64px; z-index: 150; background: #F5FAEC; flex-direction: column; align-items: center; justify-content: space-between; padding: 36px 0; }
-      .side-rail.left { left: 0; border-right: 1px solid var(--sky-border); }
-      .side-rail.right { right: 0; border-left: 1px solid var(--sky-border); }
-      .side-rail .rail-text { writing-mode: vertical-rl; font-family: var(--font-en); font-style: italic; font-size: 17px; letter-spacing: 0.32em; color: var(--accent-dark); }
-      .side-rail .rail-text.jp { font-family: var(--font-serif); font-style: normal; font-size: 13px; letter-spacing: 0.4em; color: var(--text-sub); }
-      .side-rail .rail-mark { width: 7px; height: 7px; border-radius: 50%; background: var(--sky); }
-      .side-rail .rail-track { position: relative; width: 1px; flex: 1; margin: 28px 0; background: var(--sky-border); }
-      .side-rail .rail-fill { position: absolute; left: 0; top: 0; width: 1px; height: 0; background: var(--accent-dark); }
-      .side-rail .rail-top { writing-mode: vertical-rl; font-family: var(--font-en); font-size: 14px; letter-spacing: 0.3em; color: var(--accent-dark); background: none; border: none; cursor: pointer; padding: 0; }
-      .side-rail .rail-top:hover { color: var(--sky); }
+      body { padding: 0 56px; }
+      .side-rail { display: block; position: fixed; top: 0; bottom: 0; width: 56px; z-index: 150; background: #F8F8F7; }
+      .side-rail.left { left: 0; border-right: 1px solid #EFEFED; }
+      .side-rail.right { right: 0; border-left: 1px solid #EFEFED; }
     }
 
     /* Header */
@@ -2325,16 +2318,8 @@
   </style>
 </head>
 <body>
-  <aside class="side-rail left" aria-hidden="true">
-    <span class="rail-mark"></span>
-    <span class="rail-text">Cancer Gift</span>
-    <span class="rail-text jp">「がんと向き合う期間」をもっとプラスに</span>
-  </aside>
-  <aside class="side-rail right">
-    <span class="rail-text" aria-hidden="true">Scroll</span>
-    <span class="rail-track" aria-hidden="true"><span class="rail-fill" id="railFill"></span></span>
-    <button type="button" class="rail-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">Page Top</button>
-  </aside>
+  <aside class="side-rail left" aria-hidden="true"></aside>
+  <aside class="side-rail right" aria-hidden="true"></aside>
   <div class="page-frame">
     <!-- Header -->
     <header>
@@ -5170,18 +5155,6 @@
       if (isItem) navigateTo(hash);
     });
 
-    // 右の縦の帯：ページのどこまで見たかを、細い線の長さで示す（何も記録しない）
-    (function () {
-      const fill = document.getElementById('railFill');
-      if (!fill) return;
-      const update = () => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        fill.style.height = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0) + '%';
-      };
-      window.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', update);
-      update();
-    })();
   </script>
 </body>
 </html>
