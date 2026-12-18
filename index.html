@@ -109,6 +109,16 @@
       flex-direction: column;
     }
 
+
+    /* PCの左右の端に、ほとんど見えないくらい薄い明るいグレーの縦の帯を入れる（文字は入れない） */
+    .side-rail { display: none; }
+    @media (min-width: 1200px) {
+      body { padding: 0 96px; }
+      .side-rail { display: block; position: fixed; top: 0; bottom: 0; width: 96px; z-index: 150; background: #F7FAF1; }
+      .side-rail.left { left: 0; }
+      .side-rail.right { right: 0; }
+    }
+
     /* Header */
     header {
       position: sticky;
@@ -2192,7 +2202,7 @@
       .brand-logo-sub { font-size: calc(13px * var(--fs-pc)); color: var(--text-sub); letter-spacing: 0.08em; margin-top: 4px; }
       .nav-btn { font-size: calc(16px * var(--fs-pc)); color: var(--text-main); padding: 9px 18px; white-space: nowrap; }
       .nav-btn.active { color: var(--accent-dark); }
-      .status-badge-bar { font-size: calc(14px * var(--fs-pc)); color: var(--text-main); }
+      .status-badge-bar { font-size: calc(14px * var(--fs-pc)); color: var(--text-main); padding-top: 22px; padding-bottom: 22px; }
       .status-badge-bar .point-pill { font-size: calc(14px * var(--fs-pc)); }
     }
     /* 画面が少しせまい PC では、メニューが折り返さないよう少し詰め、入らなければロゴの下に並べる */
@@ -2227,7 +2237,54 @@
 
     /* PC のトップページだけ、文字を大きく・濃くして読みやすくする（携帯・ほかのページはそのまま） */
     @media (min-width: 721px) {
-      #page-top .hero-box { padding: 56px 32px; background: #EEF6E1; }
+      /* 動画の下から紹介の枠までを、端から端まで続く薄緑の帯にする（上の「応援ギフト」の帯とそろえる） */
+      #page-top .hero-video { margin-bottom: 0; background: #EEF6E1; }
+      #page-top .hero-video .intro-movie-note { margin-top: 0; padding: 18px 16px 0; }
+      #page-top .hero-box { margin: 0 -36px; width: calc(100% + 72px); padding: 44px 32px 64px; background: #EEF6E1; border: none; }
+      #page-top .hero-box::before { display: none; }
+      /* そのすぐ下の「ご利用の流れ」は、薄緑から白へゆっくり変わる帯にして、急に白くならないようにする */
+      #page-top .how-band { margin: 0 -36px 24px; padding: 8px 36px 88px; background: linear-gradient(180deg, #EEF6E1 0%, #F4F9EC 60%, #F7FAF1 100%); }
+      #page-top .how-band .section-head { padding-top: 40px; }
+      #page-top .how-band .step-grid { margin-bottom: 0; }
+      #page-top .how-band .step-grid .card { background: #FFFFFF; box-shadow: 0 8px 26px rgba(132, 187, 63, 0.10); }
+      /* ---- 上質な見せ方（PCだけ）：余白を広く、線は細く、見出しには通し番号 ---- */
+      /* 見出し：小さな通し番号 → 大きな英字 → 明朝の日本語 → 縦の細い線 */
+      #page-top { counter-reset: topsec; }
+      #page-top .section-head:not(.section-subhead)::before { counter-increment: topsec; content: counter(topsec, decimal-leading-zero); display: block; font-family: var(--font-en); font-style: italic; font-size: 22px; letter-spacing: 0.3em; color: var(--accent-dark); opacity: 0.7; margin-bottom: 12px; }
+      #page-top .section-head:not(.section-subhead) .section-en { font-size: calc(46px * var(--fs-pc)); font-weight: 400; letter-spacing: 0.26em; line-height: 1.2; }
+      #page-top .section-head:not(.section-subhead) .section-jp { font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.3em; margin-top: 10px; display: block; }
+      #page-top .section-head:not(.section-subhead) .section-line { width: 1px; height: 44px; margin-top: 22px; background: var(--sky); }
+      /* カードは細い線だけにして、触れたときにそっと浮かぶ */
+      #page-top .how-band .step-grid .card { background: #FFFFFF; box-shadow: none; border-color: rgba(110, 150, 70, 0.22); padding: 40px 34px; transition: transform 0.35s ease, box-shadow 0.35s ease; }
+      #page-top .how-band .step-grid .card::before { display: none; }
+      #page-top .how-band .step-grid .card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(62, 74, 60, 0.08); }
+      #page-top .article-card { border-color: rgba(110, 150, 70, 0.22); transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease; }
+      #page-top .article-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(62, 74, 60, 0.08); }
+      #page-top .article-card summary { padding: 30px 32px 26px; }
+      #page-top .article-card summary h3 { font-family: var(--font-serif); font-weight: 500; letter-spacing: 0.06em; line-height: 1.7; }
+      /* 帯：白と淡い色をかわりばんこに。色は平らに塗り、境目に細い線 */
+      #page-top .top-band { margin: 0 -36px; padding: 40px max(36px, calc((100% - 1240px) / 2)) 104px; }
+      /* 全体を薄いグリーンでまとめ、帯ごとに色味を少しずつ変えてグラデーションでつなぐ */
+      main { background: #F7FAF1; }
+      .page-frame { background-color: #F7FAF1; }
+      /* 上の部分は線を入れず、左右の帯・ロゴとメニュー・「応援ギフト」の帯をすべて同じ色でつなげる */
+      body { background-color: #F7FAF1; }
+      header { background: #F7FAF1; border-bottom: none; }
+      .status-badge-bar { background-color: #F7FAF1; border-bottom: none; }
+      #page-top .band-sky { background: linear-gradient(180deg, #F7FAF1 0%, #E9F3DD 30%, #E6F1DA 70%, #F7FAF1 100%); }
+      #page-top .band-white { background: linear-gradient(180deg, #F7FAF1 0%, #F1F7EA 50%, #F7FAF1 100%); }
+      #page-top .band-cream { background: linear-gradient(180deg, #F7FAF1 0%, #F2F6E0 30%, #EFF4DB 70%, #F7FAF1 100%); }
+      #page-top .benefit-stack > .card, #page-top .care-blobs { background: #FFFFFF; }
+      /* コラムの帯は、左に見出し・右に本文の2段組みにする（見出しはスクロールしても残る） */
+      #page-top .top-band.is-editorial { display: grid; grid-template-columns: 300px 1fr; column-gap: 72px; align-items: start; }
+      #page-top .is-editorial > .section-head { grid-column: 1; grid-row: 1 / span 2; text-align: left; position: sticky; top: 140px; margin-bottom: 0; }
+      #page-top .is-editorial > .section-head .section-en { font-size: calc(38px * var(--fs-pc)); line-height: 1.35; }
+      #page-top .is-editorial > .section-head .section-line { margin-left: 0; }
+      #page-top .is-editorial > .section-head .section-jp { letter-spacing: 0.16em; line-height: 1.9; }
+      #page-top .is-editorial > .article-intro { grid-column: 2; padding-top: 72px; margin-bottom: 28px; line-height: 2.1; }
+      #page-top .is-editorial > .article-list { grid-column: 2; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 0; }
+      /* いちばん下の「相談できる窓口」は薄緑にして、そのまま緑のフッターへつなげる */
+      #page-top .band-green { margin-bottom: -72px; padding-bottom: 96px; background: linear-gradient(180deg, #F7FAF1 0%, #EAF4DC 35%, #E2EFD0 100%); }
       #page-top .hero-subtitle { font-size: calc(19px * var(--fs-pc)); color: var(--text-main); letter-spacing: 0.1em; }
       #page-top .hero-lead { max-width: 920px; font-size: calc(21px * var(--fs-pc)); line-height: 2; color: var(--text-main); }
       #page-top .hero-actions .btn-pill { padding: 16px 44px; font-size: calc(17.5px * var(--fs-pc)); }
@@ -2269,6 +2326,8 @@
   </style>
 </head>
 <body>
+  <aside class="side-rail left" aria-hidden="true"></aside>
+  <aside class="side-rail right" aria-hidden="true"></aside>
   <div class="page-frame">
     <!-- Header -->
     <header>
@@ -2315,6 +2374,7 @@
           </div>
         </div>
 
+        <div class="how-band">
         <div class="section-head">
           <span class="section-en">HOW TO USE</span>
           <h2 class="section-jp">ご利用の流れ</h2>
@@ -2338,6 +2398,7 @@
             <p>はじめてがんと診断された方へ、応援メッセージとともに、ギフトをご自宅にお届けします。</p>
           </div>
         </div>
+        </div>
 
         <div class="section-head">
           <span class="section-en">BENEFITS</span>
@@ -2358,6 +2419,7 @@
           </div>
         </div>
 
+        <div class="top-band band-sky is-editorial">
         <div class="section-head">
           <span class="section-en">COLUMN</span>
           <h2 class="section-jp">がんと診断されたとき・治療と仕事の両立のヒント</h2>
@@ -2519,6 +2581,8 @@
           </details>
         </div>
 
+        </div>
+        <div class="top-band band-white is-editorial">
         <div class="section-head">
           <span class="section-en">MONEY &amp; SUPPORT</span>
           <h2 class="section-jp">お金と制度のコラム</h2>
@@ -2674,6 +2738,8 @@
           </details>
         </div>
 
+        </div>
+        <div class="top-band band-cream is-editorial">
         <div class="section-head">
           <span class="section-en">WORK &amp; RETURN</span>
           <h2 class="section-jp">治療と仕事の両立・復職のコラム</h2>
@@ -2830,6 +2896,7 @@
           </details>
         </div>
 
+        </div>
         <div class="section-head section-subhead">
           <span class="section-subhead-jp">日常・家事の補助</span>
           <div class="section-line"></div>
@@ -2842,6 +2909,7 @@
           </div>
         </div>
 
+        <div class="top-band band-green">
         <div class="section-head">
           <span class="section-en">CONTACT</span>
           <h2 class="section-jp">ひとりで抱えずに、相談できる窓口</h2>
@@ -2860,6 +2928,7 @@
 
         <p class="article-note">※ここに書かれているのは一般的な情報です。病状や治療のことは担当医に、会社の制度や手続きのことは人事担当者にご相談ください。<br>気持ちがつらいときは、<a href="https://kokoro.mhlw.go.jp/agency" target="_blank" rel="noopener noreferrer">こころの耳の相談窓口（厚生労働省）</a>や「よくある質問」ページの相談窓口もご利用いただけます。</p>
 
+        </div>
       </section>
 
       <!-- ==================== 2. GIFT PAGE ==================== -->
@@ -5093,6 +5162,7 @@
       renderContactForm();
       if (isItem) navigateTo(hash);
     });
+
   </script>
 </body>
 </html>
