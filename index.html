@@ -2244,21 +2244,21 @@
         --accent-dark: #5C7A45;
         --gift-blue: #A6D0D4;
       }
-      /* フッター：プロのテンプレートのような 4 列のフッター。ロゴの水色をブランド色として背景に使い、文字は白にする */
-      footer { background: #5E9EA6; border-top: none; padding: 0; text-align: left; color: #FFFFFF; font-size: calc(14px * var(--fs-pc)); }
+      /* フッター：プロのテンプレートのような 4 列のフッター。背景は明るいグレー（#E6E6E6）、文字は落ち着いた濃いグレー */
+      footer { background: #E6E6E6; border-top: none; padding: 0; text-align: left; color: #4A4A4A; font-size: calc(14px * var(--fs-pc)); }
       footer > .footer-links, footer > .footer-copy { display: none; }
       .footer-pc { display: block; max-width: 1180px; margin: 0 auto; padding: 80px 48px 0; }
       .fp-main { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.4fr; gap: 48px; padding-bottom: 64px; }
-      .fp-logo { display: block; width: 196px; height: auto; margin-bottom: 22px; filter: brightness(0) invert(1); }
-      .fp-tagline { font-family: var(--font-serif); font-size: calc(16px * var(--fs-pc)); letter-spacing: 0.1em; color: #FFFFFF; margin: 0 0 10px; }
-      .fp-lead { font-size: calc(13.5px * var(--fs-pc)); line-height: 1.9; color: rgba(255, 255, 255, 0.85); margin: 0; }
-      .fp-head { font-family: 'Cormorant Garamond', var(--font-serif); font-size: calc(19px * var(--fs-pc)); letter-spacing: 0.2em; text-transform: uppercase; color: #E3F4F5; margin: 4px 0 20px; }
-      .fp-col a { display: block; width: fit-content; color: #FFFFFF; text-decoration: none; cursor: pointer; font-size: calc(14.5px * var(--fs-pc)); letter-spacing: 0.08em; padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.3s ease; }
+      .fp-logo { display: block; width: 196px; height: auto; margin-bottom: 22px; filter: saturate(1.5) brightness(0.82) contrast(1.15); }
+      .fp-tagline { font-family: var(--font-serif); font-size: calc(16px * var(--fs-pc)); letter-spacing: 0.1em; color: #3F3F3F; margin: 0 0 10px; }
+      .fp-lead { font-size: calc(13.5px * var(--fs-pc)); line-height: 1.9; color: #6A6A6A; margin: 0; }
+      .fp-head { font-family: 'Cormorant Garamond', var(--font-serif); font-size: calc(19px * var(--fs-pc)); letter-spacing: 0.2em; text-transform: uppercase; color: #5E9EA6; margin: 4px 0 20px; }
+      .fp-col a { display: block; width: fit-content; color: #3F3F3F; text-decoration: none; cursor: pointer; font-size: calc(14.5px * var(--fs-pc)); letter-spacing: 0.08em; padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.3s ease; }
       .fp-col a:hover { background-size: 100% 1px; }
-      .fp-care-text { font-size: calc(14px * var(--fs-pc)); line-height: 1.9; color: #FFFFFF; margin: 0 0 20px; }
-      .fp-col a.fp-btn { display: inline-block; padding: 12px 30px; border-radius: 999px; background: #FFFFFF; color: #3E7880; box-shadow: none; font-size: calc(14px * var(--fs-pc)); letter-spacing: 0.12em; transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease; }
-      .fp-col a.fp-btn:hover { background: #E3F4F5; color: #2F646B; }
-      .fp-bottom { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid rgba(255, 255, 255, 0.3); padding: 22px 0 26px; font-size: calc(12.5px * var(--fs-pc)); letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.85); }
+      .fp-care-text { font-size: calc(14px * var(--fs-pc)); line-height: 1.9; color: #4A4A4A; margin: 0 0 20px; }
+      .fp-col a.fp-btn { display: inline-block; padding: 12px 30px; border-radius: 999px; background: #FFFFFF; color: #3F3F3F; box-shadow: none; font-size: calc(14px * var(--fs-pc)); letter-spacing: 0.12em; transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease; }
+      .fp-col a.fp-btn:hover { background: #5E9EA6; color: #FFFFFF; }
+      .fp-bottom { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid rgba(0, 0, 0, 0.1); padding: 22px 0 26px; font-size: calc(12.5px * var(--fs-pc)); letter-spacing: 0.08em; color: #6A6A6A; }
     }
 
     /* PC のトップページだけ、文字を大きく・濃くして読みやすくする（携帯・ほかのページはそのまま） */
