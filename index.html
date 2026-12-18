@@ -2274,9 +2274,9 @@
       #page-top .band-sky { background: linear-gradient(180deg, #F7FAF1 0%, #E9F3DD 30%, #E6F1DA 70%, #F7FAF1 100%); }
       #page-top .band-white { background: linear-gradient(180deg, #F7FAF1 0%, #F1F7EA 50%, #F7FAF1 100%); }
       #page-top .band-cream { background: linear-gradient(180deg, #F7FAF1 0%, #F2F6E0 30%, #EFF4DB 70%, #F7FAF1 100%); }
-      /* 「整える」「日常・家事の補助」「相談できる窓口」の大きな枠も白にせず、ごく薄いグリーンのグラデーションで周りとなじませる */
-      #page-top .benefit-stack > .card { background: radial-gradient(ellipse at 50% 30%, #FBFDF7 0%, #F3F8EA 55%, #EDF5E2 100%); border: none; }
-      #page-top .care-blobs { background: transparent; }
+      /* 「整える」「日常・家事の補助」「相談できる窓口」の大きな枠は、周りと同じ色にして境目をなくす */
+      #page-top .benefit-stack > .card { background: transparent; border: none; box-shadow: none; }
+      #page-top .care-blobs { background: transparent; border-top: none; }
       /* コラムの帯は、左に見出し・右に本文の2段組みにする（見出しはスクロールしても残る） */
       #page-top .top-band.is-editorial { display: grid; grid-template-columns: 300px 1fr; column-gap: 72px; align-items: start; }
       #page-top .is-editorial > .section-head { grid-column: 1; grid-row: 1 / span 2; text-align: left; position: sticky; top: 140px; margin-bottom: 0; }
