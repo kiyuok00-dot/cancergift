@@ -1130,14 +1130,22 @@
 
     /* 専門窓口・相談支援（落ち着いた色） */
     /* 相談窓口はベージュ系でまとめ、明るさで見分ける（上の帯や線は入れない） */
-    /* 相談窓口のタイル：植物や石を思わせる、くすんだやさしい色（アイボリー・セージ・ミスト・クレイ・ライラック・ストーン） */
-    .tile-hl-ganjoho { background: linear-gradient(160deg, #F7F5EF 0%, #ECE8DE 100%); color: #4A4740; }
-    .tile-hl-cisc { background: linear-gradient(160deg, #F1F4EC 0%, #E2E9D9 100%); color: #434A3D; }
-    .tile-hl-kokoro { background: linear-gradient(160deg, #F0F4F3 0%, #DFE8E7 100%); color: #3F4A4A; }
-    .tile-hl-yorisoi { background: linear-gradient(160deg, #F6F0EC 0%, #EBDFD8 100%); color: #4D4340; }
-    .tile-hl-inochi { background: linear-gradient(160deg, #F3F1F5 0%, #E5E1EA 100%); color: #46434E; }
-    .tile-hl-roudou { background: linear-gradient(160deg, #F4F2EE 0%, #E6E2DA 100%); color: #48453F; }
-    [class*="tile-hl-"] { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7); }
+    .tile-hl-kokoro { background: linear-gradient(160deg, #F3ECE2 0%, #E8DDCF 100%); color: #4E4337; }
+    .tile-hl-yorisoi { background: linear-gradient(160deg, #F1E8DC 0%, #E6DACB 100%); color: #4E4337; }
+    .tile-hl-inochi { background: #F6EEE6; color: #574639; }
+    .tile-hl-cisc { background: linear-gradient(160deg, #EDE6DA 0%, #DFD3C2 100%); color: #4A4034; }
+    .tile-hl-roudou { background: linear-gradient(160deg, #F4EFE6 0%, #E9E1D3 100%); color: #4D4538; }
+    .tile-hl-ganjoho { background: linear-gradient(160deg, #F7F0E4 0%, #ECDFCB 100%); color: #54473A; }
+    /* PC だけ：相談窓口のタイル：植物や石を思わせる、くすんだやさしい色（アイボリー・セージ・ミスト・クレイ・ライラック・ストーン） */
+    @media (min-width: 721px) {
+      .tile-hl-ganjoho { background: linear-gradient(160deg, #F7F5EF 0%, #ECE8DE 100%); color: #4A4740; }
+      .tile-hl-cisc { background: linear-gradient(160deg, #F1F4EC 0%, #E2E9D9 100%); color: #434A3D; }
+      .tile-hl-kokoro { background: linear-gradient(160deg, #F0F4F3 0%, #DFE8E7 100%); color: #3F4A4A; }
+      .tile-hl-yorisoi { background: linear-gradient(160deg, #F6F0EC 0%, #EBDFD8 100%); color: #4D4340; }
+      .tile-hl-inochi { background: linear-gradient(160deg, #F3F1F5 0%, #E5E1EA 100%); color: #46434E; }
+      .tile-hl-roudou { background: linear-gradient(160deg, #F4F2EE 0%, #E6E2DA 100%); color: #48453F; }
+      [class*="tile-hl-"] { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7); }
+    }
 
     .care-tile .tile-note {
       font-size: max(var(--fs-min), calc(11px * var(--fs)));
