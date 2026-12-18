@@ -2192,7 +2192,9 @@
       .brand-logo-sub { font-size: calc(13px * var(--fs-pc)); color: var(--text-sub); letter-spacing: 0.08em; margin-top: 4px; }
       .nav-btn { font-size: calc(16px * var(--fs-pc)); color: var(--text-main); padding: 9px 18px; white-space: nowrap; }
       .nav-btn.active { color: var(--accent-dark); }
-      .status-badge-bar { font-size: calc(14px * var(--fs-pc)); color: var(--text-main); }
+      .status-badge-bar { font-size: calc(14px * var(--fs-pc)); color: var(--text-main); padding-top: 22px; padding-bottom: 22px; }
+      /* 帯を広げた分、すぐ下の写真を少しだけ低くして、ひと目で見える量を変えない */
+      .hero-photo { height: clamp(532px, calc(82vh - 28px), 792px); }
       .status-badge-bar .point-pill { font-size: calc(14px * var(--fs-pc)); }
     }
     /* 画面が少しせまい PC では、メニューが折り返さないよう少し詰め、入らなければロゴの下に並べる */
