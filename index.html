@@ -2230,8 +2230,13 @@
       /* 動画の下から紹介の枠までを、端から端まで続く薄緑の帯にする（上の「応援ギフト」の帯とそろえる） */
       #page-top .hero-video { margin-bottom: 0; background: #EEF6E1; }
       #page-top .hero-video .intro-movie-note { margin-top: 0; padding: 18px 16px 0; }
-      #page-top .hero-box { margin: 0 -36px 64px; width: calc(100% + 72px); padding: 44px 32px 64px; background: #EEF6E1; border: none; border-bottom: 1px solid var(--sky-border); }
+      #page-top .hero-box { margin: 0 -36px; width: calc(100% + 72px); padding: 44px 32px 64px; background: #EEF6E1; border: none; }
       #page-top .hero-box::before { display: none; }
+      /* そのすぐ下の「ご利用の流れ」は、薄緑から白へゆっくり変わる帯にして、急に白くならないようにする */
+      #page-top .how-band { margin: 0 -36px 24px; padding: 8px 36px 88px; background: linear-gradient(180deg, #EEF6E1 0%, #F5FAEC 45%, #FFFFFF 100%); }
+      #page-top .how-band .section-head { padding-top: 40px; }
+      #page-top .how-band .step-grid { margin-bottom: 0; }
+      #page-top .how-band .step-grid .card { background: #FFFFFF; box-shadow: 0 8px 26px rgba(132, 187, 63, 0.10); }
       #page-top .hero-subtitle { font-size: calc(19px * var(--fs-pc)); color: var(--text-main); letter-spacing: 0.1em; }
       #page-top .hero-lead { max-width: 920px; font-size: calc(21px * var(--fs-pc)); line-height: 2; color: var(--text-main); }
       #page-top .hero-actions .btn-pill { padding: 16px 44px; font-size: calc(17.5px * var(--fs-pc)); }
@@ -2319,6 +2324,7 @@
           </div>
         </div>
 
+        <div class="how-band">
         <div class="section-head">
           <span class="section-en">HOW TO USE</span>
           <h2 class="section-jp">ご利用の流れ</h2>
@@ -2341,6 +2347,7 @@
             <h3>あなたへの、応援ギフト</h3>
             <p>はじめてがんと診断された方へ、応援メッセージとともに、ギフトをご自宅にお届けします。</p>
           </div>
+        </div>
         </div>
 
         <div class="section-head">
