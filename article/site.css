@@ -2256,7 +2256,7 @@
       /* いちばん下の「相談できる窓口」は薄緑にして、そのまま緑のフッターへつなげる */
       #page-top .band-green { margin-bottom: -72px; padding-bottom: 96px; background: linear-gradient(180deg, #F9FAF6 0%, #F6F8F3 40%, #F2F6ED 100%); }
       #page-top .hero-subtitle { font-size: calc(19px * var(--fs-pc)); color: var(--text-main); letter-spacing: 0.1em; }
-      #page-top .hero-lead { max-width: 920px; font-size: calc(21px * var(--fs-pc)); line-height: 2; color: var(--text-main); }
+      #page-top .hero-lead { max-width: 920px; font-size: calc(19px * var(--fs-pc)); line-height: 2; color: var(--text-main); }
       #page-top .hero-actions .btn-pill { padding: 16px 44px; font-size: calc(17.5px * var(--fs-pc)); }
       #page-top .intro-movie-note { font-size: calc(14px * var(--fs-pc)); color: var(--text-sub); }
 
