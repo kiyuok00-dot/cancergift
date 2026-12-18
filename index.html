@@ -2188,14 +2188,14 @@
         padding: 10px 18px;
       }
     }
-    /* PC だけ、サイト全体の文字をひとまわり大きく・はっきりさせる（携帯はそのまま）。
+    /* PC だけ、サイト全体の文字を少し大きく・はっきりさせる（携帯はそのまま）。大きすぎないよう控えめにする。
        色は MOGANS 特設ページと同じグリーングレーにして、黒々しくならないようにする */
     @media (min-width: 721px) {
       :root {
-        --fs: 1.35;
-        --fs-min: 15px;
-        /* PC 用に個別に決めた大きさも、さらにひとまわり大きく */
-        --fs-pc: 1.12;
+        --fs: 1.18;
+        --fs-min: 14px;
+        /* PC 用に個別に決めた大きさは、少しだけ小さめにそろえる */
+        --fs-pc: 0.94;
         --text-main: #4C5848;
         --text-sub: #687563;
         --text-muted: #7F8A79;
@@ -2211,7 +2211,7 @@
       /* ロゴはデザインはそのまま、少し大きく・色を濃くしてくっきり見せる */
       .brand-logo-img { width: 196px; filter: saturate(1.5) brightness(0.82) contrast(1.15); }
       .brand-logo-sub { font-size: calc(13px * var(--fs-pc)); color: var(--text-sub); letter-spacing: 0.08em; margin-top: 4px; }
-      .nav-btn { font-size: calc(16px * var(--fs-pc)); color: var(--text-main); padding: 9px 18px; white-space: nowrap; }
+      .nav-btn { font-size: calc(15px * var(--fs-pc)); color: var(--text-main); padding: 8px 16px; letter-spacing: 0.06em; white-space: nowrap; }
       .nav-btn.active { color: var(--accent-dark); }
       .status-badge-bar { font-size: calc(14px * var(--fs-pc)); color: var(--text-main); padding-top: 22px; padding-bottom: 22px; }
       .status-badge-bar .point-pill { font-size: calc(14px * var(--fs-pc)); }
@@ -2220,7 +2220,7 @@
     @media (min-width: 721px) and (max-width: 1199px) {
       header { flex-wrap: wrap; row-gap: 10px; }
       .nav-links { gap: 2px; flex-wrap: wrap; }
-      .nav-btn { font-size: calc(15px * var(--fs-pc)); padding: 8px 12px; }
+      .nav-btn { font-size: calc(14px * var(--fs-pc)); padding: 8px 12px; }
     }
 
     /* PC のトップ：6つの丸を並べる場所を広げて、丸を大きくする */
