@@ -55,7 +55,7 @@
     .side-rail { display: none; }
     @media (min-width: 1200px) {
       body { padding: 0 96px; }
-      .side-rail { display: block; position: fixed; top: 0; bottom: 0; width: 96px; z-index: 150; background: #F7FAF1; }
+      .side-rail { display: block; position: fixed; top: 0; bottom: 0; width: 96px; z-index: 150; background: #F9FAF6; }
       .side-rail.left { left: 0; }
       .side-rail.right { right: 0; }
     }
@@ -1077,6 +1077,16 @@
     .tile-hl-cisc { background: linear-gradient(160deg, #EDE6DA 0%, #DFD3C2 100%); color: #4A4034; }
     .tile-hl-roudou { background: linear-gradient(160deg, #F4EFE6 0%, #E9E1D3 100%); color: #4D4538; }
     .tile-hl-ganjoho { background: linear-gradient(160deg, #F7F0E4 0%, #ECDFCB 100%); color: #54473A; }
+    /* PC だけ：相談窓口のタイル：植物や石を思わせる、くすんだやさしい色（アイボリー・セージ・ミスト・クレイ・ライラック・ストーン） */
+    @media (min-width: 721px) {
+      .tile-hl-ganjoho { background: linear-gradient(160deg, #FBFAF4 0%, #F6F2E9 100%); color: #4A4740; }
+      .tile-hl-cisc { background: linear-gradient(160deg, #F7FAF2 0%, #EEF4E6 100%); color: #434A3D; }
+      .tile-hl-kokoro { background: linear-gradient(160deg, #F5F9F8 0%, #EAF3F2 100%); color: #3F4A4A; }
+      .tile-hl-yorisoi { background: linear-gradient(160deg, #FBF6F2 0%, #F6EBE5 100%); color: #4D4340; }
+      .tile-hl-inochi { background: linear-gradient(160deg, #F8F6FA 0%, #EFECF4 100%); color: #46434E; }
+      .tile-hl-roudou { background: linear-gradient(160deg, #F9F7F4 0%, #F2EEE7 100%); color: #48453F; }
+      [class*="tile-hl-"] { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7); }
+    }
 
     .care-tile .tile-note {
       font-size: max(var(--fs-min), calc(11px * var(--fs)));
@@ -1967,6 +1977,7 @@
     .footer-links a:hover {
       color: var(--accent-dark);
     }
+    .footer-pc { display: none; }
 
     /* Toast */
     .toast {
@@ -2165,26 +2176,41 @@
 
     /* PC だけ、フッターの背景を緑にして文字を白にする（携帯はそのまま） */
     @media (min-width: 721px) {
-      footer { background: #64922F; border-top-color: #64922F; font-size: calc(14px * var(--fs-pc)); color: #FFFFFF; padding: 56px 36px 52px; }
-      .footer-links a { font-size: calc(15.5px * var(--fs-pc)); color: #FFFFFF; font-weight: 500; }
-      .footer-links a:hover { color: #FFFFFF; text-decoration: underline; }
-      /* 3段に並べる：1段目 メニュー、2段目 Cancer Gift のひとこと、3段目 個人情報のお知らせ */
-      .footer-links { margin-bottom: 26px; gap: 14px 32px; }
-      .footer-copy > span { display: block; }
-      .footer-copy .footer-sep { display: none; }
-      .footer-brand { font-size: calc(15px * var(--fs-pc)); color: #FFFFFF; margin-bottom: 10px; }
-      .footer-privacy { font-size: calc(13.5px * var(--fs-pc)); color: rgba(255, 255, 255, 0.92); }
+      /* PC の色合い：THREE のような、くすみのある落ち着いたセージ・アイボリー・ストーン系にそろえる */
+      :root {
+        --sky: #93B67A;
+        --sky-light: #CCDDBB;
+        --sky-pale: #F8FAF4;
+        --sky-border: #EBF0E2;
+        --accent-dark: #5C7A45;
+        --gift-blue: #A6D0D4;
+      }
+      /* フッター：プロのテンプレートのような 4 列のフッター。ロゴの水色をブランド色として背景に使い、文字は白にする */
+      footer { background: #5E9EA6; border-top: none; padding: 0; text-align: left; color: #FFFFFF; font-size: calc(14px * var(--fs-pc)); }
+      footer > .footer-links, footer > .footer-copy { display: none; }
+      .footer-pc { display: block; max-width: 1180px; margin: 0 auto; padding: 80px 48px 0; }
+      .fp-main { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.4fr; gap: 48px; padding-bottom: 64px; }
+      .fp-logo { display: block; width: 196px; height: auto; margin-bottom: 22px; filter: brightness(0) invert(1); }
+      .fp-tagline { font-family: var(--font-serif); font-size: calc(16px * var(--fs-pc)); letter-spacing: 0.1em; color: #FFFFFF; margin: 0 0 10px; }
+      .fp-lead { font-size: calc(13.5px * var(--fs-pc)); line-height: 1.9; color: rgba(255, 255, 255, 0.85); margin: 0; }
+      .fp-head { font-family: 'Cormorant Garamond', var(--font-serif); font-size: calc(19px * var(--fs-pc)); letter-spacing: 0.2em; text-transform: uppercase; color: #E3F4F5; margin: 4px 0 20px; }
+      .fp-col a { display: block; width: fit-content; color: #FFFFFF; text-decoration: none; cursor: pointer; font-size: calc(14.5px * var(--fs-pc)); letter-spacing: 0.08em; padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.3s ease; }
+      .fp-col a:hover { background-size: 100% 1px; }
+      .fp-care-text { font-size: calc(14px * var(--fs-pc)); line-height: 1.9; color: #FFFFFF; margin: 0 0 20px; }
+      .fp-col a.fp-btn { display: inline-block; padding: 12px 30px; border-radius: 999px; background: #FFFFFF; color: #3E7880; box-shadow: none; font-size: calc(14px * var(--fs-pc)); letter-spacing: 0.12em; transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease; }
+      .fp-col a.fp-btn:hover { background: #E3F4F5; color: #2F646B; }
+      .fp-bottom { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid rgba(255, 255, 255, 0.3); padding: 22px 0 26px; font-size: calc(12.5px * var(--fs-pc)); letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.85); }
     }
 
     /* PC のトップページだけ、文字を大きく・濃くして読みやすくする（携帯・ほかのページはそのまま） */
     @media (min-width: 721px) {
       /* 動画の下から紹介の枠までを、端から端まで続く薄緑の帯にする（上の「応援ギフト」の帯とそろえる） */
-      #page-top .hero-video { margin-bottom: 0; background: #EEF6E1; }
+      #page-top .hero-video { margin-bottom: 0; background: #F4F7EE; }
       #page-top .hero-video .intro-movie-note { margin-top: 0; padding: 18px 16px 0; }
-      #page-top .hero-box { margin: 0 -36px; width: calc(100% + 72px); padding: 44px 32px 64px; background: #EEF6E1; border: none; }
+      #page-top .hero-box { margin: 0 -36px; width: calc(100% + 72px); padding: 44px 32px 64px; background: #F4F7EE; border: none; }
       #page-top .hero-box::before { display: none; }
       /* そのすぐ下の「ご利用の流れ」は、薄緑から白へゆっくり変わる帯にして、急に白くならないようにする */
-      #page-top .how-band { margin: 0 -36px 24px; padding: 8px 36px 88px; background: linear-gradient(180deg, #EEF6E1 0%, #F4F9EC 60%, #F7FAF1 100%); }
+      #page-top .how-band { margin: 0 -36px 24px; padding: 8px 36px 88px; background: linear-gradient(180deg, #F4F7EE 0%, #F7F9F3 60%, #F9FAF6 100%); }
       #page-top .how-band .section-head { padding-top: 40px; }
       #page-top .how-band .step-grid { margin-bottom: 0; }
       #page-top .how-band .step-grid .card { background: #FFFFFF; box-shadow: 0 8px 26px rgba(132, 187, 63, 0.10); }
@@ -2206,15 +2232,15 @@
       /* 帯：白と淡い色をかわりばんこに。色は平らに塗り、境目に細い線 */
       #page-top .top-band { margin: 0 -36px; padding: 40px max(36px, calc((100% - 1240px) / 2)) 104px; }
       /* 全体を薄いグリーンでまとめ、帯ごとに色味を少しずつ変えてグラデーションでつなぐ */
-      main { background: #F7FAF1; }
-      .page-frame { background-color: #F7FAF1; }
+      main { background: #F9FAF6; }
+      .page-frame { background-color: #F9FAF6; }
       /* 上の部分は線を入れず、左右の帯・ロゴとメニュー・「応援ギフト」の帯をすべて同じ色でつなげる */
-      body { background-color: #F7FAF1; }
-      header { background: #F7FAF1; border-bottom: none; }
-      .status-badge-bar { background-color: #F7FAF1; border-bottom: none; }
-      #page-top .band-sky { background: linear-gradient(180deg, #F7FAF1 0%, #E9F3DD 30%, #E6F1DA 70%, #F7FAF1 100%); }
-      #page-top .band-white { background: linear-gradient(180deg, #F7FAF1 0%, #F1F7EA 50%, #F7FAF1 100%); }
-      #page-top .band-cream { background: linear-gradient(180deg, #F7FAF1 0%, #F2F6E0 30%, #EFF4DB 70%, #F7FAF1 100%); }
+      body { background-color: #F9FAF6; }
+      header { background: #F9FAF6; border-bottom: none; }
+      .status-badge-bar { background-color: #F9FAF6; border-bottom: none; }
+      #page-top .band-sky { background: linear-gradient(180deg, #F9FAF6 0%, #F2F5EB 30%, #EFF4E9 70%, #F9FAF6 100%); }
+      #page-top .band-white { background: linear-gradient(180deg, #F9FAF6 0%, #F5F8F2 50%, #F9FAF6 100%); }
+      #page-top .band-cream { background: linear-gradient(180deg, #F9FAF6 0%, #F7F6EF 30%, #F5F3EB 70%, #F9FAF6 100%); }
       /* 「整える」「日常・家事の補助」「相談できる窓口」の大きな枠は、周りと同じ色にして境目をなくす */
       #page-top .benefit-stack > .card { background: transparent; border: none; box-shadow: none; }
       #page-top .care-blobs { background: transparent; border-top: none; }
@@ -2227,7 +2253,7 @@
       #page-top .is-editorial > .article-intro { grid-column: 2; padding-top: 72px; margin-bottom: 28px; line-height: 2.1; }
       #page-top .is-editorial > .article-list { grid-column: 2; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 0; }
       /* いちばん下の「相談できる窓口」は薄緑にして、そのまま緑のフッターへつなげる */
-      #page-top .band-green { margin-bottom: -72px; padding-bottom: 96px; background: linear-gradient(180deg, #F7FAF1 0%, #EAF4DC 35%, #E2EFD0 100%); }
+      #page-top .band-green { margin-bottom: -72px; padding-bottom: 96px; background: linear-gradient(180deg, #F9FAF6 0%, #F6F8F3 40%, #F2F6ED 100%); }
       #page-top .hero-subtitle { font-size: calc(19px * var(--fs-pc)); color: var(--text-main); letter-spacing: 0.1em; }
       #page-top .hero-lead { max-width: 920px; font-size: calc(21px * var(--fs-pc)); line-height: 2; color: var(--text-main); }
       #page-top .hero-actions .btn-pill { padding: 16px 44px; font-size: calc(17.5px * var(--fs-pc)); }
