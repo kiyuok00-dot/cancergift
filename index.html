@@ -2237,6 +2237,14 @@
       #page-top .how-band .section-head { padding-top: 40px; }
       #page-top .how-band .step-grid { margin-bottom: 0; }
       #page-top .how-band .step-grid .card { background: #FFFFFF; box-shadow: 0 8px 26px rgba(132, 187, 63, 0.10); }
+      /* その下も、白と淡い色の帯をかわりばんこに並べて、ページ全体にリズムをつける。帯の上下は白へなめらかにぼかす */
+      #page-top .top-band { margin: 0 -36px 40px; padding: 8px 36px 72px; }
+      #page-top .top-band .section-head:not(.section-subhead) { padding-top: 64px; }
+      #page-top .band-sky { background: linear-gradient(180deg, #FFFFFF 0%, #EEF7F8 14%, #EEF7F8 86%, #FFFFFF 100%); }
+      #page-top .band-cream { background: linear-gradient(180deg, #FFFFFF 0%, #FBF8E6 14%, #FBF8E6 86%, #FFFFFF 100%); }
+      /* いちばん下の「相談できる窓口」は薄緑にして、そのまま緑のフッターへつなげる */
+      #page-top .band-green { margin-bottom: -72px; padding-bottom: 80px; background: linear-gradient(180deg, #FFFFFF 0%, #EEF6E1 18%, #EEF6E1 100%); }
+      #page-top .top-band .article-card { box-shadow: 0 6px 20px rgba(62, 74, 60, 0.05); }
       #page-top .hero-subtitle { font-size: calc(19px * var(--fs-pc)); color: var(--text-main); letter-spacing: 0.1em; }
       #page-top .hero-lead { max-width: 920px; font-size: calc(21px * var(--fs-pc)); line-height: 2; color: var(--text-main); }
       #page-top .hero-actions .btn-pill { padding: 16px 44px; font-size: calc(17.5px * var(--fs-pc)); }
@@ -2369,6 +2377,7 @@
           </div>
         </div>
 
+        <div class="top-band band-sky">
         <div class="section-head">
           <span class="section-en">COLUMN</span>
           <h2 class="section-jp">がんと診断されたとき・治療と仕事の両立のヒント</h2>
@@ -2530,6 +2539,7 @@
           </details>
         </div>
 
+        </div>
         <div class="section-head">
           <span class="section-en">MONEY &amp; SUPPORT</span>
           <h2 class="section-jp">お金と制度のコラム</h2>
@@ -2685,6 +2695,7 @@
           </details>
         </div>
 
+        <div class="top-band band-cream">
         <div class="section-head">
           <span class="section-en">WORK &amp; RETURN</span>
           <h2 class="section-jp">治療と仕事の両立・復職のコラム</h2>
@@ -2841,6 +2852,7 @@
           </details>
         </div>
 
+        </div>
         <div class="section-head section-subhead">
           <span class="section-subhead-jp">日常・家事の補助</span>
           <div class="section-line"></div>
@@ -2853,6 +2865,7 @@
           </div>
         </div>
 
+        <div class="top-band band-green">
         <div class="section-head">
           <span class="section-en">CONTACT</span>
           <h2 class="section-jp">ひとりで抱えずに、相談できる窓口</h2>
@@ -2871,6 +2884,7 @@
 
         <p class="article-note">※ここに書かれているのは一般的な情報です。病状や治療のことは担当医に、会社の制度や手続きのことは人事担当者にご相談ください。<br>気持ちがつらいときは、<a href="https://kokoro.mhlw.go.jp/agency" target="_blank" rel="noopener noreferrer">こころの耳の相談窓口（厚生労働省）</a>や「よくある質問」ページの相談窓口もご利用いただけます。</p>
 
+        </div>
       </section>
 
       <!-- ==================== 2. GIFT PAGE ==================== -->
