@@ -15,6 +15,7 @@
 //   sponsor   … 協賛いただいた会社の名前（記事の最後に「協賛：〇〇」と小さく出ます。本文には会社名や商品名を書かないでください。なければ ''）
 //   date      … サイトに出す日付（例：'2027-01-15'。なければ ''）
 //   ready     … まだ中身ができていない記事は false（「準備中」と表示されます）
+//   hideNote  … 記事の最後の「※ここに書かれているのは一般的な情報です…」を出さないときは true（書かなければ出ます）
 //
 // ここに書いた文字は、サイトでは文字としてそのまま表示されます（HTML は使えません）。
 window.CANCER_GIFT_ARTICLES = [
@@ -63,7 +64,8 @@ window.CANCER_GIFT_ARTICLES = [
     linkLabel: 'コンビタ公式サイトはこちらから',
     sponsor: 'コンビタ（Comvita）',
     date: '',
-    ready: true
+    ready: true,
+    hideNote: true
   },
   {
     id: 'award-wellness-stay',

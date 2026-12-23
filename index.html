@@ -56,7 +56,7 @@
   <script src="assets/vendor/supabase-js-2.120.1.js"></script>
   <script src="config.js"></script>
   <script src="gift-items.js?v=20261218b"></script>
-  <script src="articles.js?v=20261223d"></script>
+  <script src="articles.js?v=20261223e"></script>
   <script src="article/pages.js"></script>
   <style>
     :root {
@@ -4978,7 +4978,7 @@
 
         ${a.sponsor ? `<p class="journal-sponsor">協賛：${escapeHtml(a.sponsor)}</p>` : ''}
 
-        <p class="journal-note">※ここに書かれているのは一般的な情報です。体を動かすことなど、体調に関わることは、その日の体調に合わせて無理のない範囲で行い、治療中の方や不安のある方は担当医にご相談ください。</p>
+        ${a.hideNote ? '' : '<p class="journal-note">※ここに書かれているのは一般的な情報です。体を動かすことなど、体調に関わることは、その日の体調に合わせて無理のない範囲で行い、治療中の方や不安のある方は担当医にご相談ください。</p>'}
 
         ${others.length ? `${featureSubhead('ほかの記事も読む')}
         <div class="feature-others">${others.map(j => articleCard(list[j], j, true)).join('')}</div>` : ''}
