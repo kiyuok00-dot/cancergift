@@ -2037,8 +2037,6 @@
       color: var(--accent-dark);
     }
     .footer-pc { display: none; }
-    /* PC だけ、上の帯の下に明るいグレーの帯を入れる。携帯では表示しない */
-    .gray-band { display: none; }
 
     /* Toast */
     .toast {
@@ -2213,10 +2211,10 @@
       /* ロゴはデザインはそのまま、少し大きく・色を濃くしてくっきり見せる */
       .brand-logo-img { width: 196px; filter: saturate(1.5) brightness(0.82) contrast(1.15); }
       .brand-logo-sub { font-size: calc(13px * var(--fs-pc)); color: var(--text-sub); letter-spacing: 0.08em; margin-top: 4px; }
-      /* メニューの文字は、フッターと同じグレー（#999999）にそろえる */
-      .nav-btn { font-size: calc(15px * var(--fs-pc)); color: #999999; padding: 8px 16px; letter-spacing: 0.06em; white-space: nowrap; }
-      .nav-btn:hover { color: #7A7A7A; }
-      .nav-btn.active { color: #999999; border-color: #999999; }
+      /* メニューの文字は、携帯版と同じ色にする */
+      .nav-btn { font-size: calc(15px * var(--fs-pc)); color: #687563; padding: 8px 16px; letter-spacing: 0.06em; white-space: nowrap; }
+      .nav-btn:hover { color: #557F28; }
+      .nav-btn.active { color: #557F28; border-color: #84BB3F; }
       .status-badge-bar { font-size: calc(14px * var(--fs-pc)); color: var(--text-main); padding-top: 22px; padding-bottom: 22px; }
       .status-badge-bar .point-pill { font-size: calc(14px * var(--fs-pc)); }
     }
@@ -2248,22 +2246,20 @@
         --accent-dark: #5C7A45;
         --gift-blue: #A6D0D4;
       }
-      /* 文字と枠の色は、フッターと同じグレー（#999999）にそろえる（PC だけ） */
+      /* 文字の色は、携帯版と同じ色にそろえる */
       :root {
-        --text-main: #999999;
-        --text-sub: #999999;
-        --text-muted: #999999;
-        --accent-dark: #999999;
+        --text-main: #4C5848;
+        --text-sub: #687563;
+        --text-muted: #8E9888;
+        --accent-dark: #557F28;
       }
-      :root { --sky-border: #D6D6D6; }
-      /* 緑の枠線をグレーにする（ボタン・タグ・選んだ項目・入力欄など） */
-      .nav-btn.active, .point-pill, .item-card.is-link:hover, .item-body .item-more, .journal-cat, .journal-body h2, .btn-pill, .card:hover, .care-item-btn:focus-visible, .care-mini-btn:hover, .care-scale label:has(input:checked), .code-form input:focus, .confirm-box, .opt-card.selected, .form-group textarea:focus, .faq-search input:focus, .chip-btn.active, .article-card[open] { border-color: #999999; }
+      :root { --sky-border: #DCEBC3; }
+      /* 枠線（ボタン・タグ・選んだ項目・入力欄など）は、携帯版と同じ緑にする */
+      .nav-btn.active, .point-pill, .item-card.is-link:hover, .item-body .item-more, .journal-cat, .journal-body h2, .btn-pill, .card:hover, .care-item-btn:focus-visible, .care-mini-btn:hover, .care-scale label:has(input:checked), .code-form input:focus, .confirm-box, .opt-card.selected, .form-group textarea:focus, .faq-search input:focus, .chip-btn.active, .article-card[open] { border-color: #84BB3F; }
       .btn-pill.primary, .btn-pill.primary:hover { border-color: transparent; }
-      /* 緑の文字（英語の見出しなど）と見出しの下の細い線もグレーにする */
-      body .section-en, body #page-top .section-en, body .brand-logo-en, body .faq-item summary::before, body .feature-points .point-no, body .hero-title { color: #999999; }
-      body .section-line, body #page-top .section-head:not(.section-subhead) .section-line { background: #999999; }
-      /* 明るいグレーの帯：上の「応援ギフト：お届け前」の帯と、その下の内容（動画など）のあいだに入れる */
-      .gray-band { display: block; height: 72px; background: #E9E9EA; margin: -48px -36px 48px; }
+      /* 英語の見出しなどの緑の文字と、見出しの下の細い線も、携帯版と同じ緑にする */
+      body .section-en, body #page-top .section-en, body .brand-logo-en, body .faq-item summary::before, body .feature-points .point-no, body .hero-title { color: #84BB3F; }
+      body .section-line, body #page-top .section-head:not(.section-subhead) .section-line { background: #84BB3F; }
       /* フッター：プロのテンプレートのような 4 列のフッター。背景はグレー（#999999）、文字とロゴは白 */
       footer { background: #999999; border-top: none; padding: 0; text-align: left; color: #FFFFFF; font-size: calc(14px * var(--fs-pc)); }
       footer > .footer-links, footer > .footer-copy { display: none; }
@@ -2314,7 +2310,8 @@
       /* 上の部分は線を入れず、左右の帯・ロゴとメニュー・「応援ギフト」の帯をすべて同じ色でつなげる */
       body { background-color: #F9FAF6; }
       header { background: #F9FAF6; border-bottom: none; }
-      .status-badge-bar { background-color: #F9FAF6; border-bottom: none; }
+      /* 「応援ギフト：お届け前」の帯は、携帯版と同じ薄い緑の帯にする（上下に細い線） */
+      .status-badge-bar { background-color: #F5FAEC; border-top: 1px solid #DCEBC3; border-bottom: 1px solid #DCEBC3; }
       #page-top .band-sky { background: linear-gradient(180deg, #F9FAF6 0%, #F2F5EB 30%, #EFF4E9 70%, #F9FAF6 100%); }
       #page-top .band-white { background: linear-gradient(180deg, #F9FAF6 0%, #F5F8F2 50%, #F9FAF6 100%); }
       #page-top .band-cream { background: linear-gradient(180deg, #F9FAF6 0%, #F7F6EF 30%, #F5F3EB 70%, #F9FAF6 100%); }
@@ -2398,7 +2395,6 @@
     </div>
 
     <main>
-      <div class="gray-band gray-band-top" aria-hidden="true"></div>
       <!-- ==================== 1. TOP PAGE ==================== -->
       <section id="page-top" class="page-view active">
         <div class="hero-video">
