@@ -2037,8 +2037,6 @@
       color: var(--accent-dark);
     }
     .footer-pc { display: none; }
-    /* PC だけ、上の帯の下に明るいグレーの帯を入れる。携帯では表示しない */
-    .gray-band { display: none; }
 
     /* Toast */
     .toast {
@@ -2262,8 +2260,6 @@
       /* 緑の文字（英語の見出しなど）と見出しの下の細い線もグレーにする */
       body .section-en, body #page-top .section-en, body .brand-logo-en, body .faq-item summary::before, body .feature-points .point-no, body .hero-title { color: #999999; }
       body .section-line, body #page-top .section-head:not(.section-subhead) .section-line { background: #999999; }
-      /* 明るいグレーの帯：上の「応援ギフト：お届け前」の帯と、その下の内容（動画など）のあいだに入れる */
-      .gray-band { display: block; height: 72px; background: #E9E9EA; margin: -48px -36px 48px; }
       /* フッター：プロのテンプレートのような 4 列のフッター。背景はグレー（#999999）、文字とロゴは白 */
       footer { background: #999999; border-top: none; padding: 0; text-align: left; color: #FFFFFF; font-size: calc(14px * var(--fs-pc)); }
       footer > .footer-links, footer > .footer-copy { display: none; }
@@ -2398,7 +2394,6 @@
     </div>
 
     <main>
-      <div class="gray-band gray-band-top" aria-hidden="true"></div>
       <!-- ==================== 1. TOP PAGE ==================== -->
       <section id="page-top" class="page-view active">
         <div class="hero-video">
