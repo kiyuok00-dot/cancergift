@@ -2205,7 +2205,9 @@
       footer { background: #93B67A; border-top: none; padding: 0; text-align: left; color: #FFFFFF; font-size: calc(14px * var(--fs-pc)); }
       footer > .footer-links, footer > .footer-copy { display: none; }
       .footer-pc { display: block; max-width: 1180px; margin: 0 auto; padding: 36px 48px 0; }
-      .fp-main { display: flex; flex-direction: column; align-items: flex-start; width: fit-content; margin: 0 auto; gap: 10px; padding-bottom: 26px; }
+      .fp-main { display: flex; align-items: center; justify-content: space-between; gap: 48px; padding-bottom: 26px; }
+      .fp-logo { display: block; width: 170px; height: auto; filter: brightness(0) invert(1); }
+      .fp-navs { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
       .fp-col { display: flex; align-items: baseline; gap: 28px; }
       .fp-head { font-family: 'Cormorant Garamond', var(--font-serif); font-size: calc(19px * var(--fs-pc)); letter-spacing: 0.2em; text-transform: uppercase; color: #FFFFFF; margin: 0; width: 7.5em; text-align: right; }
       .fp-col a { display: block; width: fit-content; color: #FFFFFF; text-decoration: none; cursor: pointer; font-size: calc(14.5px * var(--fs-pc)); letter-spacing: 0.08em; padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.3s ease; }
