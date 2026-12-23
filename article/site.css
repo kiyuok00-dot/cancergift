@@ -2201,16 +2201,16 @@
       /* 英語の見出しなどの緑の文字と、見出しの下の細い線も、携帯版と同じ緑にする */
       body .section-en, body #page-top .section-en, body .brand-logo-en, body .faq-item summary::before, body .feature-points .point-no, body .hero-title { color: #84BB3F; }
       body .section-line, body #page-top .section-head:not(.section-subhead) .section-line { background: #84BB3F; }
-      /* フッター：プロのテンプレートのような 4 列のフッター。淡いラベンダー（#E7E1F4）に濃い紫がかったグレーの文字。MENU と SUPPORT だけのシンプルな形 */
-      footer { background: #E7E1F4; border-top: none; padding: 0; text-align: left; color: #4E4560; font-size: calc(14px * var(--fs-pc)); }
+      /* フッター：プロのテンプレートのような 4 列のフッター。「応援ギフトを受け取る」ボタンと同じ緑（#93B67A）に白い文字。MENU と SUPPORT だけのシンプルな形 */
+      footer { background: #93B67A; border-top: none; padding: 0; text-align: left; color: #FFFFFF; font-size: calc(14px * var(--fs-pc)); }
       footer > .footer-links, footer > .footer-copy { display: none; }
       .footer-pc { display: block; max-width: 1180px; margin: 0 auto; padding: 36px 48px 0; }
       .fp-main { display: flex; flex-direction: column; align-items: flex-start; width: fit-content; margin: 0 auto; gap: 10px; padding-bottom: 26px; }
       .fp-col { display: flex; align-items: baseline; gap: 28px; }
-      .fp-head { font-family: 'Cormorant Garamond', var(--font-serif); font-size: calc(19px * var(--fs-pc)); letter-spacing: 0.2em; text-transform: uppercase; color: #4E4560; margin: 0; width: 7.5em; text-align: right; }
-      .fp-col a { display: block; width: fit-content; color: #4E4560; text-decoration: none; cursor: pointer; font-size: calc(14.5px * var(--fs-pc)); letter-spacing: 0.08em; padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.3s ease; }
+      .fp-head { font-family: 'Cormorant Garamond', var(--font-serif); font-size: calc(19px * var(--fs-pc)); letter-spacing: 0.2em; text-transform: uppercase; color: #FFFFFF; margin: 0; width: 7.5em; text-align: right; }
+      .fp-col a { display: block; width: fit-content; color: #FFFFFF; text-decoration: none; cursor: pointer; font-size: calc(14.5px * var(--fs-pc)); letter-spacing: 0.08em; padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.3s ease; }
       .fp-col a:hover { background-size: 100% 1px; }
-      .fp-bottom { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid rgba(78, 69, 96, 0.18); padding: 14px 0 16px; font-size: calc(12.5px * var(--fs-pc)); letter-spacing: 0.08em; color: #6B6380; }
+      .fp-bottom { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid rgba(255, 255, 255, 0.45); padding: 14px 0 16px; font-size: calc(12.5px * var(--fs-pc)); letter-spacing: 0.08em; color: #FFFFFF; }
     }
 
     /* PC のトップページだけ、文字を大きく・濃くして読みやすくする（携帯・ほかのページはそのまま） */
