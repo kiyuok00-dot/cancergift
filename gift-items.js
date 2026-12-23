@@ -44,7 +44,7 @@ window.CANCER_GIFT_ITEMS = [
     "pageUrl": "",
     "link": "https://comvita-jpn.com/",
     "sponsorAbout": "1974年にニュージーランドで創業した、はちみつのブランドです。マヌカハニーをはじめ、ミツバチと自然の恵みから生まれた品物を届けています。",
-    "note": "食事について気になることがあるときは、担当の医療スタッフに相談してみてください。",
+    "note": "",
     "ready": true
   },
   {
