@@ -2264,7 +2264,9 @@
       footer { background: #93B67A; border-top: none; padding: 0; text-align: left; color: #FFFFFF; font-size: calc(14px * var(--fs-pc)); }
       footer > .footer-links, footer > .footer-copy { display: none; }
       .footer-pc { display: block; max-width: 1180px; margin: 0 auto; padding: 36px 48px 0; }
-      .fp-main { display: flex; flex-direction: column; align-items: flex-start; width: fit-content; margin: 0 auto; gap: 10px; padding-bottom: 26px; }
+      .fp-main { display: flex; align-items: center; justify-content: space-between; gap: 48px; padding-bottom: 26px; }
+      .fp-logo { display: block; width: 170px; height: auto; filter: brightness(0) invert(1); }
+      .fp-navs { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
       .fp-col { display: flex; align-items: baseline; gap: 28px; }
       .fp-head { font-family: 'Cormorant Garamond', var(--font-serif); font-size: calc(19px * var(--fs-pc)); letter-spacing: 0.2em; text-transform: uppercase; color: #FFFFFF; margin: 0; width: 7.5em; text-align: right; }
       .fp-col a { display: block; width: fit-content; color: #FFFFFF; text-decoration: none; cursor: pointer; font-size: calc(14.5px * var(--fs-pc)); letter-spacing: 0.08em; padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.3s ease; }
@@ -3176,9 +3178,11 @@
         <a onclick="navigateTo('about')">運営について・お問い合わせ</a>
       </div>
       <div class="footer-copy"><span class="footer-brand">Cancer Gift（キャンサーギフト）— 「がんと向き合う期間」をもっとプラスに</span><span class="footer-sep">｜</span><span class="footer-privacy">個人情報保護方針・秘密厳守</span></div>
-      <!-- PC だけのフッター：MENU と SUPPORT の列・下の帯（携帯は上の簡単なフッターのまま） -->
+      <!-- PC だけのフッター：左に白いロゴ、右に MENU と SUPPORT の列・下の帯（携帯は上の簡単なフッターのまま） -->
       <div class="footer-pc" aria-label="サイトのご案内">
         <div class="fp-main">
+          <img class="fp-logo" src="assets/cancer-gift-logo.png" alt="Cancer Gift" width="170" height="54" loading="lazy">
+          <div class="fp-navs">
           <nav class="fp-col" aria-label="メニュー">
             <p class="fp-head">Menu</p>
             <a onclick="navigateTo('top')">トップ</a>
@@ -3192,6 +3196,7 @@
             <a onclick="navigateTo('about')">運営について</a>
             <a onclick="navigateTo('about')">お問い合わせ</a>
           </nav>
+          </div>
         </div>
         <div class="fp-bottom">
           <span>© 2026 Cancer Gift（キャンサーギフト）</span>
