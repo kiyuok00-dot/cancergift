@@ -58,7 +58,7 @@ window.CANCER_GIFT_ARTICLES = [
       '',
       '※ 治療中のお食事について気になることがあるときは、担当医や管理栄養士にご相談ください。'
     ].join('\n'),
-    image: 'assets/articles/comvita-cover.jpg',
+    image: 'assets/articles/comvita-cover-v2.jpg',
     link: 'https://comvita-jpn.com/',
     linkLabel: 'コンビタ公式サイトはこちらから',
     sponsor: 'コンビタ（Comvita）',
