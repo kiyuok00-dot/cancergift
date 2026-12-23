@@ -7,3 +7,8 @@
 |---|---|---|
 | comvita-flowers.jpg | [White flowers blooming on a green bush in nature](https://unsplash.com/photos/white-flowers-blooming-on-a-green-bush-in-nature-iL8emfH2VR0) | コンビタ（イメージ写真） |
 | comvita-dipper.jpg | [Honey and cup](https://unsplash.com/photos/honey-and-cup-ZhA9vZQPTeE) | コンビタ（イメージ写真） |
+
+## いただいた写真
+| ファイル | 内容 | 使っている記事 |
+|---|---|---|
+| comvita-cover.jpg | 持ち主から受け取った、COMVITA のロゴ入りの森の写真 | コンビタ（表紙） |
