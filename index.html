@@ -2214,7 +2214,7 @@
       /* メニューの文字は、フッターと同じグレー（#999999）にそろえる */
       .nav-btn { font-size: calc(15px * var(--fs-pc)); color: #999999; padding: 8px 16px; letter-spacing: 0.06em; white-space: nowrap; }
       .nav-btn:hover { color: #7A7A7A; }
-      .nav-btn.active { color: #999999; border-color: #999999; }
+      .nav-btn.active { color: #999999; border-color: #84BB3F; }
       .status-badge-bar { font-size: calc(14px * var(--fs-pc)); color: var(--text-main); padding-top: 22px; padding-bottom: 22px; }
       .status-badge-bar .point-pill { font-size: calc(14px * var(--fs-pc)); }
     }
@@ -2253,9 +2253,9 @@
         --text-muted: #999999;
         --accent-dark: #999999;
       }
-      :root { --sky-border: #D6D6D6; }
-      /* 緑の枠線をグレーにする（ボタン・タグ・選んだ項目・入力欄など） */
-      .nav-btn.active, .point-pill, .item-card.is-link:hover, .item-body .item-more, .journal-cat, .journal-body h2, .btn-pill, .card:hover, .care-item-btn:focus-visible, .care-mini-btn:hover, .care-scale label:has(input:checked), .code-form input:focus, .confirm-box, .opt-card.selected, .form-group textarea:focus, .faq-search input:focus, .chip-btn.active, .article-card[open] { border-color: #999999; }
+      :root { --sky-border: #DCEBC3; }
+      /* 枠線（ボタン・タグ・選んだ項目・入力欄など）は、携帯版と同じ緑にする */
+      .nav-btn.active, .point-pill, .item-card.is-link:hover, .item-body .item-more, .journal-cat, .journal-body h2, .btn-pill, .card:hover, .care-item-btn:focus-visible, .care-mini-btn:hover, .care-scale label:has(input:checked), .code-form input:focus, .confirm-box, .opt-card.selected, .form-group textarea:focus, .faq-search input:focus, .chip-btn.active, .article-card[open] { border-color: #84BB3F; }
       .btn-pill.primary, .btn-pill.primary:hover { border-color: transparent; }
       /* 緑の文字（英語の見出しなど）と見出しの下の細い線もグレーにする */
       body .section-en, body #page-top .section-en, body .brand-logo-en, body .faq-item summary::before, body .feature-points .point-no, body .hero-title { color: #999999; }
