@@ -262,7 +262,7 @@ ${articleBodyHtml(bodyLines(a), up)}
 
         ${a.sponsor ? `<p class="journal-sponsor">協賛：${escapeHtml(a.sponsor)}</p>` : ""}
 
-        <p class="journal-note">※ここに書かれているのは一般的な情報です。体を動かすことなど、体調に関わることは、その日の体調に合わせて無理のない範囲で行い、治療中の方や不安のある方は担当医にご相談ください。</p>
+        ${a.hideNote ? "" : '<p class="journal-note">※ここに書かれているのは一般的な情報です。体を動かすことなど、体調に関わることは、その日の体調に合わせて無理のない範囲で行い、治療中の方や不安のある方は担当医にご相談ください。</p>'}
 
         ${others.length ? `<div class="section-head section-subhead">
           <span class="section-subhead-jp">ほかの記事も読む</span>

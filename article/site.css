@@ -251,6 +251,7 @@
     .feature-cta p { font-size: max(var(--fs-min), calc(13.5px * var(--fs))); color: var(--text-sub); line-height: 2; }
     .feature-cta .feature-cta-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 22px; }
     .feature-others { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; max-width: 880px; margin: 0 auto; }
+    .feature-articles { grid-template-columns: repeat(auto-fit, minmax(240px, 420px)); justify-content: center; }
     .feature-others .item-card .item-body { padding: 14px 16px 16px; }
     .feature-others .item-card h3 { font-size: max(var(--fs-min), calc(14.5px * var(--fs))); margin-bottom: 0; }
     @media (max-width: 720px) {
